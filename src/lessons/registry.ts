@@ -71,6 +71,7 @@ import {
   n7l2Break,
 } from './breaksCCNA'
 import { p2l2Config, p2l2Break, p2l3Config, p2l3Break, p2l4Break, p2l5Config } from './ccnpLabs'
+import { p4l1Config, p4l1Break, p4l3Config } from './ccnpAutomation'
 import { p1l1, p1l2, p1l3, p1l4 } from './ccnp1'
 import { p2l1, p2l2, p2l3, p2l4, p2l5, p2l6 } from './ccnp2'
 import { p3l1, p3l2, p3l3, p3l4, p3l5, p3l6 } from './ccnp3'
@@ -171,6 +172,8 @@ export const CONFIGS: Record<string, ConfigureSpec> = {
   p2l3: p2l3Config,
   p2l4: p2l4Config,
   p2l5: p2l5Config,
+  p4l1: p4l1Config,
+  p4l3: p4l3Config,
 }
 
 /** Break-it sandboxes that are built. */
@@ -217,6 +220,7 @@ export const BREAKS: Record<string, BreakSpec> = {
   p2l2: p2l2Break,
   p2l3: p2l3Break,
   p2l4: p2l4Break,
+  p4l1: p4l1Break,
 }
 
 /**
