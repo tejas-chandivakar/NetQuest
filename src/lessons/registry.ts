@@ -22,6 +22,9 @@ import { b2l2Break, b2l5Break, b3l1Break, b3l3Break, b3l4Break, b3l5Break } from
 import { b1l1 } from './b1l1'
 import { b2l3 } from './b2l3'
 import { n2l1 } from './n2l1'
+import { n2l5 } from './n2l5'
+import { ComponentsLab } from '../components/ComponentsLab'
+import { RackView } from '../components/RackView'
 import { b1l2, b1l3, b1l4, b1l5 } from './beginner1'
 import { b2l1, b2l2, b2l4, b2l5 } from './beginner2'
 import { b3l1, b3l2, b3l3, b3l4, b3l5 } from './beginner3'
@@ -111,6 +114,7 @@ export const LESSONS: Record<string, LessonSpec> = {
   n2l2: n2l2Learn,
   n2l3: n2l3Learn,
   n2l4,
+  n2l5,
   n2l7,
   n3l1,
   n3l2,
@@ -248,9 +252,12 @@ export const TOOLS: Record<string, ComponentType> = {
   b4l3: B4L3Journey,
   b4l4: InsideRouter,
   b4l5: FirewallRules,
+  n1l1: RackView,
+  n1l2: ComponentsLab,
   n1l3: AddressExplorer,
   n1l4: SubnetCalculator,
   n1l5: SubnetCalculator,
+  n2l5: ComponentsLab,
 }
 
 /** Build-it challenges — a blank-ish canvas the learner fills in themselves. */
