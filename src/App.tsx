@@ -4,6 +4,8 @@ import Home from './pages/Home'
 import TrackPage from './pages/TrackPage'
 import LessonPage from './pages/LessonPage'
 import SandboxPage from './pages/SandboxPage'
+import DashboardPage from './pages/DashboardPage'
+import ReviewPage from './pages/ReviewPage'
 import UpdatePrompt from './components/UpdatePrompt'
 
 export default function App() {
@@ -15,6 +17,8 @@ export default function App() {
           <Route path="/track/:trackId" element={<TrackPage />} />
           <Route path="/lesson/:lessonId" element={<LessonPage />} />
           <Route path="/sandbox" element={<SandboxPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/review" element={<ReviewPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
