@@ -15,7 +15,7 @@ import type { Device, Network } from '../engine/network'
  * re-add anything: they ask what is true of the drawing as a whole.
  */
 
-const H = (gu: string, en: string) => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string) => ({ gu, hi, en })
 
 const hostsOf = (net: Network) =>
   [...net.devices.values()].filter((d) => d.kind === 'pc' || d.kind === 'server')
@@ -67,29 +67,23 @@ const oneNetworkStart: BuildDesign = {
 }
 
 export const b2l1Build: BuildSpec = {
-  brief: H(
-    'ત્રણ ઉપકરણ કેનવાસ પર છે પણ એકેય જોડાયેલું નથી અને એકેયને સરનામું નથી. બંને કમ્પ્યુટરને switch સાથે જોડો, દરેકને `192.168.1.x` શ્રેણીનું સરનામું આપો, અને પછી ચકાસો કે એ એકબીજા સાથે વાત કરી શકે છે.',
-    'Three devices are on the canvas, none of them joined and none of them addressed. Cable both computers to the switch, give each one an address in the `192.168.1.x` range, then test that they can talk to each other.',
-  ),
+  brief: H('ત્રણ ઉપકરણ કેનવાસ પર છે પણ એકેય જોડાયેલું નથી અને એકેયને સરનામું નથી. બંને કમ્પ્યુટરને switch સાથે જોડો, દરેકને `192.168.1.x` શ્રેણીનું સરનામું આપો, અને પછી ચકાસો કે એ એકબીજા સાથે વાત કરી શકે છે.', 'तीन device canvas पर हैं पर कोई जुड़ा नहीं है और किसी को address नहीं है। दोनों computers को switch से जोड़ो, हर एक को `192.168.1.x` range का address दो, और फिर जाँचो कि वे आपस में बात कर सकते हैं।', 'Three devices are on the canvas, none of them joined and none of them addressed. Cable both computers to the switch, give each one an address in the `192.168.1.x` range, then test that they can talk to each other.'),
   start: oneNetworkStart,
   palette: ['pc', 'server', 'switch'],
   goals: [
     {
       id: 'parts',
-      label: H(
-        'બે કમ્પ્યુટર અને એક switch કેનવાસ પર હોય',
-        'Two computers and a switch on the canvas',
-      ),
+      label: H('બે કમ્પ્યુટર અને એક switch કેનવાસ પર હોય', 'दो computer और एक switch canvas पर हों', 'Two computers and a switch on the canvas'),
       check: (_net, d) => countKind(d, 'pc') >= 2 && countKind(d, 'switch') >= 1,
     },
     {
       id: 'cabled',
-      label: H('દરેક કમ્પ્યુટર switch સાથે જોડાયેલું હોય', 'Every computer is cabled to the switch'),
+      label: H('દરેક કમ્પ્યુટર switch સાથે જોડાયેલું હોય', 'हर computer switch से जुड़ा हो', 'Every computer is cabled to the switch'),
       check: (_net, d) => allCabledTo(d, 'switch'),
     },
     {
       id: 'addressed',
-      label: H('દરેક કમ્પ્યુટર પાસે પોતાનું સરનામું હોય', 'Every computer has an address of its own'),
+      label: H('દરેક કમ્પ્યુટર પાસે પોતાનું સરનામું હોય', 'हर computer के पास अपना address हो', 'Every computer has an address of its own'),
       check: (net) => {
         const hs = hostsOf(net)
         const ips = hs.map((h) => h.activeIfaces()[0]?.ip).filter(Boolean)
@@ -98,47 +92,32 @@ export const b2l1Build: BuildSpec = {
     },
     {
       id: 'reach',
-      label: H('એક કમ્પ્યુટર બીજા સુધી પહોંચે', 'One computer can reach the other'),
+      label: H('એક કમ્પ્યુટર બીજા સુધી પહોંચે', 'एक computer दूसरे तक पहुँचे', 'One computer can reach the other'),
       check: (net) => allReach(net),
     },
   ],
-  success: H(
-    'એક switch, એક શ્રેણીનાં સરનામાં, અને વાત ચાલુ. **આ જ એક network છે** — બીજું કશું નહીં.',
-    'One switch, addresses from one range, and a conversation. **That is all a network is** — nothing more.',
-  ),
+  success: H('એક switch, એક શ્રેણીનાં સરનામાં, અને વાત ચાલુ. **આ જ એક network છે** — બીજું કશું નહીં.', 'एक switch, एक range के addresses, और बात चालू। **यही एक network है** — और कुछ नहीं।', 'One switch, addresses from one range, and a conversation. **That is all a network is** — nothing more.'),
 }
 
 /* ═══════════ b1l5 · put together the right cast ═══════════ */
 
 export const b1l5Build: BuildSpec = {
-  brief: H(
-    'ખાલી canvas છે. **એક PC, એક server, અને એક switch** ઉમેરો. PC અને server ને switch સાથે cable કરો — switch જ વચ્ચે રહે છે, PC ને server સાથે સીધા ન જોડો.',
-    'The canvas is empty. Add **one PC, one server, and one switch**. Cable the PC and the server to the switch — the switch sits in the middle, don’t cable the PC directly to the server.',
-  ),
+  brief: H('ખાલી canvas છે. **એક PC, એક server, અને એક switch** ઉમેરો. PC અને server ને switch સાથે cable કરો — switch જ વચ્ચે રહે છે, PC ને server સાથે સીધા ન જોડો.', 'खाली canvas है। **एक PC, एक server, और एक switch** जोड़ो। PC और server को switch से cable करो — switch ही बीच में रहता है, PC को server से सीधा मत जोड़ो।', 'The canvas is empty. Add **one PC, one server, and one switch**. Cable the PC and the server to the switch — the switch sits in the middle, don’t cable the PC directly to the server.'),
   palette: ['pc', 'server', 'switch'],
   goals: [
     {
       id: 'cast',
-      label: H(
-        'એક PC, એક server, અને એક switch કેનવાસ પર હોય',
-        'A PC, a server, and a switch on the canvas',
-      ),
+      label: H('એક PC, એક server, અને એક switch કેનવાસ પર હોય', 'एक PC, एक server, और एक switch canvas पर हों', 'A PC, a server, and a switch on the canvas'),
       check: (_net, d) =>
         countKind(d, 'pc') >= 1 && countKind(d, 'server') >= 1 && countKind(d, 'switch') >= 1,
     },
     {
       id: 'cabled',
-      label: H(
-        'PC અને server બંને switch સાથે જોડાયેલાં હોય',
-        'Both the PC and the server are cabled to the switch',
-      ),
+      label: H('PC અને server બંને switch સાથે જોડાયેલાં હોય', 'PC और server दोनों switch से जुड़े हों', 'Both the PC and the server are cabled to the switch'),
       check: (_net, d) => allCabledTo(d, 'switch'),
     },
   ],
-  success: H(
-    'PC માગે, server આપે, switch વચ્ચેથી ટ્રાફિક પહોંચાડે. **આ ત્રણ ભૂમિકા** — client, server, switch — દરેક network ના પાયામાં છે.',
-    'The PC asks, the server answers, and the switch carries the traffic. **These three roles** — client, server, switch — are at the foundation of every network.',
-  ),
+  success: H('PC માગે, server આપે, switch વચ્ચેથી ટ્રાફિક પહોંચાડે. **આ ત્રણ ભૂમિકા** — client, server, switch — દરેક network ના પાયામાં છે.', 'PC माँगता है, server देता है, switch बीच से traffic पहुँचाता है। **ये तीन भूमिकाएँ** — client, server, switch — हर network की नींव में हैं।', 'The PC asks, the server answers, and the switch carries the traffic. **These three roles** — client, server, switch — are at the foundation of every network.'),
 }
 
 /* ═══════════ b2l3 · three machines, one street ═══════════ */
@@ -151,26 +130,23 @@ const threeHostsStart: BuildDesign = {
 }
 
 export const b2l3Build: BuildSpec = {
-  brief: H(
-    'એક switch કેનવાસ પર છે. **ત્રણ કમ્પ્યુટર** ઉમેરો, ત્રણેયને switch સાથે cable કરો, દરેકને **એક જ subnet** નું IP address આપો, અને ચકાસો કે ત્રણેય એકબીજા સુધી પહોંચે.',
-    'One switch is on the canvas. Add **three computers**, cable all three to the switch, give each an IP address from the **same subnet**, and verify that all three can reach each other.',
-  ),
+  brief: H('એક switch કેનવાસ પર છે. **ત્રણ કમ્પ્યુટર** ઉમેરો, ત્રણેયને switch સાથે cable કરો, દરેકને **એક જ subnet** નું IP address આપો, અને ચકાસો કે ત્રણેય એકબીજા સુધી પહોંચે.', 'एक switch canvas पर है। **तीन computer** जोड़ो, तीनों को switch से cable करो, हर एक को **एक ही subnet** का IP address दो, और जाँचो कि तीनों एक-दूसरे तक पहुँचें।', 'One switch is on the canvas. Add **three computers**, cable all three to the switch, give each an IP address from the **same subnet**, and verify that all three can reach each other.'),
   start: threeHostsStart,
   palette: ['pc', 'server', 'switch'],
   goals: [
     {
       id: 'three',
-      label: H('ઓછામાં ઓછા ત્રણ host (PC/server) કેનવાસ પર હોય', 'At least three hosts on the canvas'),
+      label: H('ઓછામાં ઓછા ત્રણ host (PC/server) કેનવાસ પર હોય', 'कम से कम तीन host (PC/server) canvas पर हों', 'At least three hosts on the canvas'),
       check: (net) => hostsOf(net).length >= 3,
     },
     {
       id: 'cabled',
-      label: H('દરેક host switch સાથે જોડાયેલું હોય', 'Every host is cabled to the switch'),
+      label: H('દરેક host switch સાથે જોડાયેલું હોય', 'हर host switch से जुड़ा हो', 'Every host is cabled to the switch'),
       check: (_net, d) => allCabledTo(d, 'switch'),
     },
     {
       id: 'same-subnet',
-      label: H('બધા host **એક જ subnet** પર હોય', 'All hosts sit on the **same subnet**'),
+      label: H('બધા host **એક જ subnet** પર હોય', 'सभी host **एक ही subnet** पर हों', 'All hosts sit on the **same subnet**'),
       check: (net) => {
         const subs = hostsOf(net).map(subnetOf).filter(Boolean)
         return subs.length >= 3 && new Set(subs).size === 1
@@ -178,14 +154,11 @@ export const b2l3Build: BuildSpec = {
     },
     {
       id: 'reach',
-      label: H('દરેક host બીજા દરેક સુધી પહોંચે', 'Every host can reach every other one'),
+      label: H('દરેક host બીજા દરેક સુધી પહોંચે', 'हर host दूसरे हर host तक पहुँचे', 'Every host can reach every other one'),
       check: (net) => allReach(net),
     },
   ],
-  success: H(
-    'ત્રણ host, એક switch, એક subnet — **IP address અને MAC address બંને** કામ કરે છે, પણ **IP** આપણે નક્કી કર્યું, **MAC** hardware એ નક્કી કરેલું. એક street ના address share કરનારા પડોશી.',
-    'Three hosts, one switch, one subnet — **both IP and MAC** are at work, but **IP** is what you chose, **MAC** is what the hardware decided. Neighbours sharing an address range on one street.',
-  ),
+  success: H('ત્રણ host, એક switch, એક subnet — **IP address અને MAC address બંને** કામ કરે છે, પણ **IP** આપણે નક્કી કર્યું, **MAC** hardware એ નક્કી કરેલું. એક street ના address share કરનારા પડોશી.', 'तीन host, एक switch, एक subnet — **IP address और MAC address दोनों** काम करते हैं, पर **IP** हमने तय किया, **MAC** hardware ने। एक गली के address share करने वाले पड़ोसी।', 'Three hosts, one switch, one subnet — **both IP and MAC** are at work, but **IP** is what you chose, **MAC** is what the hardware decided. Neighbours sharing an address range on one street.'),
 }
 
 /* ═══════════ b4l1 · the full journey ═══════════ */
@@ -202,17 +175,14 @@ const fullJourneyStart: BuildDesign = {
 }
 
 export const b4l1Build: BuildSpec = {
-  brief: H(
-    'પાંચ ઉપકરણ કેનવાસ પર છે: PC, switch, router, switch, server. **ડાબેથી જમણે** cable કરો — PC→SW1→R1→SW2→SRV1. PC ને `192.168.1.x` range, server ને `10.0.0.x` range આપો. Router ને **બંને બાજુ** address આપો અને gateway set કરો.',
-    'Five devices are on the canvas: PC, switch, router, switch, server. Cable them **left to right** — PC→SW1→R1→SW2→SRV1. Give the PC a `192.168.1.x` address, the server a `10.0.0.x` address. Give the router an address on **each side**, and set the gateways.',
-  ),
+  brief: H('પાંચ ઉપકરણ કેનવાસ પર છે: PC, switch, router, switch, server. **ડાબેથી જમણે** cable કરો — PC→SW1→R1→SW2→SRV1. PC ને `192.168.1.x` range, server ને `10.0.0.x` range આપો. Router ને **બંને બાજુ** address આપો અને gateway set કરો.', 'पाँच device canvas पर हैं: PC, switch, router, switch, server। **बाएँ से दाएँ** cable करो — PC→SW1→R1→SW2→SRV1। PC को `192.168.1.x` range, server को `10.0.0.x` range दो। Router को **दोनों तरफ़** address दो और gateway set करो।', 'Five devices are on the canvas: PC, switch, router, switch, server. Cable them **left to right** — PC→SW1→R1→SW2→SRV1. Give the PC a `192.168.1.x` address, the server a `10.0.0.x` address. Give the router an address on **each side**, and set the gateways.'),
   start: fullJourneyStart,
   palette: ['pc', 'server', 'switch', 'router'],
   viewBox: { w: 900, h: 420 },
   goals: [
     {
       id: 'chain',
-      label: H('PC થી server સુધી cable ની સાંકળ હોય', 'A chain of cables connects PC to server'),
+      label: H('PC થી server સુધી cable ની સાંકળ હોય', 'PC से server तक cable की chain हो', 'A chain of cables connects PC to server'),
       check: (_net, d) => {
         // BFS from any PC to any server through cables
         const pcs = d.devices.filter((x) => x.kind === 'pc').map((x) => x.id)
@@ -240,7 +210,7 @@ export const b4l1Build: BuildSpec = {
     },
     {
       id: 'router',
-      label: H('chain માં router હોય', 'The chain goes through a router'),
+      label: H('chain માં router હોય', 'chain में router हो', 'The chain goes through a router'),
       check: (_net, d) => countKind(d, 'router') >= 1 && d.links.some(
         (l) => d.devices.find((x) => x.id === l.a.device)?.kind === 'router' ||
                d.devices.find((x) => x.id === l.b.device)?.kind === 'router',
@@ -248,7 +218,7 @@ export const b4l1Build: BuildSpec = {
     },
     {
       id: 'two-subnets',
-      label: H('PC અને server **જુદા subnet** પર હોય', 'PC and server sit on **different subnets**'),
+      label: H('PC અને server **જુદા subnet** પર હોય', 'PC और server **अलग subnet** पर हों', 'PC and server sit on **different subnets**'),
       check: (net) => {
         const subs = hostsOf(net).map(subnetOf).filter(Boolean) as string[]
         return subs.length >= 2 && new Set(subs).size >= 2
@@ -256,7 +226,7 @@ export const b4l1Build: BuildSpec = {
     },
     {
       id: 'gateways',
-      label: H('દરેક host નો gateway **એની બાજુનું** router address હોય', 'Each host’s gateway is the router’s address **on its own side**'),
+      label: H('દરેક host નો gateway **એની બાજુનું** router address હોય', 'हर host का gateway **उसकी तरफ़ का** router address हो', 'Each host’s gateway is the router’s address **on its own side**'),
       check: (net) => {
         const hs = hostsOf(net)
         if (hs.length < 2) return false
@@ -271,14 +241,11 @@ export const b4l1Build: BuildSpec = {
     },
     {
       id: 'reach',
-      label: H('PC server સુધી પહોંચે', 'The PC can reach the server'),
+      label: H('PC server સુધી પહોંચે', 'PC server तक पहुँचे', 'The PC can reach the server'),
       check: (net) => allReach(net),
     },
   ],
-  success: H(
-    'PC → switch → router → switch → server. **આ જ google.com ટાઈપ કરો ત્યારે થાય છે** — ફક્ત router ના ઘણા step. એક LAN છોડો, બીજા LAN માં પહોંચો, router જ વચ્ચેનો દરવાજો.',
-    'PC → switch → router → switch → server. **This is what happens when you type google.com** — just more routers in between. Leave one LAN, arrive at another, with the router as the door between them.',
-  ),
+  success: H('PC → switch → router → switch → server. **આ જ google.com ટાઈપ કરો ત્યારે થાય છે** — ફક્ત router ના ઘણા step. એક LAN છોડો, બીજા LAN માં પહોંચો, router જ વચ્ચેનો દરવાજો.', 'PC → switch → router → switch → server। **यही google.com type करने पर होता है** — बस router के कई step। एक LAN छोड़ो, दूसरे LAN में पहुँचो, router ही बीच का दरवाज़ा।', 'PC → switch → router → switch → server. **This is what happens when you type google.com** — just more routers in between. Leave one LAN, arrive at another, with the router as the door between them.'),
 }
 
 /* ═══════════ b4l4 · two streets and the way between ═══════════ */
@@ -293,21 +260,18 @@ const twoNetworkStart: BuildDesign = {
 }
 
 export const b4l4Build: BuildSpec = {
-  brief: H(
-    'Router ની બે બાજુ બે **જુદાં** network બનાવો. PC ને એક બાજુ જોડો, server ને બીજી બાજુ, અને બંનેને જુદી શ્રેણીનાં સરનામાં આપો — જેમ કે `192.168.1.x` અને `10.0.0.x`. Router ને દરેક બાજુ એક સરનામું જોઈશે, અને દરેક મશીનનો "બહાર જવાનો રસ્તો" **એની પોતાની બાજુનું** router નું સરનામું હોવું જોઈએ.',
-    'Make two **different** networks, one on each side of the router. Cable the PC to one side and the server to the other, and give them addresses from different ranges — say `192.168.1.x` and `10.0.0.x`. The router needs an address on each side, and every machine’s way out must be the router’s address **on its own side**.',
-  ),
+  brief: H('Router ની બે બાજુ બે **જુદાં** network બનાવો. PC ને એક બાજુ જોડો, server ને બીજી બાજુ, અને બંનેને જુદી શ્રેણીનાં સરનામાં આપો — જેમ કે `192.168.1.x` અને `10.0.0.x`. Router ને દરેક બાજુ એક સરનામું જોઈશે, અને દરેક મશીનનો "બહાર જવાનો રસ્તો" **એની પોતાની બાજુનું** router નું સરનામું હોવું જોઈએ.', 'Router के दो तरफ़ दो **अलग** network बनाओ। PC को एक तरफ़ जोड़ो, server को दूसरी तरफ़, और दोनों को अलग range के addresses दो — जैसे `192.168.1.x` और `10.0.0.x`। Router को हर तरफ़ एक address चाहिए, और हर machine का "बाहर जाने का रास्ता" **उसकी अपनी तरफ़ का** router का address होना चाहिए।', 'Make two **different** networks, one on each side of the router. Cable the PC to one side and the server to the other, and give them addresses from different ranges — say `192.168.1.x` and `10.0.0.x`. The router needs an address on each side, and every machine’s way out must be the router’s address **on its own side**.'),
   start: twoNetworkStart,
   palette: ['pc', 'server', 'switch', 'router'],
   goals: [
     {
       id: 'router',
-      label: H('એક router કેનવાસ પર હોય', 'A router on the canvas'),
+      label: H('એક router કેનવાસ પર હોય', 'एक router canvas पर हो', 'A router on the canvas'),
       check: (_net, d) => countKind(d, 'router') >= 1,
     },
     {
       id: 'cabled',
-      label: H('દરેક મશીન router સુધી જોડાયેલું હોય', 'Every machine has a path to the router'),
+      label: H('દરેક મશીન router સુધી જોડાયેલું હોય', 'हर machine router तक जुड़ी हो', 'Every machine has a path to the router'),
       check: (net, d) => {
         const routers = new Set(d.devices.filter((x) => x.kind === 'router').map((x) => x.id))
         if (!routers.size) return false
@@ -322,7 +286,7 @@ export const b4l4Build: BuildSpec = {
     },
     {
       id: 'two',
-      label: H('મશીનો **બે જુદાં** network પર હોય', 'The machines sit on **two different** networks'),
+      label: H('મશીનો **બે જુદાં** network પર હોય', 'machines **दो अलग** network पर हों', 'The machines sit on **two different** networks'),
       check: (net) => {
         const subs = hostsOf(net)
           .map(subnetOf)
@@ -332,10 +296,7 @@ export const b4l4Build: BuildSpec = {
     },
     {
       id: 'gateway',
-      label: H(
-        'દરેક મશીનનો રસ્તો **એની પોતાની બાજુનું** router નું સરનામું હોય',
-        'Each machine’s way out is the router’s address **on its own side**',
-      ),
+      label: H('દરેક મશીનનો રસ્તો **એની પોતાની બાજુનું** router નું સરનામું હોય', 'हर machine का gateway **उसकी अपनी तरफ़ का** router का address हो', 'Each machine’s way out is the router’s address **on its own side**'),
       check: (net) => {
         const hs = hostsOf(net)
         if (hs.length < 2) return false
@@ -352,7 +313,7 @@ export const b4l4Build: BuildSpec = {
     },
     {
       id: 'reach',
-      label: H('એક બાજુનું મશીન બીજી બાજુ પહોંચે', 'A machine on one side reaches the other side'),
+      label: H('એક બાજુનું મશીન બીજી બાજુ પહોંચે', 'एक तरफ़ की machine दूसरी तरफ़ पहुँचे', 'A machine on one side reaches the other side'),
       check: (net) => {
         const hs = hostsOf(net)
         return hs.some((a) =>
@@ -368,8 +329,5 @@ export const b4l4Build: BuildSpec = {
       },
     },
   ],
-  success: H(
-    'બે network, અને વચ્ચે એક router. **દરેક બાજુને એની પોતાની બાજુનો દરવાજો જોઈએ** — આ એક વાત આખા routing નો પાયો છે.',
-    'Two networks with a router between them. **Each side needs the door on its own side** — that one idea is the foundation of all routing.',
-  ),
+  success: H('બે network, અને વચ્ચે એક router. **દરેક બાજુને એની પોતાની બાજુનો દરવાજો જોઈએ** — આ એક વાત આખા routing નો પાયો છે.', 'दो network, और बीच में एक router। **हर तरफ़ को उसकी अपनी तरफ़ का दरवाज़ा चाहिए** — यह एक बात पूरे routing की नींव है।', 'Two networks with a router between them. **Each side needs the door on its own side** — that one idea is the foundation of all routing.'),
 }

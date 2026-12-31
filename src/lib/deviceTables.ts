@@ -13,15 +13,15 @@ import type { Bi } from '../data/courses'
  * frame found its way showed "(empty)" and taught nothing.
  */
 
-const H = (gu: string, en: string): Bi => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string): Bi => ({ gu, hi, en })
 
 export type TableId = 'ifaces' | 'routes' | 'arp' | 'mac'
 
 const TITLE: Record<TableId, Bi> = {
-  ifaces: H('Interfaces', 'Interfaces'),
-  routes: H('Routing Table', 'Routing Table'),
-  arp: H('ARP Cache', 'ARP Cache'),
-  mac: H('MAC Address Table', 'MAC Address Table'),
+  ifaces: H('Interfaces', 'Interfaces', 'Interfaces'),
+  routes: H('Routing Table', 'Routing Table', 'Routing Table'),
+  arp: H('ARP Cache', 'ARP Cache', 'ARP Cache'),
+  mac: H('MAC Address Table', 'MAC Address Table', 'MAC Address Table'),
 }
 
 /**
@@ -29,19 +29,10 @@ const TITLE: Record<TableId, Bi> = {
  * says what would put a line in it rather than just "(empty)".
  */
 const EMPTY: Record<TableId, Bi> = {
-  ifaces: H('આ ઉપકરણ પર એકેય પોર્ટ નથી.', 'No ports on this device.'),
-  routes: H(
-    'એકેય રસ્તો નથી — એટલે પોતાના નેટવર્કની બહાર ક્યાંય પહોંચાશે નહીં.',
-    'No paths yet, so nothing beyond its own network can be reached.',
-  ),
-  arp: H(
-    'હજી કોઈને ઓળખતું નથી. આ ઉપકરણ જેની સાથે વાત કરશે તેનું hardware સરનામું અહીં લખાઈ જશે.',
-    'It knows nobody yet. Whoever this device talks to gets written down here.',
-  ),
-  mac: H(
-    'Switch હજી કશું શીખ્યું નથી. એ ત્યારે જ શીખે છે જ્યારે કોઈ frame એના પોર્ટ પર આવે.',
-    'The switch has learnt nothing yet. It only learns when a frame arrives on a port.',
-  ),
+  ifaces: H('આ ઉપકરણ પર એકેય પોર્ટ નથી.', 'इस डिवाइस पर कोई port नहीं।', 'No ports on this device.'),
+  routes: H('એકેય રસ્તો નથી — એટલે પોતાના નેટવર્કની બહાર ક્યાંય પહોંચાશે નહીં.', 'अभी कोई रास्ता नहीं — इसलिए अपने network के बाहर कहीं नहीं पहुँच सकता।', 'No paths yet, so nothing beyond its own network can be reached.'),
+  arp: H('હજી કોઈને ઓળખતું નથી. આ ઉપકરણ જેની સાથે વાત કરશે તેનું hardware સરનામું અહીં લખાઈ જશે.', 'अभी किसी को नहीं जानता। यह device जिससे भी बात करेगा उसका hardware address यहाँ लिख जाएगा।', 'It knows nobody yet. Whoever this device talks to gets written down here.'),
+  mac: H('Switch હજી કશું શીખ્યું નથી. એ ત્યારે જ શીખે છે જ્યારે કોઈ frame એના પોર્ટ પર આવે.', 'Switch ने अभी कुछ नहीं सीखा। यह तभी सीखता है जब कोई frame इसके port पर आता है।', 'The switch has learnt nothing yet. It only learns when a frame arrives on a port.'),
 }
 
 const HEAD: Record<TableId, string[]> = {

@@ -1,7 +1,7 @@
 import type { ConfigureSpec } from '../components/ConfigureStage'
 import { Network } from '../engine/network'
 
-const H = (gu: string, en: string) => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string) => ({ gu, hi, en })
 
 function addr(n: Network, id: string, ifn: string, ip: string, mask: string) {
   const i = n.get(id)!.iface(ifn)!
@@ -50,137 +50,101 @@ export const n7l1Config: ConfigureSpec = {
   tasks: [
     {
       id: 'brief',
-      instruction: H(
-        'ક્લાયન્ટ બ્રીફ વાંચો, પછી LAN બાજુ (Gi0/0) ચાલુ કરો: 192.168.10.1 / 255.255.255.0',
-        'Read the brief, then bring up the LAN side (Gi0/0): 192.168.10.1 / 255.255.255.0',
-      ),
-      why: H(
-        '"અમારી નાની ઓફિસ છે, દસેક લોકો. બધાને ઈન્ટરનેટ જોઈએ. અમે કોઈનેય જાતે સરનામું ટાઈપ કરાવવા માગતા નથી. ISP એ અમને એક જ public સરનામું આપ્યું છે." — પહેલું પગલું: ઓફિસની અંદરની બાજુ ઊભી કરો.',
-        '"We are a small office, about ten people. Everyone needs internet. We do not want anyone typing addresses by hand. The ISP gave us one public address." — First step: stand up the inside of the office.',
-      ),
+      instruction: H('ક્લાયન્ટ બ્રીફ વાંચો, પછી LAN બાજુ (Gi0/0) ચાલુ કરો: 192.168.10.1 / 255.255.255.0', 'Client brief पढ़ो, फिर LAN तरफ़ (Gi0/0) चालू करो: 192.168.10.1 / 255.255.255.0', 'Read the brief, then bring up the LAN side (Gi0/0): 192.168.10.1 / 255.255.255.0'),
+      why: H('"અમારી નાની ઓફિસ છે, દસેક લોકો. બધાને ઈન્ટરનેટ જોઈએ. અમે કોઈનેય જાતે સરનામું ટાઈપ કરાવવા માગતા નથી. ISP એ અમને એક જ public સરનામું આપ્યું છે." — પહેલું પગલું: ઓફિસની અંદરની બાજુ ઊભી કરો.', '"हमारा छोटा office है, दस-एक लोग। सबको internet चाहिए। हम किसी को हाथ से address type नहीं कराना चाहते। ISP ने हमें एक ही public address दिया है।" — पहला कदम: office की अंदर की तरफ़ खड़ी करो।', '"We are a small office, about ten people. Everyone needs internet. We do not want anyone typing addresses by hand. The ISP gave us one public address." — First step: stand up the inside of the office.'),
       hints: [
-        H('Router નું LAN interface Gi0/0 છે.', 'The LAN interface on the router is Gi0/0.'),
-        H('interface Gi0/0 → ip address … → no shutdown', 'interface Gi0/0 → ip address … → no shutdown'),
-        H(
-          'enable\nconf t\ninterface Gi0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown',
-          'enable\nconf t\ninterface Gi0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown',
-        ),
+        H('Router નું LAN interface Gi0/0 છે.', 'Router का LAN interface Gi0/0 है।', 'The LAN interface on the router is Gi0/0.'),
+        H('interface Gi0/0 → ip address … → no shutdown', 'interface Gi0/0 → ip address … → no shutdown', 'interface Gi0/0 → ip address … → no shutdown'),
+        H('enable\nconf t\ninterface Gi0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown', 'enable\nconf t\ninterface Gi0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown', 'enable\nconf t\ninterface Gi0/0\nip address 192.168.10.1 255.255.255.0\nno shutdown'),
       ],
       check: (n) => {
         const i = n.get('r1')?.iface('Gi0/0')
         return i?.ip === '192.168.10.1' && !i.shutdown
       },
-      done: H('LAN બાજુ જીવતી છે', 'The LAN side is alive'),
+      done: H('LAN બાજુ જીવતી છે', 'LAN तरफ़ चालू है', 'The LAN side is alive'),
     },
     {
       id: 'wan',
-      instruction: H(
-        'WAN બાજુ (Gi0/1) ચાલુ કરો: 203.0.113.2 / 255.255.255.252',
-        'Bring up the WAN side (Gi0/1): 203.0.113.2 / 255.255.255.252',
-      ),
-      why: H('ISP એ આ સરનામું આપ્યું છે. એની બાજુ 203.0.113.1 છે.', 'The ISP handed you this address; their end is 203.0.113.1.'),
+      instruction: H('WAN બાજુ (Gi0/1) ચાલુ કરો: 203.0.113.2 / 255.255.255.252', 'WAN तरफ़ (Gi0/1) चालू करो: 203.0.113.2 / 255.255.255.252', 'Bring up the WAN side (Gi0/1): 203.0.113.2 / 255.255.255.252'),
+      why: H('ISP એ આ સરનામું આપ્યું છે. એની બાજુ 203.0.113.1 છે.', 'ISP ने यह address दिया है। उसकी तरफ़ 203.0.113.1 है।', 'The ISP handed you this address; their end is 203.0.113.1.'),
       hints: [
-        H('બીજું interface.', 'The other interface.'),
-        H('/30 એટલે mask 255.255.255.252.', 'A /30 means mask 255.255.255.252.'),
-        H(
-          'interface Gi0/1\nip address 203.0.113.2 255.255.255.252\nno shutdown',
-          'interface Gi0/1\nip address 203.0.113.2 255.255.255.252\nno shutdown',
-        ),
+        H('બીજું interface.', 'दूसरा interface।', 'The other interface.'),
+        H('/30 એટલે mask 255.255.255.252.', '/30 यानी mask 255.255.255.252।', 'A /30 means mask 255.255.255.252.'),
+        H('interface Gi0/1\nip address 203.0.113.2 255.255.255.252\nno shutdown', 'interface Gi0/1\nip address 203.0.113.2 255.255.255.252\nno shutdown', 'interface Gi0/1\nip address 203.0.113.2 255.255.255.252\nno shutdown'),
       ],
       check: (n) => {
         const i = n.get('r1')?.iface('Gi0/1')
         return i?.ip === '203.0.113.2' && !i.shutdown
       },
-      done: H('ISP સાથે જોડાણ', 'Connected to the ISP'),
+      done: H('ISP સાથે જોડાણ', 'ISP से जुड़ाव', 'Connected to the ISP'),
     },
     {
       id: 'default',
-      instruction: H('ઈન્ટરનેટ તરફનો default route ઉમેરો (via 203.0.113.1)', 'Add the default route toward the internet (via 203.0.113.1)'),
-      why: H(
-        'Router ને આખા ઈન્ટરનેટના રસ્તા યાદ રાખવાની જરૂર નથી. એક લાઈન પૂરતી છે: "જે ખબર ન હોય એ બધું ISP ને મોકલી દો."',
-        'The router does not need to memorise the internet. One line is enough: "anything I do not know, send to the ISP".',
-      ),
+      instruction: H('ઈન્ટરનેટ તરફનો default route ઉમેરો (via 203.0.113.1)', 'Internet की तरफ़ default route जोड़ो (via 203.0.113.1)', 'Add the default route toward the internet (via 203.0.113.1)'),
+      why: H('Router ને આખા ઈન્ટરનેટના રસ્તા યાદ રાખવાની જરૂર નથી. એક લાઈન પૂરતી છે: "જે ખબર ન હોય એ બધું ISP ને મોકલી દો."', 'Router को पूरे internet के रास्ते याद रखने की ज़रूरत नहीं। एक line काफ़ी है: "जो पता न हो वह सब ISP को भेज दो।"', 'The router does not need to memorise the internet. One line is enough: "anything I do not know, send to the ISP".'),
       hints: [
-        H('0.0.0.0 0.0.0.0 એટલે "બધું".', '0.0.0.0 0.0.0.0 means "everything".'),
-        H('ip route 0.0.0.0 0.0.0.0 <ISP નું સરનામું>', 'ip route 0.0.0.0 0.0.0.0 <ISP address>'),
-        H('exit\nip route 0.0.0.0 0.0.0.0 203.0.113.1', 'exit\nip route 0.0.0.0 0.0.0.0 203.0.113.1'),
+        H('0.0.0.0 0.0.0.0 એટલે "બધું".', '0.0.0.0 0.0.0.0 यानी "सब कुछ"।', '0.0.0.0 0.0.0.0 means "everything".'),
+        H('ip route 0.0.0.0 0.0.0.0 <ISP નું સરનામું>', 'ip route 0.0.0.0 0.0.0.0 <ISP का address>', 'ip route 0.0.0.0 0.0.0.0 <ISP address>'),
+        H('exit\nip route 0.0.0.0 0.0.0.0 203.0.113.1', 'exit\nip route 0.0.0.0 0.0.0.0 203.0.113.1', 'exit\nip route 0.0.0.0 0.0.0.0 203.0.113.1'),
       ],
       check: (n) => !!n.get('r1')?.staticRoutes.some((r) => r.prefix === '0.0.0.0'),
-      done: H('Gateway of last resort સેટ', 'Gateway of last resort is set'),
+      done: H('Gateway of last resort સેટ', 'Gateway of last resort set', 'Gateway of last resort is set'),
     },
     {
       id: 'dhcp',
-      instruction: H(
-        'DHCP ગોઠવો: .1 થી .9 અનામત, pool નું નામ OFFICE, gateway 192.168.10.1',
-        'Set up DHCP: reserve .1 to .9, name the pool OFFICE, gateway 192.168.10.1',
-      ),
-      why: H('ક્લાયન્ટે કહ્યું હતું — કોઈએ જાતે સરનામું ટાઈપ કરવું નહીં પડે.', 'The client asked for this: nobody should have to type an address.'),
+      instruction: H('DHCP ગોઠવો: .1 થી .9 અનામત, pool નું નામ OFFICE, gateway 192.168.10.1', 'DHCP set करो: .1 से .9 reserved, pool का नाम OFFICE, gateway 192.168.10.1', 'Set up DHCP: reserve .1 to .9, name the pool OFFICE, gateway 192.168.10.1'),
+      why: H('ક્લાયન્ટે કહ્યું હતું — કોઈએ જાતે સરનામું ટાઈપ કરવું નહીં પડે.', 'Client ने कहा था — किसी को हाथ से address type नहीं करना पड़ेगा।', 'The client asked for this: nobody should have to type an address.'),
       hints: [
-        H('પહેલાં excluded, પછી pool.', 'Excluded addresses first, then the pool.'),
-        H('ip dhcp excluded-address … → ip dhcp pool OFFICE → network … → default-router …', 'ip dhcp excluded-address … → ip dhcp pool OFFICE → network … → default-router …'),
-        H(
-          'ip dhcp excluded-address 192.168.10.1 192.168.10.9\nip dhcp pool OFFICE\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1\ndns-server 8.8.8.8',
-          'ip dhcp excluded-address 192.168.10.1 192.168.10.9\nip dhcp pool OFFICE\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1\ndns-server 8.8.8.8',
-        ),
+        H('પહેલાં excluded, પછી pool.', 'पहले excluded, फिर pool।', 'Excluded addresses first, then the pool.'),
+        H('ip dhcp excluded-address … → ip dhcp pool OFFICE → network … → default-router …', 'ip dhcp excluded-address … → ip dhcp pool OFFICE → network … → default-router …', 'ip dhcp excluded-address … → ip dhcp pool OFFICE → network … → default-router …'),
+        H('ip dhcp excluded-address 192.168.10.1 192.168.10.9\nip dhcp pool OFFICE\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1\ndns-server 8.8.8.8', 'ip dhcp excluded-address 192.168.10.1 192.168.10.9\nip dhcp pool OFFICE\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1\ndns-server 8.8.8.8', 'ip dhcp excluded-address 192.168.10.1 192.168.10.9\nip dhcp pool OFFICE\nnetwork 192.168.10.0 255.255.255.0\ndefault-router 192.168.10.1\ndns-server 8.8.8.8'),
       ],
       check: (n) => {
         const p = n.get('r1')?.dhcpPools.find((x) => x.name.toLowerCase() === 'office')
         return p?.network === '192.168.10.0' && !!p.gateway
       },
-      done: H('DHCP સર્વર તૈયાર', 'The DHCP server is ready'),
+      done: H('DHCP સર્વર તૈયાર', 'DHCP server तैयार', 'The DHCP server is ready'),
     },
     {
       id: 'nat',
-      instruction: H(
-        'NAT ગોઠવો જેથી બધા એક જ public સરનામા પાછળથી બહાર જાય',
-        'Configure NAT so everyone leaves behind the one public address',
-      ),
-      why: H(
-        'ISP એ એક જ સરનામું આપ્યું છે, અને 192.168.x ઈન્ટરનેટ પર ચાલતું નથી. ACL + inside/outside + overload — ત્રણેય જોઈશે.',
-        'The ISP gave one address, and 192.168.x does not travel the internet. You need all three pieces: the ACL, inside/outside, and overload.',
-      ),
+      instruction: H('NAT ગોઠવો જેથી બધા એક જ public સરનામા પાછળથી બહાર જાય', 'NAT set करो ताकि सब एक ही public address के पीछे से बाहर जाएँ', 'Configure NAT so everyone leaves behind the one public address'),
+      why: H('ISP એ એક જ સરનામું આપ્યું છે, અને 192.168.x ઈન્ટરનેટ પર ચાલતું નથી. ACL + inside/outside + overload — ત્રણેય જોઈશે.', 'ISP ने एक ही address दिया है, और 192.168.x internet पर नहीं चलता। ACL + inside/outside + overload — तीनों चाहिए।', 'The ISP gave one address, and 192.168.x does not travel the internet. You need all three pieces: the ACL, inside/outside, and overload.'),
       hints: [
-        H('પહેલાં ACL, પછી interfaces, પછી એક global લાઈન.', 'ACL first, then the interfaces, then one global line.'),
-        H('access-list 1 permit 192.168.10.0 0.0.0.255 → ip nat inside / outside → ip nat inside source list 1 interface Gi0/1 overload', 'access-list 1 permit 192.168.10.0 0.0.0.255 → ip nat inside / outside → ip nat inside source list 1 interface Gi0/1 overload'),
-        H(
-          'exit\naccess-list 1 permit 192.168.10.0 0.0.0.255\ninterface Gi0/0\nip nat inside\ninterface Gi0/1\nip nat outside\nexit\nip nat inside source list 1 interface Gi0/1 overload',
-          'exit\naccess-list 1 permit 192.168.10.0 0.0.0.255\ninterface Gi0/0\nip nat inside\ninterface Gi0/1\nip nat outside\nexit\nip nat inside source list 1 interface Gi0/1 overload',
-        ),
+        H('પહેલાં ACL, પછી interfaces, પછી એક global લાઈન.', 'पहले ACL, फिर interfaces, फिर एक global line।', 'ACL first, then the interfaces, then one global line.'),
+        H('access-list 1 permit 192.168.10.0 0.0.0.255 → ip nat inside / outside → ip nat inside source list 1 interface Gi0/1 overload', 'access-list 1 permit 192.168.10.0 0.0.0.255 → ip nat inside / outside → ip nat inside source list 1 interface Gi0/1 overload', 'access-list 1 permit 192.168.10.0 0.0.0.255 → ip nat inside / outside → ip nat inside source list 1 interface Gi0/1 overload'),
+        H('exit\naccess-list 1 permit 192.168.10.0 0.0.0.255\ninterface Gi0/0\nip nat inside\ninterface Gi0/1\nip nat outside\nexit\nip nat inside source list 1 interface Gi0/1 overload', 'exit\naccess-list 1 permit 192.168.10.0 0.0.0.255\ninterface Gi0/0\nip nat inside\ninterface Gi0/1\nip nat outside\nexit\nip nat inside source list 1 interface Gi0/1 overload', 'exit\naccess-list 1 permit 192.168.10.0 0.0.0.255\ninterface Gi0/0\nip nat inside\ninterface Gi0/1\nip nat outside\nexit\nip nat inside source list 1 interface Gi0/1 overload'),
       ],
       check: (n) => {
         const nat = n.get('r1')?.nat
         return !!nat?.overload && !!nat.inside.length && !!nat.outside.length && !!nat.aclId
       },
-      done: H('એક public સરનામા પાછળ આખી ઓફિસ', 'The whole office hides behind one public address'),
+      done: H('એક public સરનામા પાછળ આખી ઓફિસ', 'एक public address के पीछे पूरा office', 'The whole office hides behind one public address'),
     },
     {
       id: 'clients',
-      instruction: H('PC1 અને PC2 પર DHCP થી સરનામાં લો', 'Get addresses by DHCP on PC1 and PC2'),
+      instruction: H('PC1 અને PC2 પર DHCP થી સરનામાં લો', 'PC1 और PC2 पर DHCP से address लो', 'Get addresses by DHCP on PC1 and PC2'),
       hints: [
-        H('બંને PC ટેબ પર જવું પડશે.', 'You will need both PC tabs.'),
-        H('interface e0 → ip address dhcp', 'interface e0 → ip address dhcp'),
-        H('enable\nconf t\ninterface e0\nip address dhcp', 'enable\nconf t\ninterface e0\nip address dhcp'),
+        H('બંને PC ટેબ પર જવું પડશે.', 'दोनों PC tab पर जाना पड़ेगा।', 'You will need both PC tabs.'),
+        H('interface e0 → ip address dhcp', 'interface e0 → ip address dhcp', 'interface e0 → ip address dhcp'),
+        H('enable\nconf t\ninterface e0\nip address dhcp', 'enable\nconf t\ninterface e0\nip address dhcp', 'enable\nconf t\ninterface e0\nip address dhcp'),
       ],
       check: (n) => !!n.get('pc1')?.iface('e0')?.ip && !!n.get('pc2')?.iface('e0')?.ip,
-      done: H('બંને PC આપોઆપ ગોઠવાઈ ગયા', 'Both PCs configured themselves'),
+      done: H('બંને PC આપોઆપ ગોઠવાઈ ગયા', 'दोनों PC अपने-आप set हो गए', 'Both PCs configured themselves'),
     },
     {
       id: 'internet',
-      instruction: H('PC1 પરથી ઈન્ટરનેટ (198.51.100.20) ને ping કરો', 'From PC1, ping the internet at 198.51.100.20'),
-      why: H('આ જ ક્લાયન્ટની ખરી કસોટી છે.', 'This is the test the client actually cares about.'),
+      instruction: H('PC1 પરથી ઈન્ટરનેટ (198.51.100.20) ને ping કરો', 'PC1 से internet (198.51.100.20) को ping करो', 'From PC1, ping the internet at 198.51.100.20'),
+      why: H('આ જ ક્લાયન્ટની ખરી કસોટી છે.', 'यही client की असली कसौटी है।', 'This is the test the client actually cares about.'),
       hints: [
-        H('PC1 ટેબ.', 'The PC1 tab.'),
-        H('enable → ping 198.51.100.20', 'enable → ping 198.51.100.20'),
-        H('end\nping 198.51.100.20', 'end\nping 198.51.100.20'),
+        H('PC1 ટેબ.', 'PC1 tab।', 'The PC1 tab.'),
+        H('enable → ping 198.51.100.20', 'enable → ping 198.51.100.20', 'enable → ping 198.51.100.20'),
+        H('end\nping 198.51.100.20', 'end\nping 198.51.100.20', 'end\nping 198.51.100.20'),
       ],
       check: (n) => n.ping('pc1', '198.51.100.20').ok,
-      done: H('ઓફિસ ઈન્ટરનેટ પર છે', 'The office is on the internet'),
+      done: H('ઓફિસ ઈન્ટરનેટ પર છે', 'Office internet पर है', 'The office is on the internet'),
     },
   ],
-  success: H(
-    'પ્રોજેક્ટ પૂરો. તમે એક ખાલી router લઈને દસ લોકોની ઓફિસ ચાલુ કરી — addressing, DHCP, default routing અને NAT, બધું એકસાથે કામ કરતું. Router પર આ ત્રણ લખીને ક્લાયન્ટને બતાવો: "show ip interface brief", "show ip dhcp binding", "show ip nat translations".',
-    'Project complete. You took a bare router and put a ten-person office online: addressing, DHCP, default routing and NAT, all working together. Show the client these three on the router: "show ip interface brief", "show ip dhcp binding" and "show ip nat translations".',
-  ),
+  success: H('પ્રોજેક્ટ પૂરો. તમે એક ખાલી router લઈને દસ લોકોની ઓફિસ ચાલુ કરી — addressing, DHCP, default routing અને NAT, બધું એકસાથે કામ કરતું. Router પર આ ત્રણ લખીને ક્લાયન્ટને બતાવો: "show ip interface brief", "show ip dhcp binding", "show ip nat translations".', 'Project पूरा। आपने एक खाली router लेकर दस लोगों का office चालू किया — addressing, DHCP, default routing और NAT, सब एक साथ काम करता। Router पर ये तीन लिखकर client को दिखाओ: "show ip interface brief", "show ip dhcp binding", "show ip nat translations"।', 'Project complete. You took a bare router and put a ten-person office online: addressing, DHCP, default routing and NAT, all working together. Show the client these three on the router: "show ip interface brief", "show ip dhcp binding" and "show ip nat translations".'),
 }
 
 /* ═══════════ Project 2 · Small Business, departments apart ═══════════ */
@@ -224,126 +188,81 @@ export const n7l2Config: ConfigureSpec = {
   tasks: [
     {
       id: 'vlans',
-      instruction: H(
-        'VLAN 10 (SALES) અને VLAN 20 (HR) બનાવો',
-        'Create VLAN 10 (SALES) and VLAN 20 (HR)',
-      ),
-      why: H(
-        '"અમારે Sales અને HR ને અલગ રાખવાં છે. HR નો ડેટા Sales ના લોકો ન જોઈ શકે. પણ બંનેએ એક જ printer અને એક જ ઈન્ટરનેટ વાપરવાનાં છે." — પહેલાં જૂથ પાડીએ.',
-        '"We want Sales and HR kept apart. Sales must not see HR data. But both share one printer and one internet line." — Start by making the groups.',
-      ),
+      instruction: H('VLAN 10 (SALES) અને VLAN 20 (HR) બનાવો', 'VLAN 10 (SALES) और VLAN 20 (HR) बनाओ', 'Create VLAN 10 (SALES) and VLAN 20 (HR)'),
+      why: H('"અમારે Sales અને HR ને અલગ રાખવાં છે. HR નો ડેટા Sales ના લોકો ન જોઈ શકે. પણ બંનેએ એક જ printer અને એક જ ઈન્ટરનેટ વાપરવાનાં છે." — પહેલાં જૂથ પાડીએ.', '"हमें Sales और HR को अलग रखना है। HR का data Sales के लोग न देख सकें। पर दोनों को एक ही printer और एक ही internet इस्तेमाल करना है।" — पहले group बनाएँ।', '"We want Sales and HR kept apart. Sales must not see HR data. But both share one printer and one internet line." — Start by making the groups.'),
       hints: [
-        H('Switch પર બે VLAN.', 'Two VLANs on the switch.'),
-        H('vlan 10 → name SALES · vlan 20 → name HR', 'vlan 10 → name SALES · vlan 20 → name HR'),
-        H(
-          'enable\nconf t\nvlan 10\nname SALES\nexit\nvlan 20\nname HR',
-          'enable\nconf t\nvlan 10\nname SALES\nexit\nvlan 20\nname HR',
-        ),
+        H('Switch પર બે VLAN.', 'Switch पर दो VLAN।', 'Two VLANs on the switch.'),
+        H('vlan 10 → name SALES · vlan 20 → name HR', 'vlan 10 → name SALES · vlan 20 → name HR', 'vlan 10 → name SALES · vlan 20 → name HR'),
+        H('enable\nconf t\nvlan 10\nname SALES\nexit\nvlan 20\nname HR', 'enable\nconf t\nvlan 10\nname SALES\nexit\nvlan 20\nname HR', 'enable\nconf t\nvlan 10\nname SALES\nexit\nvlan 20\nname HR'),
       ],
       check: (n) => !!n.get('sw')?.vlans.get(10) && !!n.get('sw')?.vlans.get(20),
-      done: H('બે જૂથ બન્યાં', 'Two groups exist'),
+      done: H('બે જૂથ બન્યાં', 'दो group बने', 'Two groups exist'),
     },
     {
       id: 'ports',
-      instruction: H(
-        'Fa0/1 અને Fa0/2 ને VLAN 10 માં, Fa0/3 અને Fa0/4 ને VLAN 20 માં મૂકો',
-        'Put Fa0/1 and Fa0/2 into VLAN 10, and Fa0/3 and Fa0/4 into VLAN 20',
-      ),
+      instruction: H('Fa0/1 અને Fa0/2 ને VLAN 10 માં, Fa0/3 અને Fa0/4 ને VLAN 20 માં મૂકો', 'Fa0/1 और Fa0/2 को VLAN 10 में, Fa0/3 और Fa0/4 को VLAN 20 में रखो', 'Put Fa0/1 and Fa0/2 into VLAN 10, and Fa0/3 and Fa0/4 into VLAN 20'),
       hints: [
-        H('દરેક port પર બે લાઈન.', 'Two lines on each port.'),
-        H('switchport mode access → switchport access vlan <id>', 'switchport mode access → switchport access vlan <id>'),
-        H(
-          'interface Fa0/1\nswitchport mode access\nswitchport access vlan 10\ninterface Fa0/2\nswitchport access vlan 10\ninterface Fa0/3\nswitchport access vlan 20\ninterface Fa0/4\nswitchport access vlan 20',
-          'interface Fa0/1\nswitchport mode access\nswitchport access vlan 10\ninterface Fa0/2\nswitchport access vlan 10\ninterface Fa0/3\nswitchport access vlan 20\ninterface Fa0/4\nswitchport access vlan 20',
-        ),
+        H('દરેક port પર બે લાઈન.', 'हर port पर दो line।', 'Two lines on each port.'),
+        H('switchport mode access → switchport access vlan <id>', 'switchport mode access → switchport access vlan <id>', 'switchport mode access → switchport access vlan <id>'),
+        H('interface Fa0/1\nswitchport mode access\nswitchport access vlan 10\ninterface Fa0/2\nswitchport access vlan 10\ninterface Fa0/3\nswitchport access vlan 20\ninterface Fa0/4\nswitchport access vlan 20', 'interface Fa0/1\nswitchport mode access\nswitchport access vlan 10\ninterface Fa0/2\nswitchport access vlan 10\ninterface Fa0/3\nswitchport access vlan 20\ninterface Fa0/4\nswitchport access vlan 20', 'interface Fa0/1\nswitchport mode access\nswitchport access vlan 10\ninterface Fa0/2\nswitchport access vlan 10\ninterface Fa0/3\nswitchport access vlan 20\ninterface Fa0/4\nswitchport access vlan 20'),
       ],
       check: (n) => {
         const p = (x: string) => n.get('sw')?.iface(x)?.switchport?.accessVlan
         return p('Fa0/1') === 10 && p('Fa0/2') === 10 && p('Fa0/3') === 20 && p('Fa0/4') === 20
       },
-      done: H('દરેક ડિવાઇસ પોતાના જૂથમાં', 'Every device is in its group'),
+      done: H('દરેક ડિવાઇસ પોતાના જૂથમાં', 'हर device अपने group में', 'Every device is in its group'),
     },
     {
       id: 'svis',
-      instruction: H(
-        'બંને VLAN માટે SVI બનાવો: Vlan10 = 10.10.10.1/24, Vlan20 = 10.20.20.1/24',
-        'Create an SVI for each VLAN: Vlan10 = 10.10.10.1/24 and Vlan20 = 10.20.20.1/24',
-      ),
-      why: H(
-        'દરેક VLAN ને પોતાનું gateway જોઈએ. Switch ની અંદર જ એક "કાલ્પનિક interface" બનાવીએ — એને SVI કહે છે.',
-        'Each VLAN needs its own gateway. We build a virtual interface inside the switch itself, called an SVI.',
-      ),
+      instruction: H('બંને VLAN માટે SVI બનાવો: Vlan10 = 10.10.10.1/24, Vlan20 = 10.20.20.1/24', 'दोनों VLAN के लिए SVI बनाओ: Vlan10 = 10.10.10.1/24, Vlan20 = 10.20.20.1/24', 'Create an SVI for each VLAN: Vlan10 = 10.10.10.1/24 and Vlan20 = 10.20.20.1/24'),
+      why: H('દરેક VLAN ને પોતાનું gateway જોઈએ. Switch ની અંદર જ એક "કાલ્પનિક interface" બનાવીએ — એને SVI કહે છે.', 'हर VLAN को अपना gateway चाहिए। Switch के अंदर ही एक "काल्पनिक interface" बनाएँ — इसे SVI कहते हैं।', 'Each VLAN needs its own gateway. We build a virtual interface inside the switch itself, called an SVI.'),
       hints: [
-        H('interface Vlan10 લખો — એ આપોઆપ બની જશે.', 'Type interface Vlan10 and it is created for you.'),
-        H('interface Vlan10 → ip address 10.10.10.1 255.255.255.0', 'interface Vlan10 → ip address 10.10.10.1 255.255.255.0'),
-        H(
-          'interface Vlan10\nip address 10.10.10.1 255.255.255.0\ninterface Vlan20\nip address 10.20.20.1 255.255.255.0',
-          'interface Vlan10\nip address 10.10.10.1 255.255.255.0\ninterface Vlan20\nip address 10.20.20.1 255.255.255.0',
-        ),
+        H('interface Vlan10 લખો — એ આપોઆપ બની જશે.', 'interface Vlan10 लिखो — वह अपने-आप बन जाएगा।', 'Type interface Vlan10 and it is created for you.'),
+        H('interface Vlan10 → ip address 10.10.10.1 255.255.255.0', 'interface Vlan10 → ip address 10.10.10.1 255.255.255.0', 'interface Vlan10 → ip address 10.10.10.1 255.255.255.0'),
+        H('interface Vlan10\nip address 10.10.10.1 255.255.255.0\ninterface Vlan20\nip address 10.20.20.1 255.255.255.0', 'interface Vlan10\nip address 10.10.10.1 255.255.255.0\ninterface Vlan20\nip address 10.20.20.1 255.255.255.0', 'interface Vlan10\nip address 10.10.10.1 255.255.255.0\ninterface Vlan20\nip address 10.20.20.1 255.255.255.0'),
       ],
       check: (n) => svi(n, 10)?.ip === '10.10.10.1' && svi(n, 20)?.ip === '10.20.20.1',
-      done: H('બંને VLAN ને gateway મળ્યું', 'Both VLANs have a gateway'),
+      done: H('બંને VLAN ને gateway મળ્યું', 'दोनों VLAN को gateway मिला', 'Both VLANs have a gateway'),
     },
     {
       id: 'routing',
-      instruction: H('Switch પર routing ચાલુ કરો', 'Turn on routing on the switch'),
-      why: H(
-        'SVI બની ગયાં છતાં switch હજી બે VLAN વચ્ચે કશું પસાર નહીં કરે — એ Layer 2 ડિવાઇસ છે. એક લાઈન એને Layer 3 બનાવે છે.',
-        'The SVIs exist, but the switch still passes nothing between the VLANs — it is a layer 2 device. One line turns it into a layer 3 one.',
-      ),
+      instruction: H('Switch પર routing ચાલુ કરો', 'Switch पर routing चालू करो', 'Turn on routing on the switch'),
+      why: H('SVI બની ગયાં છતાં switch હજી બે VLAN વચ્ચે કશું પસાર નહીં કરે — એ Layer 2 ડિવાઇસ છે. એક લાઈન એને Layer 3 બનાવે છે.', 'SVI बन गए फिर भी switch अभी दो VLAN के बीच कुछ pass नहीं करेगा — यह Layer 2 device है। एक line इसे Layer 3 बनाती है।', 'The SVIs exist, but the switch still passes nothing between the VLANs — it is a layer 2 device. One line turns it into a layer 3 one.'),
       hints: [
-        H('Global config માં એક લાઈન.', 'One line in global config.'),
-        H('ip routing', 'ip routing'),
-        H('exit\nip routing', 'exit\nip routing'),
+        H('Global config માં એક લાઈન.', 'Global config में एक line।', 'One line in global config.'),
+        H('ip routing', 'ip routing', 'ip routing'),
+        H('exit\nip routing', 'exit\nip routing', 'exit\nip routing'),
       ],
       check: (n) => !!n.get('sw')?.ipRouting,
-      done: H('Switch હવે routing કરે છે', 'The switch routes now'),
+      done: H('Switch હવે routing કરે છે', 'Switch अब routing करता है', 'The switch routes now'),
     },
     {
       id: 'reach',
-      instruction: H(
-        'ચકાસો કે SALES-PC હવે HR-PC સુધી પહોંચે છે (10.20.20.10)',
-        'Check that SALES-PC can now reach HR-PC at 10.20.20.10',
-      ),
-      why: H(
-        'એક ક્ષણ માટે બધું જોડાયેલું છે. હવે આપણે જાણીજોઈને ફક્ત જરૂરી રસ્તો ખુલ્લો રાખીશું.',
-        'For a moment everything is connected. Next we deliberately keep open only what is needed.',
-      ),
+      instruction: H('ચકાસો કે SALES-PC હવે HR-PC સુધી પહોંચે છે (10.20.20.10)', 'जाँचो कि SALES-PC अब HR-PC तक पहुँचता है (10.20.20.10)', 'Check that SALES-PC can now reach HR-PC at 10.20.20.10'),
+      why: H('એક ક્ષણ માટે બધું જોડાયેલું છે. હવે આપણે જાણીજોઈને ફક્ત જરૂરી રસ્તો ખુલ્લો રાખીશું.', 'एक पल के लिए सब जुड़ा हुआ है। अब हम जान-बूझकर सिर्फ़ ज़रूरी रास्ता खुला रखेंगे।', 'For a moment everything is connected. Next we deliberately keep open only what is needed.'),
       hints: [
-        H('SALES-PC ટેબ પર જાઓ.', 'Go to the SALES-PC tab.'),
-        H('enable → ping 10.20.20.10', 'enable → ping 10.20.20.10'),
-        H('enable\nping 10.20.20.10', 'enable\nping 10.20.20.10'),
+        H('SALES-PC ટેબ પર જાઓ.', 'SALES-PC tab पर जाओ।', 'Go to the SALES-PC tab.'),
+        H('enable → ping 10.20.20.10', 'enable → ping 10.20.20.10', 'enable → ping 10.20.20.10'),
+        H('enable\nping 10.20.20.10', 'enable\nping 10.20.20.10', 'enable\nping 10.20.20.10'),
       ],
       check: (n) => n.ping('sales1', '10.20.20.10').ok,
-      done: H('Inter-VLAN routing ચાલે છે', 'Inter-VLAN routing works'),
+      done: H('Inter-VLAN routing ચાલે છે', 'Inter-VLAN routing चल रहा है', 'Inter-VLAN routing works'),
     },
     {
       id: 'protect',
-      instruction: H(
-        'હવે ક્લાયન્ટની શરત પૂરી કરો: Sales ને HR-SRV (10.20.20.50) સુધી જતાં રોકો, બાકી બધું ચાલુ રાખો',
-        'Now meet the client requirement: stop Sales from reaching HR-SRV (10.20.20.50), leaving everything else working',
-      ),
-      why: H(
-        'આખું VLAN બંધ કરવું સહેલું છે, પણ ક્લાયન્ટને એ નથી જોઈતું. ફક્ત એક સર્વર સુધીનો રસ્તો બંધ કરવાનો છે.',
-        'Blocking the whole VLAN would be easy, but that is not what the client asked for. Only the path to one server must close.',
-      ),
+      instruction: H('હવે ક્લાયન્ટની શરત પૂરી કરો: Sales ને HR-SRV (10.20.20.50) સુધી જતાં રોકો, બાકી બધું ચાલુ રાખો', 'अब client की शर्त पूरी करो: Sales को HR-SRV (10.20.20.50) तक जाने से रोको, बाकी सब चालू रखो', 'Now meet the client requirement: stop Sales from reaching HR-SRV (10.20.20.50), leaving everything else working'),
+      why: H('આખું VLAN બંધ કરવું સહેલું છે, પણ ક્લાયન્ટને એ નથી જોઈતું. ફક્ત એક સર્વર સુધીનો રસ્તો બંધ કરવાનો છે.', 'पूरा VLAN बंद करना आसान है, पर client को वह नहीं चाहिए। सिर्फ़ एक server तक का रास्ता बंद करना है।', 'Blocking the whole VLAN would be easy, but that is not what the client asked for. Only the path to one server must close.'),
       hints: [
-        H('Extended ACL, અને એને Vlan10 પર inbound લગાવો.', 'An extended ACL, applied inbound on Vlan10.'),
-        H('access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50 → permit ip any any', 'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50 → permit ip any any'),
-        H(
-          'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50\naccess-list 110 permit ip any any\ninterface Vlan10\nip access-group 110 in',
-          'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50\naccess-list 110 permit ip any any\ninterface Vlan10\nip access-group 110 in',
-        ),
+        H('Extended ACL, અને એને Vlan10 પર inbound લગાવો.', 'Extended ACL, और इसे Vlan10 पर inbound लगाओ।', 'An extended ACL, applied inbound on Vlan10.'),
+        H('access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50 → permit ip any any', 'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50 → permit ip any any', 'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50 → permit ip any any'),
+        H('access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50\naccess-list 110 permit ip any any\ninterface Vlan10\nip access-group 110 in', 'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50\naccess-list 110 permit ip any any\ninterface Vlan10\nip access-group 110 in', 'access-list 110 deny ip 10.10.10.0 0.0.0.255 host 10.20.20.50\naccess-list 110 permit ip any any\ninterface Vlan10\nip access-group 110 in'),
       ],
       check: (n) =>
         !n.ping('sales1', '10.20.20.50').ok &&
         n.ping('sales1', '10.20.20.10').ok &&
         n.ping('hr1', '10.10.10.10').ok,
-      done: H('HR નો સર્વર સુરક્ષિત, બાકી બધું ચાલુ', 'The HR server is protected, everything else still runs'),
+      done: H('HR નો સર્વર સુરક્ષિત, બાકી બધું ચાલુ', 'HR का server सुरक्षित, बाकी सब चालू', 'The HR server is protected, everything else still runs'),
     },
   ],
-  success: H(
-    'પ્રોજેક્ટ પૂરો — અને આ વખતે તમે ત્રણ વસ્તુ એકસાથે વાપરી: VLAN થી વિભાગ અલગ કર્યા, SVI અને ip routing થી જરૂર પૂરતું જોડ્યા, અને ACL થી ફક્ત એક સર્વરનો દરવાજો બંધ કર્યો. ખરા enterprise નેટવર્કમાં આ ત્રણ સ્તર હંમેશાં સાથે જ વપરાય છે. "show vlan brief", "show ip route" અને "show access-lists" — ત્રણેય જોઈ લો.',
-    'Project complete — and this time three things worked together: VLANs separated the departments, SVIs with ip routing joined them where needed, and an ACL closed the door to exactly one server. In real enterprise networks those three layers always travel together. Look at "show vlan brief", "show ip route" and "show access-lists".',
-  ),
+  success: H('પ્રોજેક્ટ પૂરો — અને આ વખતે તમે ત્રણ વસ્તુ એકસાથે વાપરી: VLAN થી વિભાગ અલગ કર્યા, SVI અને ip routing થી જરૂર પૂરતું જોડ્યા, અને ACL થી ફક્ત એક સર્વરનો દરવાજો બંધ કર્યો. ખરા enterprise નેટવર્કમાં આ ત્રણ સ્તર હંમેશાં સાથે જ વપરાય છે. "show vlan brief", "show ip route" અને "show access-lists" — ત્રણેય જોઈ લો.', 'Project पूरा — और इस बार आपने तीन चीज़ें एक साथ इस्तेमाल कीं: VLAN से विभाग अलग किए, SVI और ip routing से ज़रूरत भर जोड़ा, और ACL से सिर्फ़ एक server का दरवाज़ा बंद किया। असली enterprise network में ये तीन परतें हमेशा साथ ही इस्तेमाल होती हैं। "show vlan brief", "show ip route" और "show access-lists" — तीनों देख लो।', 'Project complete — and this time three things worked together: VLANs separated the departments, SVIs with ip routing joined them where needed, and an ACL closed the door to exactly one server. In real enterprise networks those three layers always travel together. Look at "show vlan brief", "show ip route" and "show access-lists".'),
 }

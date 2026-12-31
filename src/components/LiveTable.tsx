@@ -29,15 +29,15 @@ export interface LiveTableSpec {
 }
 
 const L = {
-  updated: { gu: 'હમણાં બદલાયું', en: 'just updated' },
-  view: { gu: 'ની નજરે', en: '· their view' },
-  nothingYet: { gu: 'હજી કશું નથી — animation આગળ ચાલશે તેમ ભરાશે.', en: 'Nothing yet — this fills in as the animation runs.' },
-  addedOne: { gu: 'એક નવી લીટી ઉમેરાઈ.', en: 'One new line appeared.' },
-  addedMany: { gu: 'નવી લીટીઓ ઉમેરાઈ.', en: 'New lines appeared.' },
-  changedOne: { gu: 'એક કિંમત બદલાઈ.', en: 'One value changed.' },
-  changedMany: { gu: 'કેટલીક કિંમતો બદલાઈ.', en: 'Several values changed.' },
-  steady: { gu: 'આ પગલામાં અહીં કશું બદલાયું નથી.', en: 'Nothing changed here during this step.' },
-  cleared: { gu: 'ખાલી થઈ ગયું.', en: 'It emptied out.' },
+  updated: { gu: 'હમણાં બદલાયું', hi: 'अभी बदला', en: 'just updated' },
+  view: { gu: 'ની નજરે', hi: '· उनकी नज़र से', en: '· their view' },
+  nothingYet: { gu: 'હજી કશું નથી — animation આગળ ચાલશે તેમ ભરાશે.', hi: 'अभी कुछ नहीं — animation आगे चलेगा तो भरेगा।', en: 'Nothing yet — this fills in as the animation runs.' },
+  addedOne: { gu: 'એક નવી લીટી ઉમેરાઈ.', hi: 'एक नई line आई।', en: 'One new line appeared.' },
+  addedMany: { gu: 'નવી લીટીઓ ઉમેરાઈ.', hi: 'नई lines आईं।', en: 'New lines appeared.' },
+  changedOne: { gu: 'એક કિંમત બદલાઈ.', hi: 'एक value बदली।', en: 'One value changed.' },
+  changedMany: { gu: 'કેટલીક કિંમતો બદલાઈ.', hi: 'कुछ values बदलीं।', en: 'Several values changed.' },
+  steady: { gu: 'આ પગલામાં અહીં કશું બદલાયું નથી.', hi: 'इस step में यहाँ कुछ नहीं बदला।', en: 'Nothing changed here during this step.' },
+  cleared: { gu: 'ખાલી થઈ ગયું.', hi: 'खाली हो गया।', en: 'It emptied out.' },
 }
 
 const key = (rows: string[][]) => rows.map((r) => r.join('\u0000')).join('\u0001')

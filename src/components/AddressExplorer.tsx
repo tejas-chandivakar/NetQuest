@@ -10,26 +10,27 @@ import { useT } from '../lib/i18n'
  * people, like .0 and .255 being spoken for.
  */
 const L = {
-  title: { gu: 'સરનામું ખોલીને જુઓ', en: 'Open an address up' },
+  title: { gu: 'સરનામું ખોલીને જુઓ', hi: 'पता खोलकर देखो', en: 'Open an address up' },
   lead: {
     gu: 'કોઈ પણ સરનામું લખો. વાદળી ભાગ શેરી છે, ભૂખરો ભાગ ઘર.',
+    hi: 'कोई भी पता लिखो। नीला हिस्सा गली है, स्लेटी हिस्सा घर।',
     en: 'Type any address. The blue part is the street, the grey part is the house.',
   },
-  address: { gu: 'સરનામું', en: 'Address' },
-  bad: { gu: 'આ સરનામું બરાબર નથી — દરેક આંકડો 0 થી 255 વચ્ચે હોવો જોઈએ.', en: 'Not a valid address — each number must be 0 to 255.' },
-  street: { gu: 'શેરી (network)', en: 'Street (network)' },
-  house: { gu: 'ઘર (host)', en: 'House (host)' },
-  wall: { gu: 'દીવાલ ક્યાં પડે', en: 'Where the wall falls' },
-  neighbours: { gu: 'આ જ શેરીમાં', en: 'On this same street' },
-  firstHouse: { gu: 'પહેલું ઘર', en: 'First house' },
-  lastHouse: { gu: 'છેલ્લું ઘર', en: 'Last house' },
-  streetName: { gu: 'શેરીનું નામ — કોઈને ન અપાય', en: 'The street itself — never given out' },
-  shout: { gu: 'બધાને સંભળાવવાનું — કોઈને ન અપાય', en: 'Shout to everyone — never given out' },
-  howMany: { gu: 'કેટલાં ઘર બેસે', en: 'Houses that fit' },
-  kind: { gu: 'આ કયા પ્રકારનું છે', en: 'What kind is this' },
-  samePrompt: { gu: 'બીજું સરનામું લખો — એ જ શેરીનું છે?', en: 'Type a second address — is it on the same street?' },
-  same: { gu: 'હા — બંને એક જ શેરીમાં. સીધી વાત થઈ શકે.', en: 'Yes — same street. They can talk directly.' },
-  diff: { gu: 'ના — બીજી શેરી. વચ્ચે router જોઈશે.', en: 'No — a different street. A router is needed.' },
+  address: { gu: 'સરનામું', hi: 'पता', en: 'Address' },
+  bad: { gu: 'આ સરનામું બરાબર નથી — દરેક આંકડો 0 થી 255 વચ્ચે હોવો જોઈએ.', hi: 'यह पता सही नहीं है — हर अंक 0 से 255 के बीच होना चाहिए।', en: 'Not a valid address — each number must be 0 to 255.' },
+  street: { gu: 'શેરી (network)', hi: 'गली (network)', en: 'Street (network)' },
+  house: { gu: 'ઘર (host)', hi: 'घर (host)', en: 'House (host)' },
+  wall: { gu: 'દીવાલ ક્યાં પડે', hi: 'दीवार कहां पड़ती है', en: 'Where the wall falls' },
+  neighbours: { gu: 'આ જ શેરીમાં', hi: 'इसी गली में', en: 'On this same street' },
+  firstHouse: { gu: 'પહેલું ઘર', hi: 'पहला घर', en: 'First house' },
+  lastHouse: { gu: 'છેલ્લું ઘર', hi: 'आखिरी घर', en: 'Last house' },
+  streetName: { gu: 'શેરીનું નામ — કોઈને ન અપાય', hi: 'गली का नाम — किसी को नहीं दिया जाता', en: 'The street itself — never given out' },
+  shout: { gu: 'બધાને સંભળાવવાનું — કોઈને ન અપાય', hi: 'सबको सुनाने के लिए — किसी को नहीं दिया जाता', en: 'Shout to everyone — never given out' },
+  howMany: { gu: 'કેટલાં ઘર બેસે', hi: 'कितने घर बैठते हैं', en: 'Houses that fit' },
+  kind: { gu: 'આ કયા પ્રકારનું છે', hi: 'यह किस तरह का है', en: 'What kind is this' },
+  samePrompt: { gu: 'બીજું સરનામું લખો — એ જ શેરીનું છે?', hi: 'दूसरा पता लिखो — क्या वह उसी गली का है?', en: 'Type a second address — is it on the same street?' },
+  same: { gu: 'હા — બંને એક જ શેરીમાં. સીધી વાત થઈ શકે.', hi: 'हां — दोनों एक ही गली में। सीधी बात हो सकती है।', en: 'Yes — same street. They can talk directly.' },
+  diff: { gu: 'ના — બીજી શેરી. વચ્ચે router જોઈશે.', hi: 'नहीं — दूसरी गली। बीच में router चाहिए।', en: 'No — a different street. A router is needed.' },
 }
 
 const KIND: { test: (o: number[]) => boolean; gu: string; en: string; tone: string }[] = [
@@ -76,7 +77,7 @@ export default function AddressExplorer() {
   const usable = Math.max(0, total - 2)
 
   const kind = ok ? KIND.find((k) => k.test(oct)) : undefined
-  const publicKind = { gu: 'જાહેર — ઈન્ટરનેટ પર દેખાય', en: 'Public — visible on the internet' }
+  const publicKind = { gu: 'જાહેર — ઈન્ટરનેટ પર દેખાય', hi: 'सार्वजनिक — इंटरनेट पर दिखता है', en: 'Public — visible on the internet' }
 
   const otherOk = isIp(other.trim())
   const otherNet = otherOk

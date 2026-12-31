@@ -49,24 +49,25 @@ export interface ConfigureSpec {
 }
 
 const L = {
-  task: { gu: 'કામ', en: 'Task' },
-  hint: { gu: 'મદદ', en: 'Hint' },
-  allDone: { gu: 'બધું થઈ ગયું!', en: 'All done!' },
-  reset: { gu: 'ફરી શરૂ', en: 'Reset' },
-  typeHere: { gu: 'અહીં કમાન્ડ લખો…', en: 'type a command…' },
+  task: { gu: 'કામ', hi: 'काम', en: 'Task' },
+  hint: { gu: 'મદદ', hi: 'Tab = पूरा करो · ↑ = पिछला कमांड · ? = मदद', en: 'Hint' },
+  allDone: { gu: 'બધું થઈ ગયું!', hi: 'सब हो गया!', en: 'All done!' },
+  reset: { gu: 'ફરી શરૂ', hi: 'फिर से शुरू', en: 'Reset' },
+  typeHere: { gu: 'અહીં કમાન્ડ લખો…', hi: 'यहाँ command लिखो…', en: 'type a command…' },
   tabHint: {
     gu: 'Tab = પૂરું કરો · ↑ = પાછલી કમાન્ડ · ? = મદદ',
+    hi: 'Tab = पूरा करो · ↑ = पिछला command · ? = मदद',
     en: 'Tab completes · ↑ recalls · ? lists commands',
   },
-  whatToDo: { gu: 'શું કરવાનું છે', en: 'What to do' },
-  youAre: { gu: 'તમે અત્યારે', en: 'You are in' },
-  justHappened: { gu: 'હમણાં શું થયું', en: 'What just happened' },
-  nothingYet: { gu: 'હજી કોઈ કમાન્ડ ચાલ્યો નથી.', en: 'No command has run yet.' },
-  noEffect: { gu: 'એ કમાન્ડે કશું બદલ્યું નહીં.', en: 'That command changed nothing.' },
-  showAll: { gu: 'આખી lesson ના કમાન્ડ', en: 'All commands' },
-  hideAll: { gu: 'છુપાવો', en: 'Hide' },
-  allTitle: { gu: 'આ lesson ના બધા કમાન્ડ', en: 'Every command in this lesson' },
-  console: { gu: 'Console', en: 'Console' },
+  whatToDo: { gu: 'શું કરવાનું છે', hi: 'क्या बनाना है', en: 'What to do' },
+  youAre: { gu: 'તમે અત્યારે', hi: 'अभी आप', en: 'You are in' },
+  justHappened: { gu: 'હમણાં શું થયું', hi: 'अभी क्या हुआ', en: 'What just happened' },
+  nothingYet: { gu: 'હજી કોઈ કમાન્ડ ચાલ્યો નથી.', hi: 'अभी कोई command नहीं चला।', en: 'No command has run yet.' },
+  noEffect: { gu: 'એ કમાન્ડે કશું બદલ્યું નહીં.', hi: 'उस command ने कुछ नहीं बदला।', en: 'That command changed nothing.' },
+  showAll: { gu: 'આખી lesson ના કમાન્ડ', hi: 'पूरी lesson के commands', en: 'All commands' },
+  hideAll: { gu: 'છુપાવો', hi: 'छुपाओ', en: 'Hide' },
+  allTitle: { gu: 'આ lesson ના બધા કમાન્ડ', hi: 'इस lesson के सभी commands', en: 'Every command in this lesson' },
+  console: { gu: 'Console', hi: 'Console', en: 'Console' },
 }
 
 function Tables({ net, deviceId, rev }: { net: Network; deviceId: string; rev: number }) {

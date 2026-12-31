@@ -10,28 +10,28 @@ import { useT } from '../lib/i18n'
  */
 export interface Beat {
   /** what the learner is choosing between at this point */
-  ask: { gu: string; en: string }
-  options: { gu: string; en: string }[]
+  ask: { gu: string; hi?: string; en: string }
+  options: { gu: string; hi?: string; en: string }[]
   answer: number
   /** what happens once the right one is picked */
-  did: { gu: string; en: string }
-  detail?: { gu: string; en: string }
-  wrong?: { gu: string; en: string }
+  did: { gu: string; hi?: string; en: string }
+  detail?: { gu: string; hi?: string; en: string }
+  wrong?: { gu: string; hi?: string; en: string }
 }
 
 export interface JourneySpec {
-  intro: { gu: string; en: string }
+  intro: { gu: string; hi?: string; en: string }
   beats: Beat[]
-  done: { gu: string; en: string }
+  done: { gu: string; hi?: string; en: string }
 }
 
 const L = {
-  title: { gu: 'તમે ચલાવો', en: 'You drive it' },
-  step: { gu: 'પગલું', en: 'Step' },
-  start: { gu: 'શરૂ કરો', en: 'Start' },
-  again: { gu: 'ફરી શરૂ', en: 'Start again' },
-  sofar: { gu: 'અત્યાર સુધી', en: 'So far' },
-  notYet: { gu: 'હજી નહીં —', en: 'Not yet —' },
+  title: { gu: 'તમે ચલાવો', hi: 'आप चलाओ', en: 'You drive it' },
+  step: { gu: 'પગલું', hi: 'कदम', en: 'Step' },
+  start: { gu: 'શરૂ કરો', hi: 'शुरू करो', en: 'Start' },
+  again: { gu: 'ફરી શરૂ', hi: 'फिर से शुरू', en: 'Start again' },
+  sofar: { gu: 'અત્યાર સુધી', hi: 'अब तक', en: 'So far' },
+  notYet: { gu: 'હજી નહીં —', hi: 'अभी नहीं —', en: 'Not yet —' },
 }
 
 export default function JourneyPlayer({ spec }: { spec: JourneySpec }) {

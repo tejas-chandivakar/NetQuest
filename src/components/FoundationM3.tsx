@@ -4,7 +4,7 @@ import type { Bi } from '../data/courses'
 import { rich } from './Prose'
 import { Choice, ToolFrame, ToolHead, Verdict } from './ToolFrame'
 
-const H = (gu: string, en: string): Bi => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string): Bi => ({ gu, hi, en })
 const shuffle = <T,>(a: T[]) => {
   const c = [...a]
   for (let i = c.length - 1; i > 0; i--) {
@@ -26,28 +26,22 @@ interface Layer {
 }
 
 const WRAPS: Layer[] = [
-  { id: 'eth', label: H('Ethernet header', 'Ethernet header'), value: 'to 00:1A:2B:3C:4D:5E', bytes: 14, says: H('આ **કેબલ પર** આગળના ઉપકરણ સુધી', 'to the next device **on this cable**'), tone: 'var(--nq-dev-switch)' },
-  { id: 'ip', label: H('IP header', 'IP header'), value: 'to 142.250.195.78', bytes: 20, says: H('આ **આખા રસ્તાની** મંઝિલ', 'the destination for the **whole journey**'), tone: 'var(--nq-dev-router)' },
-  { id: 'tcp', label: H('TCP header', 'TCP header'), value: 'to port 443', bytes: 20, says: H('એ કમ્પ્યુટર પરના **કયા કાર્યક્રમ** માટે', 'which **program** on that computer'), tone: 'var(--nq-pkt-tcp)' },
+  { id: 'eth', label: H('Ethernet header', 'Ethernet header', 'Ethernet header'), value: 'to 00:1A:2B:3C:4D:5E', bytes: 14, says: H('આ **કેબલ પર** આગળના ઉપકરણ સુધી', 'इस **cable पर** अगले device तक', 'to the next device **on this cable**'), tone: 'var(--nq-dev-switch)' },
+  { id: 'ip', label: H('IP header', 'IP header', 'IP header'), value: 'to 142.250.195.78', bytes: 20, says: H('આ **આખા રસ્તાની** મંઝિલ', 'इस **पूरे रास्ते की** मंज़िल', 'the destination for the **whole journey**'), tone: 'var(--nq-dev-router)' },
+  { id: 'tcp', label: H('TCP header', 'TCP header', 'TCP header'), value: 'to port 443', bytes: 20, says: H('એ કમ્પ્યુટર પરના **કયા કાર્યક્રમ** માટે', 'उस computer पर के **किस program** के लिए', 'which **program** on that computer'), tone: 'var(--nq-pkt-tcp)' },
 ]
 
 const PAYLOAD = 'Hello'
 
 const P = {
-  title: H('Packet ને કાંદાની જેમ છોલો', 'Peel the packet like an onion'),
-  lead: H(
-    'તમારો સંદેશ `Hello` છે — **પાંચ** અક્ષર. ઉપરથી એક એક પડ ઉતારો અને જુઓ કે બાકીનું બધું શું કરે છે.',
-    'Your message is `Hello` — **five** characters. Take the layers off one at a time and see what all the rest is for.',
-  ),
-  peel: H('આ પડ ઉતારો', 'take this layer off'),
-  inside: H('અંદર તમારો સંદેશ', 'your message, inside'),
-  total: H('કુલ કદ', 'total size'),
-  payloadPct: H('એમાં તમારો સંદેશ', 'of which your message is'),
-  done: H(
-    'પાંચ અક્ષર મોકલવા માટે **59 byte** ગયા. એને overhead કહે છે — અને એટલે જ નેટવર્ક મોટા packet પસંદ કરે છે: પડ તો એટલાં જ રહે છે, ભલે અંદર વધુ હોય.',
-    'Five characters took **59 bytes** to send. That is the overhead — and it is why networks prefer large packets: the layers cost the same whatever is inside.',
-  ),
-  allOff: H('બધાં પડ ઉતરી ગયાં', 'every layer is off'),
+  title: H('Packet ને કાંદાની જેમ છોલો', 'Packet को प्याज़ की तरह छीलो', 'Peel the packet like an onion'),
+  lead: H('તમારો સંદેશ `Hello` છે — **પાંચ** અક્ષર. ઉપરથી એક એક પડ ઉતારો અને જુઓ કે બાકીનું બધું શું કરે છે.', 'आपका message `Hello` है — **पाँच** अक्षर। ऊपर से एक-एक layer उतारो और देखो कि बाकी सब क्या करता है।', 'Your message is `Hello` — **five** characters. Take the layers off one at a time and see what all the rest is for.'),
+  peel: H('આ પડ ઉતારો', 'यह layer उतारो', 'take this layer off'),
+  inside: H('અંદર તમારો સંદેશ', 'अंदर आपका message', 'your message, inside'),
+  total: H('કુલ કદ', 'कुल size', 'total size'),
+  payloadPct: H('એમાં તમારો સંદેશ', 'उसमें आपका message', 'of which your message is'),
+  done: H('પાંચ અક્ષર મોકલવા માટે **59 byte** ગયા. એને overhead કહે છે — અને એટલે જ નેટવર્ક મોટા packet પસંદ કરે છે: પડ તો એટલાં જ રહે છે, ભલે અંદર વધુ હોય.', 'पाँच अक्षर भेजने में **59 byte** लगे। इसे overhead कहते हैं — और इसीलिए network बड़े packet पसंद करता है: layers तो उतनी ही रहती हैं, चाहे अंदर ज़्यादा हो।', 'Five characters took **59 bytes** to send. That is the overhead — and it is why networks prefer large packets: the layers cost the same whatever is inside.'),
+  allOff: H('બધાં પડ ઉતરી ગયાં', 'सभी layers उतर गईं', 'every layer is off'),
 }
 
 export function PacketOpener() {
@@ -126,36 +120,24 @@ interface Case {
 }
 
 const CASES: Case[] = [
-  { id: 'bank', text: H('બેંકનું transaction', 'A bank transfer'), want: 'tcp', why: H('એક પણ byte ખોવાય તો ન ચાલે — ભલે થોડું ધીમું થાય.', 'not one byte may go missing, even if it costs a little time.') },
-  { id: 'cric', text: H('લાઇવ ક્રિકેટ stream', 'A live cricket stream'), want: 'udp', why: H('જૂની frame ફરી મોકલવાનો અર્થ જ નથી — એ ક્ષણ વીતી ગઈ.', 'resending an old frame is pointless — that moment has passed.') },
-  { id: 'dl', text: H('File download', 'A file download'), want: 'tcp', why: H('અધૂરી file નકામી છે.', 'half a file is no file.') },
-  { id: 'game', text: H('ઓનલાઇન game', 'An online game'), want: 'udp', why: H('જૂની જગ્યા કરતાં નવી જગ્યા કામની — રાહ જોવી મોંઘી પડે.', 'the new position matters more than the old one; waiting costs more than the loss.') },
-  { id: 'mail', text: H('Email મોકલવો', 'Sending an email'), want: 'tcp', why: H('અડધો email કોઈને જોઈતો નથી.', 'nobody wants half an email.') },
-  { id: 'dns', text: H('DNS ને નામ પૂછવું', 'Asking DNS for a name'), want: 'udp', why: H('એક નાનો સવાલ, એક નાનો જવાબ. જવાબ ન આવે તો ફરી પૂછી લેવું સહેલું છે.', 'one small question, one small answer. If it does not come back, just ask again.') },
+  { id: 'bank', text: H('બેંકનું transaction', 'Bank का transaction', 'A bank transfer'), want: 'tcp', why: H('એક પણ byte ખોવાય તો ન ચાલે — ભલે થોડું ધીમું થાય.', 'एक भी byte खोना नहीं चलेगा — भले थोड़ा धीमा हो।', 'not one byte may go missing, even if it costs a little time.') },
+  { id: 'cric', text: H('લાઇવ ક્રિકેટ stream', 'Live cricket stream', 'A live cricket stream'), want: 'udp', why: H('જૂની frame ફરી મોકલવાનો અર્થ જ નથી — એ ક્ષણ વીતી ગઈ.', 'पुरानी frame फिर भेजने का मतलब नहीं — वह पल बीत गया।', 'resending an old frame is pointless — that moment has passed.') },
+  { id: 'dl', text: H('File download', 'File download', 'A file download'), want: 'tcp', why: H('અધૂરી file નકામી છે.', 'अधूरी file बेकार है।', 'half a file is no file.') },
+  { id: 'game', text: H('ઓનલાઇન game', 'Online game', 'An online game'), want: 'udp', why: H('જૂની જગ્યા કરતાં નવી જગ્યા કામની — રાહ જોવી મોંઘી પડે.', 'पुरानी जगह से नई जगह काम की — इंतज़ार महँगा पड़ता है।', 'the new position matters more than the old one; waiting costs more than the loss.') },
+  { id: 'mail', text: H('Email મોકલવો', 'Email भेजना', 'Sending an email'), want: 'tcp', why: H('અડધો email કોઈને જોઈતો નથી.', 'आधा email किसी को नहीं चाहिए।', 'nobody wants half an email.') },
+  { id: 'dns', text: H('DNS ને નામ પૂછવું', 'DNS से नाम पूछना', 'Asking DNS for a name'), want: 'udp', why: H('એક નાનો સવાલ, એક નાનો જવાબ. જવાબ ન આવે તો ફરી પૂછી લેવું સહેલું છે.', 'एक छोटा सवाल, एक छोटा जवाब। जवाब न आए तो फिर पूछ लेना आसान है।', 'one small question, one small answer. If it does not come back, just ask again.') },
 ]
 
 const T3 = {
-  title: H('TCP કે UDP?', 'TCP or UDP?'),
-  lead: H(
-    'દરેક માટે પસંદ કરો. **"TCP સારું, UDP ખરાબ" નથી** — બંનેની જગ્યા છે, અને ખોટું પસંદ કરો તો કારણ મળશે.',
-    'Choose for each one. It is **not that TCP is good and UDP bad** — each has its place, and a wrong pick will say why.',
-  ),
-  score: H('સાચાં', 'right'),
-  done: H('બધાં પૂરાં.', 'All done.'),
-  hs: H('TCP નો હાથ મિલાવવો', 'The TCP handshake'),
-  hsLead: H(
-    'TCP વાત શરૂ કરતાં પહેલાં **ત્રણ સંદેશા** કરે. પછી packet ખોવાડો અને જુઓ કે બંને શું કરે છે.',
-    'TCP exchanges **three messages** before it says anything. Then drop a packet and watch what each one does.',
-  ),
-  drop: H('એક packet ખોવાડો', 'Drop a packet'),
-  tcpLost: H(
-    'TCP એ **નોંધ્યું** કે જવાબ નથી આવ્યો, રાહ જોઈ, અને **ફરી મોકલ્યું**. કશું ખોવાયું નહીં — પણ એક ક્ષણ ગઈ.',
-    'TCP **noticed** no acknowledgement came, waited, and **sent it again**. Nothing was lost — but a moment was.',
-  ),
-  udpLost: H(
-    'UDP એ કશું જ ન કર્યું. એને ખબર પણ નથી કે કશું ખોવાયું. Stream આગળ વધી ગઈ — એક ઝટકો આવ્યો અને ગયો.',
-    'UDP did nothing at all. It does not even know anything went missing. The stream moved on — a glitch came and went.',
-  ),
+  title: H('TCP કે UDP?', 'TCP या UDP?', 'TCP or UDP?'),
+  lead: H('દરેક માટે પસંદ કરો. **"TCP સારું, UDP ખરાબ" નથી** — બંનેની જગ્યા છે, અને ખોટું પસંદ કરો તો કારણ મળશે.', 'हर एक के लिए चुनो। **"TCP अच्छा, UDP बुरा" नहीं है** — दोनों की जगह है, और गलत चुनोगे तो कारण मिलेगा।', 'Choose for each one. It is **not that TCP is good and UDP bad** — each has its place, and a wrong pick will say why.'),
+  score: H('સાચાં', 'सही', 'right'),
+  done: H('બધાં પૂરાં.', 'सब पूरे।', 'All done.'),
+  hs: H('TCP નો હાથ મિલાવવો', 'TCP का handshake', 'The TCP handshake'),
+  hsLead: H('TCP વાત શરૂ કરતાં પહેલાં **ત્રણ સંદેશા** કરે. પછી packet ખોવાડો અને જુઓ કે બંને શું કરે છે.', 'TCP बात शुरू करने से पहले **तीन messages** करता है। फिर packet खो दो और देखो कि दोनों क्या करते हैं।', 'TCP exchanges **three messages** before it says anything. Then drop a packet and watch what each one does.'),
+  drop: H('એક packet ખોવાડો', 'एक packet खो दो', 'Drop a packet'),
+  tcpLost: H('TCP એ **નોંધ્યું** કે જવાબ નથી આવ્યો, રાહ જોઈ, અને **ફરી મોકલ્યું**. કશું ખોવાયું નહીં — પણ એક ક્ષણ ગઈ.', 'TCP ने **notice किया** कि जवाब नहीं आया, इंतज़ार किया, और **फिर भेजा**। कुछ खोया नहीं — पर एक पल गया।', 'TCP **noticed** no acknowledgement came, waited, and **sent it again**. Nothing was lost — but a moment was.'),
+  udpLost: H('UDP એ કશું જ ન કર્યું. એને ખબર પણ નથી કે કશું ખોવાયું. Stream આગળ વધી ગઈ — એક ઝટકો આવ્યો અને ગયો.', 'UDP ने कुछ नहीं किया। उसे पता भी नहीं कि कुछ खोया। Stream आगे बढ़ गई — एक झटका आया और गया।', 'UDP did nothing at all. It does not even know anything went missing. The stream moved on — a glitch came and went.'),
 }
 
 export function TcpUdpChooser() {
@@ -211,8 +193,8 @@ export function TcpUdpChooser() {
                 </span>
                 <span className="block text-[11px] text-[var(--nq-text-mute)]">
                   {p === 'tcp'
-                    ? t(H('ખાતરી કરે, ફરી મોકલે', 'checks, resends'))
-                    : t(H('મોકલીને ભૂલી જાય', 'sends and forgets'))}
+                    ? t(H('ખાતરી કરે, ફરી મોકલે', 'पक्का करता है, फिर भेजता है', 'checks, resends'))
+                    : t(H('મોકલીને ભૂલી જાય', 'भेजकर भूल जाता है', 'sends and forgets'))}
                 </span>
               </Choice>
             ))}
@@ -302,30 +284,24 @@ interface Line {
 }
 
 const CONVO: Line[] = [
-  { id: 'a', text: '220 mail.example.com Ready', who: 'server', means: H('"હું તૈયાર છું" — server પહેલાં બોલે છે', '"I am ready" — the server speaks first') },
-  { id: 'b', text: 'HELO laptop.local', who: 'client', means: H('"નમસ્તે, હું આ છું"', '"hello, this is who I am"') },
-  { id: 'c', text: 'MAIL FROM: <tejas@…>', who: 'client', means: H('"આ મારા તરફથી છે"', '"this is from me"') },
-  { id: 'd', text: 'RCPT TO: <priya@…>', who: 'client', means: H('"આને પહોંચાડવાનું છે"', '"this is who it goes to"') },
-  { id: 'e', text: 'DATA … .', who: 'client', means: H('"હવે સંદેશ પોતે" — એક ટપકાંથી પૂરો થાય', '"and now the message itself" — ended by a single dot') },
-  { id: 'f', text: '250 OK, queued', who: 'server', means: H('"મળ્યો, મોકલી દઈશ"', '"got it, I will send it"') },
-  { id: 'g', text: 'QUIT', who: 'client', means: H('"બસ, આવજો"', '"that is all, goodbye"') },
+  { id: 'a', text: '220 mail.example.com Ready', who: 'server', means: H('"હું તૈયાર છું" — server પહેલાં બોલે છે', '"मैं तैयार हूँ" — server पहले बोलता है', '"I am ready" — the server speaks first') },
+  { id: 'b', text: 'HELO laptop.local', who: 'client', means: H('"નમસ્તે, હું આ છું"', '"नमस्ते, मैं यह हूँ"', '"hello, this is who I am"') },
+  { id: 'c', text: 'MAIL FROM: <tejas@…>', who: 'client', means: H('"આ મારા તરફથી છે"', '"यह मेरी तरफ़ से है"', '"this is from me"') },
+  { id: 'd', text: 'RCPT TO: <priya@…>', who: 'client', means: H('"આને પહોંચાડવાનું છે"', '"इसे पहुँचाना है"', '"this is who it goes to"') },
+  { id: 'e', text: 'DATA … .', who: 'client', means: H('"હવે સંદેશ પોતે" — એક ટપકાંથી પૂરો થાય', '"अब message ख़ुद" — एक dot से पूरा होता है', '"and now the message itself" — ended by a single dot') },
+  { id: 'f', text: '250 OK, queued', who: 'server', means: H('"મળ્યો, મોકલી દઈશ"', '"मिला, भेज दूँगा"', '"got it, I will send it"') },
+  { id: 'g', text: 'QUIT', who: 'client', means: H('"બસ, આવજો"', '"बस, अलविदा"', '"that is all, goodbye"') },
 ]
 
 const O = {
-  title: H('વાતચીતને સાચા ક્રમમાં ગોઠવો', 'Put the conversation in order'),
-  lead: H(
-    'Protocol એ જાદુ નથી — એ **નક્કી કરેલો વારો** છે. આ email મોકલવાની વાતચીત છે, પણ ભળી ગઈ છે.',
-    'A protocol is not magic — it is **an agreed set of turns**. This is the conversation that sends an email, shuffled.',
-  ),
-  next: H('હવે કયું આવે?', 'Which comes next?'),
-  wrong: H('એ હજી નહીં', 'Not yet'),
-  wrongWhy: H('પહેલાં', 'First comes'),
-  done: H(
-    'આ જ protocol છે: કોણ પહેલાં બોલે, પછી શું, અને ક્યારે પૂરું. ક્રમ તોડો તો સામેનો છેડો સમજતો જ નથી — એટલે એ ભૂલ `500` જેવા જવાબથી પાછી આવે.',
-    'That is all a protocol is: who speaks first, what follows, and when it ends. Break the order and the far end simply does not understand — which is what a `500` reply is telling you.',
-  ),
-  server: H('server', 'server'),
-  client: H('client', 'client'),
+  title: H('વાતચીતને સાચા ક્રમમાં ગોઠવો', 'बातचीत को सही क्रम में लगाओ', 'Put the conversation in order'),
+  lead: H('Protocol એ જાદુ નથી — એ **નક્કી કરેલો વારો** છે. આ email મોકલવાની વાતચીત છે, પણ ભળી ગઈ છે.', 'Protocol जादू नहीं है — यह **तय किया गया बारी का क्रम** है। यह email भेजने की बातचीत है, पर गड्ड-मड्ड हो गई है।', 'A protocol is not magic — it is **an agreed set of turns**. This is the conversation that sends an email, shuffled.'),
+  next: H('હવે કયું આવે?', 'अब कौनसा आएगा?', 'Which comes next?'),
+  wrong: H('એ હજી નહીં', 'वह अभी नहीं', 'Not yet'),
+  wrongWhy: H('પહેલાં', 'पहले', 'First comes'),
+  done: H('આ જ protocol છે: કોણ પહેલાં બોલે, પછી શું, અને ક્યારે પૂરું. ક્રમ તોડો તો સામેનો છેડો સમજતો જ નથી — એટલે એ ભૂલ `500` જેવા જવાબથી પાછી આવે.', 'यही protocol है: कौन पहले बोले, फिर क्या, और कब ख़त्म। क्रम तोड़ो तो सामने वाला समझता ही नहीं — इसलिए वह गलती `500` जैसे जवाब से लौटती है।', 'That is all a protocol is: who speaks first, what follows, and when it ends. Break the order and the far end simply does not understand — which is what a `500` reply is telling you.'),
+  server: H('server', 'server', 'server'),
+  client: H('client', 'client', 'client'),
 }
 
 export function ProtocolOrder() {

@@ -37,6 +37,7 @@ interface ArgSpec {
 /** A bilingual string. Declared here so the engine stays free of UI imports. */
 export interface CmdText {
   gu: string
+  hi?: string
   en: string
 }
 
@@ -121,7 +122,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['user'],
     words: ['enable'],
     help: 'Turn on privileged commands',
-    means: { gu: 'ચાલુ કરો — હવે તમે જોઈ પણ શકો અને બદલી પણ શકો.', en: 'Unlock the device. Until you do, you can only look, not change.' },
+    means: { gu: 'ચાલુ કરો — હવે તમે જોઈ પણ શકો અને બદલી પણ શકો.', hi: 'चालू करो — अब आप देख भी सकते हो और बदल भी सकते हो।', en: 'Unlock the device. Until you do, you can only look, not change.' },
     run: ({ session }) => {
       session.mode = 'priv'
     },
@@ -130,7 +131,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv'],
     words: ['disable'],
     help: 'Turn off privileged commands',
-    means: { gu: 'પાછા જાઓ — હવે ફક્ત જોઈ શકાશે.', en: 'Step back down to look-only mode.' },
+    means: { gu: 'પાછા જાઓ — હવે ફક્ત જોઈ શકાશે.', hi: 'चालू करो — अब तुम देख भी सकते हो और बदल भी सकते हो।', en: 'Step back down to look-only mode.' },
     run: ({ session }) => {
       session.mode = 'user'
     },
@@ -139,7 +140,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv'],
     words: ['configure', 'terminal'],
     help: 'Enter configuration mode',
-    means: { gu: 'બદલાવ કરવાની જગ્યાએ જાઓ. હવે જે લખશો એ સેટિંગ બદલશે.', en: 'Enter the place where settings are changed. From here, what you type takes effect.' },
+    means: { gu: 'બદલાવ કરવાની જગ્યાએ જાઓ. હવે જે લખશો એ સેટિંગ બદલશે.', hi: 'वापस जाओ — अब सिर्फ देख सकोगे।', en: 'Enter the place where settings are changed. From here, what you type takes effect.' },
     run: ({ session }) => {
       session.mode = 'config'
       return info('Enter configuration commands, one per line.  End with CNTL/Z.')
@@ -149,7 +150,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config', 'config-if', 'config-vlan', 'config-router', 'config-dhcp'],
     words: ['exit'],
     help: 'Exit from the current mode',
-    means: { gu: 'એક પગથિયું પાછા — જેમ ફોલ્ડરમાંથી બહાર.', en: 'Back up one level, like stepping out of a folder.' },
+    means: { gu: 'એક પગથિયું પાછા — જેમ ફોલ્ડરમાંથી બહાર.', hi: 'बदलाव करने की जगह जाओ। अब जो लिखोगे वह setting बदलेगा।', en: 'Back up one level, like stepping out of a folder.' },
     run: ({ session }) => {
       session.mode = session.mode === 'config' ? 'priv' : 'config'
       session.iface = undefined
@@ -160,7 +161,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['user', 'priv'],
     words: ['exit'],
     help: 'Exit from the EXEC',
-    means: { gu: 'સત્ર બંધ કરો.', en: 'Close the session.' },
+    means: { gu: 'સત્ર બંધ કરો.', hi: 'एक कदम वापस — जैसे folder से बाहर।', en: 'Close the session.' },
     run: ({ session }) => {
       session.mode = 'user'
     },
@@ -169,7 +170,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config', 'config-if', 'config-vlan', 'config-router', 'config-dhcp'],
     words: ['end'],
     help: 'Exit to privileged EXEC mode',
-    means: { gu: 'એકદમ બહાર — ગમે તેટલા ખાનામાંથી સીધા ઉપર.', en: 'Jump straight back to the top, however deep you are.' },
+    means: { gu: 'એકદમ બહાર — ગમે તેટલા ખાનામાંથી સીધા ઉપર.', hi: 'सत्र बंद करो।', en: 'Jump straight back to the top, however deep you are.' },
     run: ({ session }) => {
       session.mode = 'priv'
       session.iface = undefined
@@ -182,7 +183,7 @@ const COMMANDS: CmdDef[] = [
     words: ['hostname'],
     args: [{ name: 'WORD', type: 'word' }],
     help: 'Set system network name',
-    means: { gu: 'ઉપકરણનું નામ બદલો — prompt માં એ જ દેખાશે.', en: 'Rename the device. The prompt changes to match.' },
+    means: { gu: 'ઉપકરણનું નામ બદલો — prompt માં એ જ દેખાશે.', hi: 'बिल्कुल बाहर — कितने भी अंदर हो, सीधे ऊपर।', en: 'Rename the device. The prompt changes to match.' },
     run: ({ dev }, [name]) => {
       dev.name = name
     },
@@ -193,7 +194,7 @@ const COMMANDS: CmdDef[] = [
     words: ['interface'],
     args: [{ name: 'IFACE', type: 'word' }],
     help: 'Select an interface to configure',
-    means: { gu: 'કયા પોર્ટ પર કામ કરવું એ પસંદ કરો.', en: 'Pick which port you are about to configure.' },
+    means: { gu: 'કયા પોર્ટ પર કામ કરવું એ પસંદ કરો.', hi: 'डिवाइस का नाम बदलो — prompt में वही दिखेगा।', en: 'Pick which port you are about to configure.' },
     run: ({ dev, session, net }, [name]) => {
       let i = dev.iface(name)
       const svi = /^vlan\s*(\d+)$/i.exec(name.replace(/\s+/g, ''))
@@ -216,7 +217,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'MASK', type: 'mask' },
     ],
     help: 'Set the IP address of an interface',
-    means: { gu: 'આ પોર્ટને સરનામું આપો.', en: 'Give this port its address on the network.' },
+    means: { gu: 'આ પોર્ટને સરનામું આપો.', hi: 'किस port पर काम करना है, वह चुनो।', en: 'Give this port its address on the network.' },
     run: ({ dev, session, net }, [ip, mask]) => {
       const i = dev.iface(session.iface!)!
       i.ip = ip
@@ -229,7 +230,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['no', 'ip', 'address'],
     help: 'Remove the IP address',
-    means: { gu: 'સરનામું કાઢી નાખો.', en: 'Take the address off this port.' },
+    means: { gu: 'સરનામું કાઢી નાખો.', hi: 'इस port को पता दो।', en: 'Take the address off this port.' },
     run: ({ dev, session, net }) => {
       const i = dev.iface(session.iface!)!
       i.ip = undefined
@@ -241,7 +242,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['shutdown'],
     help: 'Shut the interface down',
-    means: { gu: 'પોર્ટ બંધ કરો — વાયર જોડેલો હોય તો પણ.', en: 'Switch the port off, even with a cable plugged in.' },
+    means: { gu: 'પોર્ટ બંધ કરો — વાયર જોડેલો હોય તો પણ.', hi: 'पता हटा दो।', en: 'Switch the port off, even with a cable plugged in.' },
     run: ({ dev, session, net }) => {
       const i = dev.iface(session.iface!)!
       i.shutdown = true
@@ -253,7 +254,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['no', 'shutdown'],
     help: 'Bring the interface up',
-    means: { gu: 'પોર્ટ ચાલુ કરો. Cisco પર બધા પોર્ટ બંધ જ હોય છે.', en: 'Switch the port on. Every port on a Cisco device starts off.' },
+    means: { gu: 'પોર્ટ ચાલુ કરો. Cisco પર બધા પોર્ટ બંધ જ હોય છે.', hi: 'Port बंद करो — भले ही तार जुड़ा हो।', en: 'Switch the port on. Every port on a Cisco device starts off.' },
     run: ({ dev, session, net }) => {
       const i = dev.iface(session.iface!)!
       i.shutdown = false
@@ -272,7 +273,7 @@ const COMMANDS: CmdDef[] = [
     words: ['description'],
     args: [{ name: 'LINE', type: 'rest' }],
     help: 'Interface specific description',
-    means: { gu: 'આ પોર્ટ શેના માટે છે એની નોંધ.', en: 'A note to yourself about what this port is for.' },
+    means: { gu: 'આ પોર્ટ શેના માટે છે એની નોંધ.', hi: 'Port चालू करो। Cisco पर हर port बंद ही होता है।', en: 'A note to yourself about what this port is for.' },
     run: ({ dev, session }, [text]) => {
       dev.iface(session.iface!)!.description = text
     },
@@ -287,7 +288,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'DISTANCE', type: 'number', optional: true },
     ],
     help: 'Establish static routes',
-    means: { gu: 'હાથે એક રસ્તો લખો: આ નેટવર્ક જોઈએ તો આને આપી દેજે.', en: 'Write a path by hand: for this network, hand the packet to that neighbour.' },
+    means: { gu: 'હાથે એક રસ્તો લખો: આ નેટવર્ક જોઈએ તો આને આપી દેજે.', hi: 'यह port किसलिए है, उसकी याद।', en: 'Write a path by hand: for this network, hand the packet to that neighbour.' },
     run: ({ dev, net }, [prefix, mask, via, ad]) => {
       const isIface = !isIp(via)
       if (isIface && !dev.iface(via)) return err(INVALID)
@@ -313,7 +314,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'NEXT-HOP', type: 'word', optional: true },
     ],
     help: 'Remove a static route',
-    means: { gu: 'લખેલો રસ્તો કાઢી નાખો.', en: 'Remove a path you wrote earlier.' },
+    means: { gu: 'લખેલો રસ્તો કાઢી નાખો.', hi: 'हाथ से एक रास्ता लिखो: यह network चाहिए तो इसे दे देना।', en: 'Remove a path you wrote earlier.' },
     run: ({ dev, net }, [prefix, mask, via]) => {
       dev.staticRoutes = dev.staticRoutes.filter(
         (r) => !(r.prefix === prefix && r.mask === mask && (!via || r.nextHop === via || r.exitIface === via)),
@@ -326,7 +327,7 @@ const COMMANDS: CmdDef[] = [
     words: ['ip', 'default-gateway'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'Set the default gateway (hosts and L2 switches)',
-    means: { gu: 'Switch માટે બહાર જવાનો દરવાજો.', en: 'Tell a switch which way is out.' },
+    means: { gu: 'Switch માટે બહાર જવાનો દરવાજો.', hi: 'लिखा हुआ रास्ता हटा दो।', en: 'Tell a switch which way is out.' },
     run: ({ dev, net }, [gw]) => {
       dev.defaultGateway = gw
       net.rev++
@@ -339,7 +340,7 @@ const COMMANDS: CmdDef[] = [
     words: ['vlan'],
     args: [{ name: 'VLAN-ID', type: 'number' }],
     help: 'Create a VLAN and enter VLAN configuration',
-    means: { gu: 'એક નવું જૂથ બનાવો — switch ની અંદર એક અદૃશ્ય દીવાલ.', en: 'Create a group — an invisible wall inside the switch.' },
+    means: { gu: 'એક નવું જૂથ બનાવો — switch ની અંદર એક અદૃશ્ય દીવાલ.', hi: 'Switch के लिए बाहर जाने का दरवाजा।', en: 'Create a group — an invisible wall inside the switch.' },
     run: ({ dev, session, net }, [id]) => {
       if (dev.kind !== 'switch') return err(INVALID)
       const v = Number(id)
@@ -355,7 +356,7 @@ const COMMANDS: CmdDef[] = [
     words: ['no', 'vlan'],
     args: [{ name: 'VLAN-ID', type: 'number' }],
     help: 'Delete a VLAN',
-    means: { gu: 'જૂથ મિટાવો.', en: 'Delete the group.' },
+    means: { gu: 'જૂથ મિટાવો.', hi: 'एक नया समूह बनाओ — switch के अंदर एक अदृश्य दीवार।', en: 'Delete the group.' },
     run: ({ dev, net }, [id]) => {
       dev.vlans.delete(Number(id))
       net.rev++
@@ -366,7 +367,7 @@ const COMMANDS: CmdDef[] = [
     words: ['name'],
     args: [{ name: 'WORD', type: 'word' }],
     help: 'Name the VLAN',
-    means: { gu: 'જૂથને ઓળખવામાં સરળ પડે એવું નામ.', en: 'Give the group a name you will recognise.' },
+    means: { gu: 'જૂથને ઓળખવામાં સરળ પડે એવું નામ.', hi: 'समूह मिटाओ।', en: 'Give the group a name you will recognise.' },
     run: ({ dev, session, net }, [nm]) => {
       if (session.vlan !== undefined) dev.vlans.set(session.vlan, nm)
       net.rev++
@@ -376,7 +377,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['switchport', 'mode', 'access'],
     help: 'Set the port as an access port',
-    means: { gu: 'આ પોર્ટ એક જ જૂથનો રહેશે, ઘણા નહીં.', en: 'This port will carry one group only, not many.' },
+    means: { gu: 'આ પોર્ટ એક જ જૂથનો રહેશે, ઘણા નહીં.', hi: 'समूह को पहचानने के लिए आसान नाम।', en: 'This port will carry one group only, not many.' },
     run: ({ dev, session, net }) => {
       const sp = portOf(dev, session.iface)
       if (!sp) return err(INVALID)
@@ -388,7 +389,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['switchport', 'mode', 'trunk'],
     help: 'Set the port as a trunk',
-    means: { gu: 'આ પોર્ટ એક જ વાયર પર બધાં જૂથ લઈ જશે.', en: 'This port will carry every group down one cable.' },
+    means: { gu: 'આ પોર્ટ એક જ વાયર પર બધાં જૂથ લઈ જશે.', hi: 'यह port एक ही समूह का रहेगा, कई का नहीं।', en: 'This port will carry every group down one cable.' },
     run: ({ dev, session, net }) => {
       const sp = portOf(dev, session.iface)
       if (!sp) return err(INVALID)
@@ -401,7 +402,7 @@ const COMMANDS: CmdDef[] = [
     words: ['switchport', 'access', 'vlan'],
     args: [{ name: 'VLAN-ID', type: 'number' }],
     help: 'Put this access port into a VLAN',
-    means: { gu: 'આ પોર્ટ કયા જૂથનો છે એ નક્કી કરો.', en: 'Say which group this port belongs to.' },
+    means: { gu: 'આ પોર્ટ કયા જૂથનો છે એ નક્કી કરો.', hi: 'यह port एक ही तार पर सारे समूह ले जाएगा।', en: 'Say which group this port belongs to.' },
     run: ({ dev, session, net }, [id]) => {
       const sp = portOf(dev, session.iface)
       if (!sp) return err(INVALID)
@@ -417,7 +418,7 @@ const COMMANDS: CmdDef[] = [
     words: ['switchport', 'trunk', 'allowed', 'vlan'],
     args: [{ name: 'LIST', type: 'word' }],
     help: 'VLANs allowed to cross this trunk',
-    means: { gu: 'Trunk પર કયાં જૂથ જવા દેવાં એ મર્યાદિત કરો.', en: 'Limit which groups may cross this trunk.' },
+    means: { gu: 'Trunk પર કયાં જૂથ જવા દેવાં એ મર્યાદિત કરો.', hi: 'यह port किस समूह का है, वह तय करो।', en: 'Limit which groups may cross this trunk.' },
     run: ({ dev, session, net }, [list]) => {
       const sp = portOf(dev, session.iface)
       if (!sp) return err(INVALID)
@@ -435,7 +436,7 @@ const COMMANDS: CmdDef[] = [
     words: ['switchport', 'trunk', 'native', 'vlan'],
     args: [{ name: 'VLAN-ID', type: 'number' }],
     help: 'Native (untagged) VLAN on this trunk',
-    means: { gu: 'Trunk પર જે જૂથને tag લાગતો નથી એ. બંને છેડે સરખો જ હોવો જોઈએ.', en: 'The one group that crosses a trunk untagged. It must match at both ends.' },
+    means: { gu: 'Trunk પર જે જૂથને tag લાગતો નથી એ. બંને છેડે સરખો જ હોવો જોઈએ.', hi: 'Trunk पर कौन से समूह जाने देने हैं, वह सीमित करो।', en: 'The one group that crosses a trunk untagged. It must match at both ends.' },
     run: ({ dev, session, net }, [id]) => {
       const sp = portOf(dev, session.iface)
       if (!sp) return err(INVALID)
@@ -447,7 +448,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config'],
     words: ['ip', 'routing'],
     help: 'Enable routing between SVIs (layer-3 switch)',
-    means: { gu: 'Switch ને routing કરતો કરો — એ વગર SVI બને પણ કામ ન કરે.', en: 'Let the switch route between groups. Without it the SVIs exist but nothing moves.' },
+    means: { gu: 'Switch ને routing કરતો કરો — એ વગર SVI બને પણ કામ ન કરે.', hi: 'Trunk पर जिस समूह को tag नहीं लगता। दोनों छोर पर एक जैसा होना चाहिए।', en: 'Let the switch route between groups. Without it the SVIs exist but nothing moves.' },
     run: ({ dev, net }) => {
       dev.ipRouting = true
       net.rev++
@@ -457,7 +458,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config'],
     words: ['no', 'ip', 'routing'],
     help: 'Disable routing between SVIs',
-    means: { gu: 'Switch નું routing બંધ કરો.', en: 'Stop the switch routing.' },
+    means: { gu: 'Switch નું routing બંધ કરો.', hi: 'Switch को routing वाला बनाओ — उसके बिना SVI बनेंगे पर काम नहीं करेंगे।', en: 'Stop the switch routing.' },
     run: ({ dev, net }) => {
       dev.ipRouting = false
       net.rev++
@@ -470,7 +471,7 @@ const COMMANDS: CmdDef[] = [
     words: ['router', 'ospf'],
     args: [{ name: 'PROCESS-ID', type: 'number' }],
     help: 'Open Shortest Path First',
-    means: { gu: 'OSPF ચાલુ કરો — routers આપોઆપ નકશો વહેંચશે.', en: 'Start OSPF so the routers share their maps with each other.' },
+    means: { gu: 'OSPF ચાલુ કરો — routers આપોઆપ નકશો વહેંચશે.', hi: 'Switch का routing बंद करो।', en: 'Start OSPF so the routers share their maps with each other.' },
     run: ({ dev, session, net }, [pid]) => {
       dev.ospf = dev.ospf ?? {
         pid: Number(pid),
@@ -489,7 +490,7 @@ const COMMANDS: CmdDef[] = [
     words: ['router', 'eigrp'],
     args: [{ name: 'AS-NUMBER', type: 'number' }],
     help: 'Enhanced Interior Gateway Routing Protocol',
-    means: { gu: 'EIGRP ચાલુ કરો. AS નંબર બધે સરખો હોવો જોઈએ.', en: 'Start EIGRP. The AS number must match on every router.' },
+    means: { gu: 'EIGRP ચાલુ કરો. AS નંબર બધે સરખો હોવો જોઈએ.', hi: 'OSPF चालू करो — routers अपने आप नक्शा बांटेंगे।', en: 'Start EIGRP. The AS number must match on every router.' },
     run: ({ dev, session, net }, [asn]) => {
       dev.eigrp = dev.eigrp ?? { asn: Number(asn), networks: [], passive: [], autoSummary: false }
       dev.eigrp.asn = Number(asn)
@@ -502,7 +503,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config'],
     words: ['router', 'rip'],
     help: 'Routing Information Protocol',
-    means: { gu: 'RIP ચાલુ કરો — સૌથી જૂનું અને સરળ, hop ગણે છે.', en: 'Start RIP, the oldest and simplest: it just counts hops.' },
+    means: { gu: 'RIP ચાલુ કરો — સૌથી જૂનું અને સરળ, hop ગણે છે.', hi: 'EIGRP चालू करो। AS नंबर हर जगह एक जैसा होना चाहिए।', en: 'Start RIP, the oldest and simplest: it just counts hops.' },
     run: ({ dev, session, net }) => {
       dev.rip = dev.rip ?? { version: 1, networks: [], passive: [], autoSummary: true }
       session.mode = 'config-router'
@@ -515,7 +516,7 @@ const COMMANDS: CmdDef[] = [
     words: ['no', 'router', 'ospf'],
     args: [{ name: 'PROCESS-ID', type: 'number' }],
     help: 'Remove the OSPF process',
-    means: { gu: 'OSPF બંધ કરો.', en: 'Turn OSPF off.' },
+    means: { gu: 'OSPF બંધ કરો.', hi: 'RIP चालू करो — सबसे पुराना और सरल, hop गिनता है।', en: 'Turn OSPF off.' },
     run: ({ dev, net }) => {
       dev.ospf = undefined
       net.rev++
@@ -526,7 +527,7 @@ const COMMANDS: CmdDef[] = [
     words: ['no', 'router', 'eigrp'],
     args: [{ name: 'AS-NUMBER', type: 'number' }],
     help: 'Remove the EIGRP process',
-    means: { gu: 'EIGRP બંધ કરો.', en: 'Turn EIGRP off.' },
+    means: { gu: 'EIGRP બંધ કરો.', hi: 'OSPF बंद करो।', en: 'Turn EIGRP off.' },
     run: ({ dev, net }) => {
       dev.eigrp = undefined
       net.rev++
@@ -536,7 +537,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config'],
     words: ['no', 'router', 'rip'],
     help: 'Remove the RIP process',
-    means: { gu: 'RIP બંધ કરો.', en: 'Turn RIP off.' },
+    means: { gu: 'RIP બંધ કરો.', hi: 'EIGRP बंद करो।', en: 'Turn RIP off.' },
     run: ({ dev, net }) => {
       dev.rip = undefined
       net.rev++
@@ -550,7 +551,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'REST', type: 'rest' },
     ],
     help: 'Networks this process runs on',
-    means: { gu: 'આ નેટવર્ક બીજાઓને જણાવો — અને અહીંથી પાડોશી શોધો.', en: 'Advertise this network to the others, and look for neighbours on it.' },
+    means: { gu: 'આ નેટવર્ક બીજાઓને જણાવો — અને અહીંથી પાડોશી શોધો.', hi: 'RIP बंद करो।', en: 'Advertise this network to the others, and look for neighbours on it.' },
     run: ({ dev, session, net }, [ip, rest]) => {
       const parts = (rest ?? '').trim().split(/\s+/).filter(Boolean)
       if (session.router === 'ospf') {
@@ -582,7 +583,7 @@ const COMMANDS: CmdDef[] = [
     words: ['router-id'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'Set the router ID',
-    means: { gu: 'આ router ની ઓળખ નક્કી કરો.', en: 'Fix this router\'s identity instead of letting it pick one.' },
+    means: { gu: 'આ router ની ઓળખ નક્કી કરો.', hi: 'यह network दूसरों को बताओ — और यहीं पड़ोसी ढूंढो।', en: 'Fix this router\'s identity instead of letting it pick one.' },
     run: ({ dev, session, net }, [id]) => {
       if (session.router !== 'ospf') return err(INVALID)
       dev.ospf!.routerId = id
@@ -594,7 +595,7 @@ const COMMANDS: CmdDef[] = [
     words: ['version'],
     args: [{ name: 'VERSION', type: 'number' }],
     help: 'RIP version',
-    means: { gu: 'RIP નું નવું સંસ્કરણ વાપરો — જેથી subnet માહિતી પણ જાય.', en: 'Use the newer RIP, which carries subnet masks too.' },
+    means: { gu: 'RIP નું નવું સંસ્કરણ વાપરો — જેથી subnet માહિતી પણ જાય.', hi: 'इस router की पहचान तय करो।', en: 'Use the newer RIP, which carries subnet masks too.' },
     run: ({ dev, session, net }, [v]) => {
       if (session.router !== 'rip') return err(INVALID)
       dev.rip!.version = Number(v)
@@ -605,7 +606,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-router'],
     words: ['no', 'auto-summary'],
     help: 'Stop summarising at classful boundaries',
-    means: { gu: 'નેટવર્ક જાતે ભેગાં કરવાનું બંધ કરો — લગભગ હંમેશા જોઈએ.', en: 'Stop it lumping subnets together. Almost always what you want.' },
+    means: { gu: 'નેટવર્ક જાતે ભેગાં કરવાનું બંધ કરો — લગભગ હંમેશા જોઈએ.', hi: 'RIP का नया संस्करण इस्तेमाल करो — ताकि subnet जानकारी भी जाए।', en: 'Stop it lumping subnets together. Almost always what you want.' },
     run: ({ dev, session, net }) => {
       if (session.router === 'rip') dev.rip!.autoSummary = false
       else if (session.router === 'eigrp') dev.eigrp!.autoSummary = false
@@ -617,7 +618,7 @@ const COMMANDS: CmdDef[] = [
     words: ['passive-interface'],
     args: [{ name: 'IFACE', type: 'word' }],
     help: 'Send no updates out of this interface',
-    means: { gu: 'આ પોર્ટ પર પાડોશી શોધવાનું બંધ — પણ નેટવર્ક જાહેર થતું રહે.', en: 'Stop looking for neighbours on this port but keep advertising it. Use it on ports facing PCs.' },
+    means: { gu: 'આ પોર્ટ પર પાડોશી શોધવાનું બંધ — પણ નેટવર્ક જાહેર થતું રહે.', hi: 'Network खुद जोड़ना बंद करो — लगभग हमेशा यही चाहिए।', en: 'Stop looking for neighbours on this port but keep advertising it. Use it on ports facing PCs.' },
     run: ({ dev, session, net }, [name]) => {
       const i = dev.iface(name)
       if (!i) return err(INVALID)
@@ -631,7 +632,7 @@ const COMMANDS: CmdDef[] = [
     words: ['auto-cost', 'reference-bandwidth'],
     args: [{ name: 'MBPS', type: 'number' }],
     help: 'OSPF reference bandwidth in Mbps',
-    means: { gu: 'Cost કઈ ઝડપે ગણવી એ બદલો — આધુનિક લિંક માટે જરૂરી.', en: 'Change the speed OSPF measures cost against. Needed once links are faster than 100 Mbps.' },
+    means: { gu: 'Cost કઈ ઝડપે ગણવી એ બદલો — આધુનિક લિંક માટે જરૂરી.', hi: 'इस port पर पड़ोसी ढूंढना बंद — पर network बताना चालू रखो।', en: 'Change the speed OSPF measures cost against. Needed once links are faster than 100 Mbps.' },
     run: ({ dev, session, net }, [mbps]) => {
       if (session.router !== 'ospf') return err(INVALID)
       dev.ospf!.referenceBandwidth = Number(mbps) * 1000
@@ -648,7 +649,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'REST', type: 'rest' },
     ],
     help: 'Add an entry to a numbered access list',
-    means: { gu: 'એક નિયમ લખો — કોને જવા દેવું અને કોને રોકવું.', en: 'Write one rule about who may pass and who may not.' },
+    means: { gu: 'એક નિયમ લખો — કોને જવા દેવું અને કોને રોકવું.', hi: 'Cost किस रफ्तार पर गिननी है, वह बदलो — नए link के लिए जरूरी।', en: 'Write one rule about who may pass and who may not.' },
     run: ({ dev, net }, [num, rest]) => {
       const id = String(Number(num))
       const n = Number(num)
@@ -691,7 +692,7 @@ const COMMANDS: CmdDef[] = [
     words: ['no', 'access-list'],
     args: [{ name: 'NUMBER', type: 'number' }],
     help: 'Delete an access list',
-    means: { gu: 'નિયમોની આખી યાદી મિટાવો.', en: 'Delete the whole list of rules.' },
+    means: { gu: 'નિયમોની આખી યાદી મિટાવો.', hi: 'एक नियम लिखो — किसे जाने देना है और किसे रोकना है।', en: 'Delete the whole list of rules.' },
     run: ({ dev, net }, [num]) => {
       dev.acls.delete(String(Number(num)))
       net.rev++
@@ -705,7 +706,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'DIRECTION', type: 'word' },
     ],
     help: 'Apply an access list to this interface',
-    means: { gu: 'નિયમો આ પોર્ટ પર લગાવો. લખવાથી કશું ન થાય — લગાવવો પડે.', en: 'Apply the rules to this port. Writing them alone does nothing.' },
+    means: { gu: 'નિયમો આ પોર્ટ પર લગાવો. લખવાથી કશું ન થાય — લગાવવો પડે.', hi: 'नियमों की पूरी सूची मिटाओ।', en: 'Apply the rules to this port. Writing them alone does nothing.' },
     run: ({ dev, session, net }, [num, dir]) => {
       const i = dev.iface(session.iface!)!
       const d = dir.toLowerCase()
@@ -721,7 +722,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['ip', 'nat', 'inside'],
     help: 'Mark this interface as the inside of a NAT boundary',
-    means: { gu: 'આ બાજુ ઘરની અંદર ગણાશે.', en: 'Mark this side as inside your network.' },
+    means: { gu: 'આ બાજુ ઘરની અંદર ગણાશે.', hi: 'नियम इस port पर लगाओ। लिखने से कुछ नहीं होता — लगाना पड़ता है।', en: 'Mark this side as inside your network.' },
     run: ({ dev, session, net }) => {
       dev.nat = dev.nat ?? { inside: [], outside: [], overload: false, statics: [] }
       const name = dev.iface(session.iface!)!.name
@@ -733,7 +734,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['ip', 'nat', 'outside'],
     help: 'Mark this interface as the outside of a NAT boundary',
-    means: { gu: 'આ બાજુ બહારની દુનિયા ગણાશે.', en: 'Mark this side as the outside world.' },
+    means: { gu: 'આ બાજુ બહારની દુનિયા ગણાશે.', hi: 'यह तरफ घर के अंदर गिनी जाएगी।', en: 'Mark this side as the outside world.' },
     run: ({ dev, session, net }) => {
       dev.nat = dev.nat ?? { inside: [], outside: [], overload: false, statics: [] }
       const name = dev.iface(session.iface!)!.name
@@ -746,7 +747,7 @@ const COMMANDS: CmdDef[] = [
     words: ['ip', 'nat', 'pool'],
     args: [{ name: 'NAME', type: 'word' }, { name: 'REST', type: 'rest' }],
     help: 'Define a pool of public addresses',
-    means: { gu: 'બહાર જતાં વાપરવા માટેનાં જાહેર સરનામાંનો જથ્થો.', en: 'A pool of public addresses to hand out on the way out.' },
+    means: { gu: 'બહાર જતાં વાપરવા માટેનાં જાહેર સરનામાંનો જથ્થો.', hi: 'यह तरफ बाहर की दुनिया गिनी जाएगी।', en: 'A pool of public addresses to hand out on the way out.' },
     run: ({ dev, net }, [name, rest]) => {
       const parts = (rest ?? '').trim().split(/\s+/).filter(Boolean)
       if (parts.length < 4 || parts[2].toLowerCase() !== 'netmask') return err(INCOMPLETE)
@@ -761,7 +762,7 @@ const COMMANDS: CmdDef[] = [
     words: ['ip', 'nat', 'inside', 'source'],
     args: [{ name: 'REST', type: 'rest' }],
     help: 'Translate inside addresses on the way out',
-    means: { gu: 'અંદરનાં સરનામાં બહારનામાં બદલો. overload લખો એટલે એક જ સરનામા પાછળ બધાં.', en: 'Swap inside addresses for an outside one. Add overload and everyone shares a single address.' },
+    means: { gu: 'અંદરનાં સરનામાં બહારનામાં બદલો. overload લખો એટલે એક જ સરનામા પાછળ બધાં.', hi: 'बाहर जाते समय इस्तेमाल करने के लिए सार्वजनिक पतों का भंडार।', en: 'Swap inside addresses for an outside one. Add overload and everyone shares a single address.' },
     run: ({ dev, net }, [rest]) => {
       const parts = (rest ?? '').trim().split(/\s+/).filter(Boolean)
       dev.nat = dev.nat ?? { inside: [], outside: [], overload: false, statics: [] }
@@ -794,7 +795,7 @@ const COMMANDS: CmdDef[] = [
     words: ['standby'],
     args: [{ name: 'GROUP', type: 'number' }, { name: 'REST', type: 'rest' }],
     help: 'HSRP group settings',
-    means: { gu: 'બે routers એક નકલી gateway વહેંચે — એક પડે તો બીજો સંભાળી લે.', en: 'Two routers share one pretend gateway, so if one dies the other takes over.' },
+    means: { gu: 'બે routers એક નકલી gateway વહેંચે — એક પડે તો બીજો સંભાળી લે.', hi: 'अंदर के पते बाहर वालों में बदलो। overload लिखो तो एक ही पते के पीछे सब।', en: 'Two routers share one pretend gateway, so if one dies the other takes over.' },
     run: ({ dev, session, net }, [group, rest]) => {
       const i = dev.iface(session.iface!)!
       const parts = (rest ?? '').trim().split(/\s+/).filter(Boolean)
@@ -823,7 +824,7 @@ const COMMANDS: CmdDef[] = [
     words: ['ip', 'dhcp', 'pool'],
     args: [{ name: 'NAME', type: 'word' }],
     help: 'Create a DHCP pool',
-    means: { gu: 'સરનામાં વહેંચવા માટેનો જથ્થો બનાવો.', en: 'Start a pool of addresses to hand out automatically.' },
+    means: { gu: 'સરનામાં વહેંચવા માટેનો જથ્થો બનાવો.', hi: 'दो routers एक नकली gateway बांटते हैं — एक गिरे तो दूसरा संभाल ले।', en: 'Start a pool of addresses to hand out automatically.' },
     run: ({ dev, session, net }, [name]) => {
       if (!dev.dhcpPools.some((x) => x.name === name)) {
         dev.dhcpPools.push({ name, network: '', mask: '', excluded: [] })
@@ -838,7 +839,7 @@ const COMMANDS: CmdDef[] = [
     words: ['ip', 'dhcp', 'excluded-address'],
     args: [{ name: 'A.B.C.D', type: 'ip' }, { name: 'REST', type: 'rest' }],
     help: 'Addresses the server must not hand out',
-    means: { gu: 'આ સરનામાં કોઈને ન અપાય — router, printer, server માટે બાજુ પર.', en: 'Keep these addresses back for the router, printers and servers.' },
+    means: { gu: 'આ સરનામાં કોઈને ન અપાય — router, printer, server માટે બાજુ પર.', hi: 'पते बांटने के लिए एक भंडार बनाओ।', en: 'Keep these addresses back for the router, printers and servers.' },
     run: ({ dev, net }, [start, rest]) => {
       const end = (rest ?? '').trim()
       const pool = dev.dhcpPools[0]
@@ -863,7 +864,7 @@ const COMMANDS: CmdDef[] = [
     words: ['network'],
     args: [{ name: 'A.B.C.D', type: 'ip' }, { name: 'MASK', type: 'mask' }],
     help: 'Range this pool serves',
-    means: { gu: 'જથ્થામાંથી કયા નેટવર્કનાં સરનામાં આપવાં.', en: 'Which network the pool hands addresses out from.' },
+    means: { gu: 'જથ્થામાંથી કયા નેટવર્કનાં સરનામાં આપવાં.', hi: 'ये पते किसी को मत देना — router, printer, server के लिए अलग रखना।', en: 'Which network the pool hands addresses out from.' },
     run: ({ dev, session, net }, [ip, mask]) => {
       const pool = dev.dhcpPools.find((x) => x.name === session.dhcpPool)
       if (!pool) return err(INVALID)
@@ -878,7 +879,7 @@ const COMMANDS: CmdDef[] = [
     words: ['default-router'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'Gateway handed to clients',
-    means: { gu: 'જેને સરનામું મળે એને કયું gateway આપવું.', en: 'The way out that everyone receiving an address should use.' },
+    means: { gu: 'જેને સરનામું મળે એને કયું gateway આપવું.', hi: 'भंडार से किस network के पते देने हैं।', en: 'The way out that everyone receiving an address should use.' },
     run: ({ dev, session, net }, [ip]) => {
       const pool = dev.dhcpPools.find((x) => x.name === session.dhcpPool)
       if (!pool) return err(INVALID)
@@ -891,7 +892,7 @@ const COMMANDS: CmdDef[] = [
     words: ['dns-server'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'DNS server handed to clients',
-    means: { gu: 'નામને IP માં બદલનાર server કોણ છે.', en: 'Which server turns names into addresses.' },
+    means: { gu: 'નામને IP માં બદલનાર server કોણ છે.', hi: 'जिसे पता मिले उसे कौन सा gateway देना है।', en: 'Which server turns names into addresses.' },
     run: ({ dev, session, net }, [ip]) => {
       const pool = dev.dhcpPools.find((x) => x.name === session.dhcpPool)
       if (!pool) return err(INVALID)
@@ -903,7 +904,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['config-if'],
     words: ['ip', 'address', 'dhcp'],
     help: 'Get an address from a DHCP server',
-    means: { gu: 'આ પોર્ટ પોતાનું સરનામું માગી લે — હાથે લખવાને બદલે.', en: 'Let this port ask for its own address instead of being told.' },
+    means: { gu: 'આ પોર્ટ પોતાનું સરનામું માગી લે — હાથે લખવાને બદલે.', hi: 'नाम को IP में बदलने वाला server कौन है।', en: 'Let this port ask for its own address instead of being told.' },
     run: ({ dev, session, net }) => {
       const i = dev.iface(session.iface!)!
       const lease = dhcpRequest(net, dev, i.name)
@@ -924,7 +925,7 @@ const COMMANDS: CmdDef[] = [
     words: ['router', 'bgp'],
     args: [{ name: 'AS-NUMBER', type: 'number' }],
     help: 'Border Gateway Protocol',
-    means: { gu: 'BGP ચાલુ કરો — આખું internet આના પર ચાલે છે.', en: 'Start BGP, the protocol the whole internet runs on.' },
+    means: { gu: 'BGP ચાલુ કરો — આખું internet આના પર ચાલે છે.', hi: 'यह port अपना पता मांग ले — हाथ से लिखने के बजाय।', en: 'Start BGP, the protocol the whole internet runs on.' },
     run: ({ dev, session, net }, [asn]) => {
       dev.bgp = dev.bgp ?? { asn: Number(asn), neighbors: [], networks: [] }
       dev.bgp.asn = Number(asn)
@@ -938,7 +939,7 @@ const COMMANDS: CmdDef[] = [
     words: ['no', 'router', 'bgp'],
     args: [{ name: 'AS-NUMBER', type: 'number' }],
     help: 'Remove the BGP process',
-    means: { gu: 'BGP બંધ કરો.', en: 'Turn BGP off.' },
+    means: { gu: 'BGP બંધ કરો.', hi: 'BGP चालू करो — पूरा internet इसी पर चलता है।', en: 'Turn BGP off.' },
     run: ({ dev, net }) => {
       dev.bgp = undefined
       net.rev++
@@ -952,7 +953,7 @@ const COMMANDS: CmdDef[] = [
       { name: 'REST', type: 'rest' },
     ],
     help: 'Define a BGP peer',
-    means: { gu: 'બીજા છેડાનો router કોણ છે એ કહો — બંનેએ એકબીજાનું નામ લખવું પડે.', en: 'Name the router at the far end. Both sides must name each other.' },
+    means: { gu: 'બીજા છેડાનો router કોણ છે એ કહો — બંનેએ એકબીજાનું નામ લખવું પડે.', hi: 'BGP बंद करो।', en: 'Name the router at the far end. Both sides must name each other.' },
     run: ({ dev, session, net }, [ip, rest]) => {
       if (session.router !== 'bgp' || !dev.bgp) return err(INVALID)
       const parts = (rest ?? '').trim().split(/\s+/).filter(Boolean)
@@ -984,7 +985,7 @@ const COMMANDS: CmdDef[] = [
     words: ['bgp', 'router-id'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'Set the BGP router ID',
-    means: { gu: 'BGP માટે આ router ની ઓળખ નક્કી કરો.', en: 'Fix this router\'s identity for BGP.' },
+    means: { gu: 'BGP માટે આ router ની ઓળખ નક્કી કરો.', hi: 'दूसरे छोर का router कौन है, वह बताओ — दोनों तरफ से एक-दूसरे का नाम लिखना पड़ता है।', en: 'Fix this router\'s identity for BGP.' },
     run: ({ dev, session, net }, [id]) => {
       if (session.router !== 'bgp' || !dev.bgp) return err(INVALID)
       dev.bgp.routerId = id
@@ -997,7 +998,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'interface', 'brief'],
     help: 'Interface status and configuration summary',
-    means: { gu: 'બધા પોર્ટ એક યાદીમાં — સરનામું અને ચાલુ/બંધ. સામાન્ય રીતે પહેલું ચેક.', en: 'Every port in one list with its address and whether it is up. Usually the first thing to check.' },
+    means: { gu: 'બધા પોર્ટ એક યાદીમાં — સરનામું અને ચાલુ/બંધ. સામાન્ય રીતે પહેલું ચેક.', hi: 'BGP के लिए इस router की पहचान तय करो।', en: 'Every port in one list with its address and whether it is up. Usually the first thing to check.' },
     run: ({ dev, net }) => {
       const rows = [
         `${pad('Interface', 24)}${pad('IP-Address', 17)}${pad('OK?', 5)}${pad('Method', 8)}${pad('Status', 23)}Protocol`,
@@ -1020,7 +1021,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'route'],
     help: 'IP routing table',
-    means: { gu: 'Router કયા કયા રસ્તા જાણે છે એ બતાવે.', en: 'Every path this router knows. If a network is missing here, it cannot be reached.' },
+    means: { gu: 'Router કયા કયા રસ્તા જાણે છે એ બતાવે.', hi: 'सारे ports एक सूची में — पता और चालू/बंद। आमतौर पर सबसे पहले यही देखते हैं।', en: 'Every path this router knows. If a network is missing here, it cannot be reached.' },
     run: ({ dev }) => {
       const table = dev.installedRoutes()
       const header = [
@@ -1051,7 +1052,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'arp'],
     help: 'ARP table',
-    means: { gu: 'કયા IP નું કયું MAC એ યાદ રાખેલું છે.', en: 'Which MAC address goes with which IP, as recently learnt.' },
+    means: { gu: 'કયા IP નું કયું MAC એ યાદ રાખેલું છે.', hi: 'Router कौन-कौन से रास्ते जानता है, वह दिखाए।', en: 'Which MAC address goes with which IP, as recently learnt.' },
     run: ({ dev }) => {
       if (!dev.arp.size) return out('Protocol  Address          Age   Hardware Addr   Type   Interface', '          (empty)')
       const rows = ['Protocol  Address          Age   Hardware Addr   Type   Interface']
@@ -1065,7 +1066,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv'],
     words: ['show', 'running-config'],
     help: 'Current operating configuration',
-    means: { gu: 'અત્યારની આખી ગોઠવણ એક સાથે.', en: 'The entire current configuration in one go.' },
+    means: { gu: 'અત્યારની આખી ગોઠવણ એક સાથે.', hi: 'किस IP का कौन सा MAC याद रखा है।', en: 'The entire current configuration in one go.' },
     run: ({ dev }) => {
       const l: string[] = ['!', `hostname ${dev.name}`, '!']
       for (const i of dev.ifaces) {
@@ -1091,7 +1092,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'vlan', 'brief'],
     help: 'VLAN database',
-    means: { gu: 'કયાં જૂથ છે અને કયો પોર્ટ કયા જૂથમાં છે.', en: 'Which groups exist and which port sits in each.' },
+    means: { gu: 'કયાં જૂથ છે અને કયો પોર્ટ કયા જૂથમાં છે.', hi: 'अभी की पूरी setting एक साथ।', en: 'Which groups exist and which port sits in each.' },
     run: ({ dev }) => {
       if (dev.kind !== 'switch') return err(INVALID)
       const rows = [`${pad('VLAN', 6)}${pad('Name', 22)}${pad('Status', 10)}Ports`]
@@ -1110,7 +1111,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'mac', 'address-table'],
     help: 'MAC address table',
-    means: { gu: 'Switch કોણ કયા પોર્ટ પર બેઠું છે એ શીખ્યું એ.', en: 'What the switch has learnt about who sits on which port.' },
+    means: { gu: 'Switch કોણ કયા પોર્ટ પર બેઠું છે એ શીખ્યું એ.', hi: 'कौन से समूह हैं और कौन सा port किस समूह में है।', en: 'What the switch has learnt about who sits on which port.' },
     run: ({ dev }) => {
       const rows = [`${pad('Vlan', 8)}${pad('Mac Address', 20)}${pad('Type', 10)}Ports`]
       if (!dev.macTable.size) return out(...rows, '        (no entries learned yet)')
@@ -1124,7 +1125,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'interfaces', 'trunk'],
     help: 'Trunk ports',
-    means: { gu: 'કઈ લિંક trunk છે અને કેટલાં જૂથ લઈ જાય છે.', en: 'Which links are trunks and which groups cross them.' },
+    means: { gu: 'કઈ લિંક trunk છે અને કેટલાં જૂથ લઈ જાય છે.', hi: 'Switch ने सीखा कि किस port पर कौन बैठा है, वह।', en: 'Which links are trunks and which groups cross them.' },
     run: ({ dev }) => {
       const trunks = dev.ports().filter((p) => p.switchport?.mode === 'trunk')
       if (!trunks.length) return out('(no trunk ports configured)')
@@ -1146,7 +1147,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'ospf', 'neighbor'],
     help: 'OSPF neighbours',
-    means: { gu: 'OSPF માં કોની સાથે દોસ્તી થઈ છે એ. ખાલી હોય તો કશુંક મેળ નથી ખાતું.', en: 'Which OSPF neighbours this router has found. Empty means something does not match.' },
+    means: { gu: 'OSPF માં કોની સાથે દોસ્તી થઈ છે એ. ખાલી હોય તો કશુંક મેળ નથી ખાતું.', hi: 'कौन से link trunk हैं और कितने समूह ले जाते हैं।', en: 'Which OSPF neighbours this router has found. Empty means something does not match.' },
     run: ({ dev, net }) => {
       if (!dev.ospf) return out('% OSPF is not running on this device')
       const rows = [
@@ -1164,7 +1165,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'eigrp', 'neighbors'],
     help: 'EIGRP neighbours',
-    means: { gu: 'EIGRP માં કોની સાથે દોસ્તી થઈ છે એ.', en: 'Which EIGRP neighbours this router has found.' },
+    means: { gu: 'EIGRP માં કોની સાથે દોસ્તી થઈ છે એ.', hi: 'OSPF में किसके साथ दोस्ती हुई है, वह। खाली हो तो कुछ मेल नहीं खा रहा।', en: 'Which EIGRP neighbours this router has found.' },
     run: ({ dev, net }) => {
       if (!dev.eigrp) return out('% EIGRP is not running on this device')
       const rows = [`EIGRP-IPv4 Neighbors for AS(${dev.eigrp.asn})`, `${pad('H', 4)}${pad('Address', 17)}Interface`]
@@ -1178,7 +1179,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'protocols'],
     help: 'Routing protocol information',
-    means: { gu: 'કયાં routing protocols ચાલે છે અને શું જણાવે છે.', en: 'Which routing protocols are running and what each advertises.' },
+    means: { gu: 'કયાં routing protocols ચાલે છે અને શું જણાવે છે.', hi: 'EIGRP में किसके साथ दोस्ती हुई है, वह।', en: 'Which routing protocols are running and what each advertises.' },
     run: ({ dev, net }) => {
       const rows: string[] = []
       if (dev.ospf) {
@@ -1221,7 +1222,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'access-lists'],
     help: 'Access list contents',
-    means: { gu: 'લખેલા બધા નિયમો, ક્રમમાં — અને કેટલી વાર મેળ ખાયો.', en: 'Every rule you wrote, in order, with how often each has matched.' },
+    means: { gu: 'લખેલા બધા નિયમો, ક્રમમાં — અને કેટલી વાર મેળ ખાયો.', hi: 'कौन से routing protocols चल रहे हैं और क्या बता रहे हैं।', en: 'Every rule you wrote, in order, with how often each has matched.' },
     run: ({ dev }) => {
       if (!dev.acls.size) return out('(no access lists configured)')
       const rows: string[] = []
@@ -1247,7 +1248,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'nat', 'translations'],
     help: 'NAT translation table',
-    means: { gu: 'અંદરનું કયું સરનામું અત્યારે કયા બહારના સરનામા પાછળ છુપાયું છે.', en: 'Which inside address is currently hiding behind which outside one.' },
+    means: { gu: 'અંદરનું કયું સરનામું અત્યારે કયા બહારના સરનામા પાછળ છુપાયું છે.', hi: 'लिखे हुए सारे नियम, क्रम में — और कितनी बार मेल खाए।', en: 'Which inside address is currently hiding behind which outside one.' },
     run: ({ dev }) => {
       const rows = [`${pad('Pro', 6)}${pad('Inside global', 20)}Inside local`]
       if (!dev.natTable.size) return out(...rows, '      (no translations yet)')
@@ -1261,7 +1262,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'standby', 'brief'],
     help: 'HSRP status',
-    means: { gu: 'કયો router અત્યારે કામ કરે છે અને કોણ તૈયાર ઊભો છે.', en: 'Which router is doing the work and which is standing by.' },
+    means: { gu: 'કયો router અત્યારે કામ કરે છે અને કોણ તૈયાર ઊભો છે.', hi: 'अंदर का कौन सा पता अभी किस बाहरी पते के पीछे छुपा है।', en: 'Which router is doing the work and which is standing by.' },
     run: ({ dev, net }) => {
       const rows = [`${pad('Interface', 12)}${pad('Grp', 5)}${pad('Pri', 5)}${pad('State', 10)}Virtual IP`]
       const any = dev.ifaces.filter((i) => i.hsrp)
@@ -1288,7 +1289,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'dhcp', 'binding'],
     help: 'DHCP leases handed out',
-    means: { gu: 'કોને કયું સરનામું આપ્યું અને ક્યાં સુધી.', en: 'Who was given which address, and until when.' },
+    means: { gu: 'કોને કયું સરનામું આપ્યું અને ક્યાં સુધી.', hi: 'कौन सा router अभी काम कर रहा है और कौन तैयार खड़ा है।', en: 'Who was given which address, and until when.' },
     run: ({ dev }) => {
       const rows = [`${pad('IP address', 18)}Client`]
       if (!dev.dhcpBindings.size) return out(...rows, '    (no leases yet)')
@@ -1301,7 +1302,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'bgp'],
     help: 'BGP table',
-    means: { gu: 'BGP માંથી શીખેલા રસ્તા અને કોની મારફતે.', en: 'Paths learnt through BGP and who they came from.' },
+    means: { gu: 'BGP માંથી શીખેલા રસ્તા અને કોની મારફતે.', hi: 'किसको कौन सा पता दिया और कब तक।', en: 'Paths learnt through BGP and who they came from.' },
     run: ({ dev, net }) => {
       if (!dev.bgp) return out('% BGP is not running on this device')
       const paths = computeBgp(net).get(dev.id) ?? []
@@ -1325,7 +1326,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv', 'user'],
     words: ['show', 'ip', 'bgp', 'summary'],
     help: 'BGP neighbour summary',
-    means: { gu: 'BGP ની કોની સાથે વાત ચાલે છે એની ટૂંક યાદી.', en: 'A short list of who BGP is talking to, and whether it is working.' },
+    means: { gu: 'BGP ની કોની સાથે વાત ચાલે છે એની ટૂંક યાદી.', hi: 'BGP से सीखे गए रास्ते और किसके जरिए।', en: 'A short list of who BGP is talking to, and whether it is working.' },
     run: ({ dev, net }) => {
       if (!dev.bgp) return out('% BGP is not running on this device')
       const rows = [
@@ -1348,7 +1349,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv'],
     words: ['clear', 'arp-cache'],
     help: 'Empty the ARP cache',
-    means: { gu: 'યાદ રાખેલા IP-MAC જોડાં ભૂલી જાઓ — ફરી શીખશે.', en: 'Forget the learnt IP-to-MAC pairs so they are learnt again.' },
+    means: { gu: 'યાદ રાખેલા IP-MAC જોડાં ભૂલી જાઓ — ફરી શીખશે.', hi: 'BGP किस-किस से बात कर रहा है, उसकी छोटी सूची।', en: 'Forget the learnt IP-to-MAC pairs so they are learnt again.' },
     run: ({ dev }) => {
       dev.arp.clear()
       return info('% ARP cache cleared')
@@ -1358,7 +1359,7 @@ const COMMANDS: CmdDef[] = [
     modes: ['priv'],
     words: ['clear', 'mac', 'address-table'],
     help: 'Empty the MAC address table',
-    means: { gu: 'Switch જે શીખ્યું એ ભૂલી જાય — ફરી શીખશે.', en: 'Make the switch forget what it learnt so it learns again.' },
+    means: { gu: 'Switch જે શીખ્યું એ ભૂલી જાય — ફરી શીખશે.', hi: 'याद रखे हुए IP-MAC जोड़े भूल जाओ — फिर से सीख लेगा।', en: 'Make the switch forget what it learnt so it learns again.' },
     run: ({ dev }) => {
       dev.macTable.clear()
       return info('% MAC address table cleared')
@@ -1369,7 +1370,7 @@ const COMMANDS: CmdDef[] = [
     words: ['ping'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'Send echo messages',
-    means: { gu: 'સામે પહોંચાય છે કે નહીં એ ચકાસો — સૌથી ઉપયોગી કમાન્ડ.', en: 'Check whether you can reach the far end. The most useful command there is.' },
+    means: { gu: 'સામે પહોંચાય છે કે નહીં એ ચકાસો — સૌથી ઉપયોગી કમાન્ડ.', hi: 'Switch जो सीखा वह भूल जाए — फिर से सीख लेगा।', en: 'Check whether you can reach the far end. The most useful command there is.' },
     run: ({ dev, net }, [ip]) => {
       const r = net.ping(dev.id, ip)
       const head = out(
@@ -1408,7 +1409,7 @@ const COMMANDS: CmdDef[] = [
     words: ['traceroute'],
     args: [{ name: 'A.B.C.D', type: 'ip' }],
     help: 'Trace the route to a destination',
-    means: { gu: 'રસ્તામાં કોણ કોણ આવે છે અને ક્યાં અટકે છે.', en: 'Every hop along the way, and where it stops if it fails.' },
+    means: { gu: 'રસ્તામાં કોણ કોણ આવે છે અને ક્યાં અટકે છે.', hi: 'सामने पहुंचा जा सकता है या नहीं, वह जांचो — सबसे उपयोगी कमांड।', en: 'Every hop along the way, and where it stops if it fails.' },
     run: ({ dev, net }, [ip]) => {
       const r = net.ping(dev.id, ip)
       const rows = [`Tracing the route to ${ip}`, '']
@@ -1630,13 +1631,13 @@ export { prefixToMask, maskToPrefix, intToIp }
 
 /** Human-readable name of each mode, for a breadcrumb. */
 export const MODE_NAME: Record<CliMode, CmdText> = {
-  user: { gu: 'જોઈ શકો', en: 'look only' },
-  priv: { gu: 'ચાલુ', en: 'unlocked' },
-  config: { gu: 'ગોઠવણ', en: 'settings' },
-  'config-if': { gu: 'પોર્ટ', en: 'a port' },
-  'config-vlan': { gu: 'જૂથ', en: 'a group' },
-  'config-router': { gu: 'protocol', en: 'a protocol' },
-  'config-dhcp': { gu: 'DHCP જથ્થો', en: 'a DHCP pool' },
+  user: { gu: 'જોઈ શકો', hi: 'रास्ते में कौन-कौन आता है और कहां रुकता है।', en: 'look only' },
+  priv: { gu: 'ચાલુ', hi: 'चालू', en: 'unlocked' },
+  config: { gu: 'ગોઠવણ', hi: 'चालू', en: 'settings' },
+  'config-if': { gu: 'પોર્ટ', hi: 'setting', en: 'a port' },
+  'config-vlan': { gu: 'જૂથ', hi: 'एक port', en: 'a group' },
+  'config-router': { gu: 'protocol', hi: 'एक समूह', en: 'a protocol' },
+  'config-dhcp': { gu: 'DHCP જથ્થો', hi: 'एक protocol', en: 'a DHCP pool' },
 }
 
 /** The mode a command line needs, and what it means — without running it. */

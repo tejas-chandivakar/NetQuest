@@ -10,10 +10,10 @@ import { useT } from '../lib/i18n'
  * recalling the command is the thing being practised there.
  */
 const L = {
-  title: { gu: 'આ કામ માટેના કમાન્ડ', en: 'Commands for this task' },
-  tap: { gu: 'કોઈ પણ લીટી પર ટેપ કરો — terminal માં ભરાઈ જશે', en: 'Tap any line to drop it into the console' },
-  typed: { gu: 'લખાઈ ગયું', en: 'typed' },
-  unknown: { gu: 'આ લીટી જાતે લખો', en: 'type this line as it is' },
+  title: { gu: 'આ કામ માટેના કમાન્ડ', hi: 'इस काम के commands', en: 'Commands for this task' },
+  tap: { gu: 'કોઈ પણ લીટી પર ટેપ કરો — terminal માં ભરાઈ જશે', hi: 'किसी भी line पर tap करो — terminal में भर जाएगा', en: 'Tap any line to drop it into the console' },
+  typed: { gu: 'લખાઈ ગયું', hi: 'लिख दिया', en: 'typed' },
+  unknown: { gu: 'આ લીટી જાતે લખો', hi: 'यह line खुद लिखो', en: 'type this line as it is' },
 }
 
 export default function CommandList({

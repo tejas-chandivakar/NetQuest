@@ -47,7 +47,7 @@ export function ToolFrame({
                 onClick={onReset}
                 className="nq-focus ml-auto rounded-lg border border-[var(--nq-border-2)] px-3 py-1.5 text-xs font-semibold text-[var(--nq-text-dim)] transition hover:text-[var(--nq-text)]"
               >
-                ↺ {t(resetLabel ?? { gu: 'ફરી શરૂ', en: 'Start again' })}
+                ↺ {t(resetLabel ?? { gu: 'ફરી શરૂ', hi: 'फिर से शुरू', en: 'Start again' })}
               </button>
             )}
           </div>

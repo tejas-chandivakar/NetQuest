@@ -13,7 +13,7 @@ import type { Bi } from '../data/courses'
  * supplies the addresses, the neighbours and who leans on whom.
  */
 
-const H = (gu: string, en: string): Bi => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string): Bi => ({ gu, hi, en })
 
 export interface PartFact {
   label: Bi
@@ -31,68 +31,41 @@ export interface Part {
 }
 
 const ROLE: Record<DeviceKind, Bi> = {
-  pc: H('કમ્પ્યુટર', 'Computer'),
-  server: H('Server', 'Server'),
-  switch: H('Switch', 'Switch'),
-  router: H('Router', 'Router'),
+  pc: H('કમ્પ્યુટર', 'कंप्यूटर', 'Computer'),
+  server: H('Server', 'Server', 'Server'),
+  switch: H('Switch', 'Switch', 'Switch'),
+  router: H('Router', 'Router', 'Router'),
 }
 
 const WHAT: Record<DeviceKind, { beginner: Bi; exam: Bi }> = {
   pc: {
-    beginner: H(
-      'એક કમ્પ્યુટર જેની પાસે કોઈ બેસે છે. એ વાત **શરૂ** કરે છે — બીજાનું traffic આગળ પસાર કરતું નથી.',
-      'A computer someone sits at. It **starts** conversations — it never passes anyone else’s traffic along.',
-    ),
-    exam: H(
-      'End host. Traffic અહીંથી શરૂ થાય અને અહીં પૂરું થાય; એ forwarding કરતું નથી.',
-      'An end host. Traffic originates and terminates here; it does not forward.',
-    ),
+    beginner: H('એક કમ્પ્યુટર જેની પાસે કોઈ બેસે છે. એ વાત **શરૂ** કરે છે — બીજાનું traffic આગળ પસાર કરતું નથી.', 'एक computer जिसके पास कोई बैठता है। यह बात **शुरू** करता है — दूसरों का traffic आगे pass नहीं करता।', 'A computer someone sits at. It **starts** conversations — it never passes anyone else’s traffic along.'),
+    exam: H('End host. Traffic અહીંથી શરૂ થાય અને અહીં પૂરું થાય; એ forwarding કરતું નથી.', 'End host। Traffic यहाँ से शुरू होता है और यहीं ख़त्म; यह forwarding नहीं करता।', 'An end host. Traffic originates and terminates here; it does not forward.'),
   },
   server: {
-    beginner: H(
-      'એ પણ કમ્પ્યુટર જ છે — પણ એ **પૂછાય તેની રાહ** જુએ છે. જવાબ આપે છે, વાત શરૂ કરતું નથી.',
-      'A computer too — but one that **waits to be asked**. It answers; it does not start the conversation.',
-    ),
-    exam: H(
-      'Services ચલાવતું end host. Client ની વિનંતી આવે ત્યારે જવાબ આપે છે.',
-      'An end host running services. It responds when a client asks.',
-    ),
+    beginner: H('એ પણ કમ્પ્યુટર જ છે — પણ એ **પૂછાય તેની રાહ** જુએ છે. જવાબ આપે છે, વાત શરૂ કરતું નથી.', 'यह भी computer ही है — पर यह **पूछे जाने का इंतज़ार** करता है। जवाब देता है, बात शुरू नहीं करता।', 'A computer too — but one that **waits to be asked**. It answers; it does not start the conversation.'),
+    exam: H('Services ચલાવતું end host. Client ની વિનંતી આવે ત્યારે જવાબ આપે છે.', 'Services चलाने वाला end host। Client की request आए तब जवाब देता है।', 'An end host running services. It responds when a client asks.'),
   },
   switch: {
-    beginner: H(
-      'એક નેટવર્કની અંદરનાં મશીનોને જોડે છે. એ **hardware સરનામું** વાંચે છે, IP નહીં — એટલે બીજા નેટવર્ક સુધી જાતે કશું મોકલી શકતું નથી.',
-      'Joins the machines inside one network. It reads **hardware addresses**, not IP — so on its own it cannot send anything to a different network.',
-    ),
-    exam: H(
-      'Layer 2. એક VLAN ની અંદર MAC પ્રમાણે frame forward કરે છે.',
-      'Layer 2. Forwards frames by MAC address within a VLAN.',
-    ),
+    beginner: H('એક નેટવર્કની અંદરનાં મશીનોને જોડે છે. એ **hardware સરનામું** વાંચે છે, IP નહીં — એટલે બીજા નેટવર્ક સુધી જાતે કશું મોકલી શકતું નથી.', 'एक network के अंदर की machines को जोड़ता है। यह **hardware address** पढ़ता है, IP नहीं — इसलिए दूसरे network तक ख़ुद कुछ भेज नहीं सकता।', 'Joins the machines inside one network. It reads **hardware addresses**, not IP — so on its own it cannot send anything to a different network.'),
+    exam: H('Layer 2. એક VLAN ની અંદર MAC પ્રમાણે frame forward કરે છે.', 'Layer 2। एक VLAN के अंदर MAC के हिसाब से frame forward करता है।', 'Layer 2. Forwards frames by MAC address within a VLAN.'),
   },
   router: {
-    beginner: H(
-      'જુદાં નેટવર્કને જોડે છે. એ **IP સરનામું** વાંચીને નક્કી કરે છે કે packet કઈ બાજુ જાય. પોતાના નેટવર્કની બહાર નીકળવાનો રસ્તો આ જ છે.',
-      'Joins different networks. It reads **IP addresses** and decides which way each packet goes. This is the way out of your own network.',
-    ),
-    exam: H(
-      'Layer 3. Routing table સામે longest-prefix match કરીને forward કરે છે.',
-      'Layer 3. Forwards on a longest-prefix match against the routing table.',
-    ),
+    beginner: H('જુદાં નેટવર્કને જોડે છે. એ **IP સરનામું** વાંચીને નક્કી કરે છે કે packet કઈ બાજુ જાય. પોતાના નેટવર્કની બહાર નીકળવાનો રસ્તો આ જ છે.', 'अलग-अलग networks को जोड़ता है। यह **IP address** पढ़कर तय करता है कि packet किस तरफ़ जाए। अपने network से बाहर निकलने का रास्ता यही है।', 'Joins different networks. It reads **IP addresses** and decides which way each packet goes. This is the way out of your own network.'),
+    exam: H('Layer 3. Routing table સામે longest-prefix match કરીને forward કરે છે.', 'Layer 3। Routing table से longest-prefix match करके forward करता है।', 'Layer 3. Forwards on a longest-prefix match against the routing table.'),
   },
 }
 
-const ALSO_ROUTES = H(
-  'આના પર routing ચાલુ છે, એટલે એ પોતાનાં VLAN વચ્ચે પણ રસ્તો કરી આપે છે.',
-  'ip routing is on here, so it also routes between its own VLANs.',
-)
+const ALSO_ROUTES = H('આના પર routing ચાલુ છે, એટલે એ પોતાનાં VLAN વચ્ચે પણ રસ્તો કરી આપે છે.', 'इस पर routing चालू है, इसलिए यह अपने VLANs के बीच भी रास्ता बना देता है।', 'ip routing is on here, so it also routes between its own VLANs.')
 
 const FACT = {
-  address: H('સરનામું', 'address'),
-  wayOut: H('બહાર જવાનો રસ્તો', 'way out'),
-  joins: H('જોડાયેલું', 'connects'),
-  networks: H('નેટવર્ક જોડે છે', 'joins networks'),
-  gatewayFor: H('આમનો દરવાજો', 'gateway for'),
-  vlans: H('VLANs', 'VLANs'),
-  guard: H('નિયમ યાદી', 'rule list'),
+  address: H('સરનામું', 'पता', 'address'),
+  wayOut: H('બહાર જવાનો રસ્તો', 'बाहर जाने का रास्ता', 'way out'),
+  joins: H('જોડાયેલું', 'जुड़ा हुआ', 'connects'),
+  networks: H('નેટવર્ક જોડે છે', 'networks को जोड़ता है', 'joins networks'),
+  gatewayFor: H('આમનો દરવાજો', 'इनका दरवाजा', 'gateway for'),
+  vlans: H('VLANs', 'VLANs', 'VLANs'),
+  guard: H('નિયમ યાદી', 'नियम सूची', 'rule list'),
 }
 
 const named = (net: Network, id: string) => net.get(id)?.name ?? id
@@ -171,7 +144,7 @@ export function partsFor(net: Network, ids: string[], mode: 'beginner' | 'exam')
     const what = explained.has(voice)
       ? undefined
       : voice === 'switch-l3'
-        ? { gu: `${base.gu} ${ALSO_ROUTES.gu}`, en: `${base.en} ${ALSO_ROUTES.en}` }
+        ? { gu: `${base.gu} ${ALSO_ROUTES.gu}`, hi: `${base.hi} ${ALSO_ROUTES.hi}`, en: `${base.en} ${ALSO_ROUTES.en}` }
         : base
     explained.add(voice)
 

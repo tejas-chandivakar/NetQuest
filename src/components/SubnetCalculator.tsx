@@ -12,35 +12,37 @@ import { useT } from '../lib/i18n'
 import { useApp } from '../store/useApp'
 
 const L = {
-  title: { gu: 'Subnet Calculator', en: 'Subnet Calculator' },
-  address: { gu: 'કોઈ પણ IP સરનામું', en: 'Any IP address' },
-  prefix: { gu: 'કેટલા bits network ના?', en: 'How many bits belong to the network?' },
-  bits: { gu: '32 bits — ઉપર network, નીચે host', en: 'All 32 bits — network on top, host below' },
-  netBits: { gu: 'Network bits', en: 'Network bits' },
-  hostBits: { gu: 'Host bits', en: 'Host bits' },
-  results: { gu: 'પરિણામ', en: 'Results' },
-  mask: { gu: 'Subnet Mask', en: 'Subnet mask' },
-  wildcard: { gu: 'Wildcard', en: 'Wildcard' },
-  network: { gu: 'Network Address', en: 'Network address' },
-  broadcast: { gu: 'Broadcast Address', en: 'Broadcast address' },
-  first: { gu: 'પહેલું વાપરી શકાય એવું', en: 'First usable' },
-  last: { gu: 'છેલ્લું વાપરી શકાય એવું', en: 'Last usable' },
-  total: { gu: 'કુલ સરનામાં', en: 'Total addresses' },
-  usable: { gu: 'વાપરી શકાય એવાં', en: 'Usable hosts' },
-  range: { gu: 'પ્રકાર', en: 'Range' },
-  invalid: { gu: 'આ સરનામું બરાબર નથી', en: 'That is not a valid address' },
-  practice: { gu: 'જાતે અજમાવો', en: 'Try it yourself' },
-  reveal: { gu: 'જવાબ જુઓ', en: 'Show answer' },
-  again: { gu: 'બીજો સવાલ', en: 'Another one' },
-  private: { gu: 'Private (ઘર/ઓફિસની અંદર)', en: 'Private (inside a home or office)' },
-  publicNet: { gu: 'Public (ઈન્ટરનેટ પર)', en: 'Public (routable on the internet)' },
-  loopback: { gu: 'Loopback (પોતાનું જ)', en: 'Loopback (the machine itself)' },
+  title: { gu: 'Subnet Calculator', hi: 'Subnet Calculator', en: 'Subnet Calculator' },
+  address: { gu: 'કોઈ પણ IP સરનામું', hi: 'कोई भी IP पता', en: 'Any IP address' },
+  prefix: { gu: 'કેટલા bits network ના?', hi: 'कितने bits network के?', en: 'How many bits belong to the network?' },
+  bits: { gu: '32 bits — ઉપર network, નીચે host', hi: '32 bits — ऊपर network, नीचे host', en: 'All 32 bits — network on top, host below' },
+  netBits: { gu: 'Network bits', hi: 'Network bits', en: 'Network bits' },
+  hostBits: { gu: 'Host bits', hi: 'Host bits', en: 'Host bits' },
+  results: { gu: 'પરિણામ', hi: 'नतीजा', en: 'Results' },
+  mask: { gu: 'Subnet Mask', hi: 'Subnet Mask', en: 'Subnet mask' },
+  wildcard: { gu: 'Wildcard', hi: 'Wildcard', en: 'Wildcard' },
+  network: { gu: 'Network Address', hi: 'Network Address', en: 'Network address' },
+  broadcast: { gu: 'Broadcast Address', hi: 'Broadcast Address', en: 'Broadcast address' },
+  first: { gu: 'પહેલું વાપરી શકાય એવું', hi: 'पहला इस्तेमाल लायक', en: 'First usable' },
+  last: { gu: 'છેલ્લું વાપરી શકાય એવું', hi: 'आखिरी इस्तेमाल लायक', en: 'Last usable' },
+  total: { gu: 'કુલ સરનામાં', hi: 'कुल पते', en: 'Total addresses' },
+  usable: { gu: 'વાપરી શકાય એવાં', hi: 'इस्तेमाल लायक', en: 'Usable hosts' },
+  range: { gu: 'પ્રકાર', hi: 'प्रकार', en: 'Range' },
+  invalid: { gu: 'આ સરનામું બરાબર નથી', hi: 'यह पता सही नहीं है', en: 'That is not a valid address' },
+  practice: { gu: 'જાતે અજમાવો', hi: 'खुद आजमाओ', en: 'Try it yourself' },
+  reveal: { gu: 'જવાબ જુઓ', hi: 'जवाब देखो', en: 'Show answer' },
+  again: { gu: 'બીજો સવાલ', hi: 'दूसरा सवाल', en: 'Another one' },
+  private: { gu: 'Private (ઘર/ઓફિસની અંદર)', hi: 'Private (घर/ऑफिस के अंदर)', en: 'Private (inside a home or office)' },
+  publicNet: { gu: 'Public (ઈન્ટરનેટ પર)', hi: 'Public (इंटरनेट पर)', en: 'Public (routable on the internet)' },
+  loopback: { gu: 'Loopback (પોતાનું જ)', hi: 'Loopback (खुद का ही)', en: 'Loopback (the machine itself)' },
   explainBeginner: {
     gu: 'Slider ખસેડો. ડાબી બાજુના વાદળી bits કહે છે "આ કઈ શેરી છે", અને જમણી બાજુના ભૂખરા bits કહે છે "એ શેરીમાં કયું ઘર". વાદળી વધારો એટલે શેરીઓ વધે પણ દરેકમાં ઘર ઓછાં થાય.',
+    hi: 'Slider खिसकाओ। बाईं तरफ के नीले bits कहते हैं "यह कौन सी गली है", और दाईं तरफ के स्लेटी bits कहते हैं "उस गली में कौन सा घर"। नीले बढ़ाओ तो गलियां बढ़ती हैं पर हर एक में घर कम हो जाते हैं।',
     en: 'Drag the slider. The blue bits on the left say which street this is; the grey bits on the right say which house on that street. More blue means more streets, each with fewer houses.',
   },
   explainExam: {
     gu: 'Prefix length એ mask માં contiguous 1-bits ની સંખ્યા છે. Host bits = 32 − prefix. Usable hosts = 2^(host bits) − 2 (network અને broadcast બાદ). /31 point-to-point માટે અને /32 host route માટે વપરાય છે.',
+    hi: 'Prefix length mask में contiguous 1-bits की संख्या है। Host bits = 32 − prefix. Usable hosts = 2^(host bits) − 2 (network और broadcast घटाकर)। /31 point-to-point के लिए और /32 host route के लिए इस्तेमाल होता है।',
     en: 'The prefix length is the count of contiguous 1-bits in the mask. Host bits = 32 − prefix, and usable hosts = 2^(host bits) − 2, since the network and broadcast addresses are not assignable. A /31 is used for point-to-point links and a /32 for host routes.',
   },
 }
@@ -99,7 +101,7 @@ function Practice() {
         <span className="nq-mono font-bold text-[var(--nq-accent)]">
           {q.ip}/{q.prefix}
         </span>{' '}
-        — {t({ gu: 'network, broadcast અને કેટલા hosts?', en: 'network, broadcast and how many hosts?' })}
+        — {t({ gu: 'network, broadcast અને કેટલા hosts?', hi: 'network, broadcast और कितने hosts?', en: 'network, broadcast and how many hosts?' })}
       </p>
 
       {shown ? (

@@ -17,9 +17,9 @@ import { useApp } from '../store/useApp'
  */
 
 const L = {
-  title: { gu: 'આ નેટવર્ક પર શું છે', en: 'What’s on this network' },
-  show: { gu: 'બતાવો', en: 'Show' },
-  hide: { gu: 'છુપાવો', en: 'Hide' },
+  title: { gu: 'આ નેટવર્ક પર શું છે', hi: 'इस network पर क्या है', en: 'What’s on this network' },
+  show: { gu: 'બતાવો', hi: 'दिखाओ', en: 'Show' },
+  hide: { gu: 'છુપાવો', hi: 'छुपाओ', en: 'Hide' },
 }
 
 export default function PartsList({

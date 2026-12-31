@@ -11,33 +11,34 @@ import { useT } from '../lib/i18n'
 interface Door {
   port: string
   proto: 'TCP' | 'UDP'
-  name: { gu: string; en: string }
-  note: { gu: string; en: string }
+  name: { gu: string; hi?: string; en: string }
+  note: { gu: string; hi?: string; en: string }
 }
 
 const DOORS: Door[] = [
-  { port: '22', proto: 'TCP', name: { gu: 'SSH', en: 'SSH' }, note: { gu: 'ઉપકરણમાં સુરક્ષિત રીતે ઘૂસવું', en: 'getting into a device, encrypted' } },
-  { port: '53', proto: 'UDP', name: { gu: 'DNS', en: 'DNS' }, note: { gu: 'નામને IP માં બદલવું', en: 'turning a name into an address' } },
-  { port: '67', proto: 'UDP', name: { gu: 'DHCP', en: 'DHCP' }, note: { gu: 'સરનામું વહેંચવું', en: 'handing out addresses' } },
-  { port: '80', proto: 'TCP', name: { gu: 'HTTP', en: 'HTTP' }, note: { gu: 'સાદી website', en: 'a plain website' } },
-  { port: '443', proto: 'TCP', name: { gu: 'HTTPS', en: 'HTTPS' }, note: { gu: 'તાળાવાળી website', en: 'a website with the padlock' } },
-  { port: '25', proto: 'TCP', name: { gu: 'SMTP', en: 'SMTP' }, note: { gu: 'email મોકલવો', en: 'sending email' } },
-  { port: '161', proto: 'UDP', name: { gu: 'SNMP', en: 'SNMP' }, note: { gu: 'ઉપકરણની તબિયત જોવી', en: 'watching a device’s health' } },
-  { port: '23', proto: 'TCP', name: { gu: 'Telnet', en: 'Telnet' }, note: { gu: 'જૂનું અને અસુરક્ષિત — SSH વાપરો', en: 'old and unencrypted — use SSH instead' } },
+  { port: '22', proto: 'TCP', name: { gu: 'SSH', hi: 'SSH', en: 'SSH' }, note: { gu: 'ઉપકરણમાં સુરક્ષિત રીતે ઘૂસવું', hi: 'device में सुरक्षित रूप से घुसना', en: 'getting into a device, encrypted' } },
+  { port: '53', proto: 'UDP', name: { gu: 'DNS', hi: 'SSH', en: 'DNS' }, note: { gu: 'નામને IP માં બદલવું', hi: 'डिवाइस में सुरक्षित तरीके से घुसना', en: 'turning a name into an address' } },
+  { port: '67', proto: 'UDP', name: { gu: 'DHCP', hi: 'DNS', en: 'DHCP' }, note: { gu: 'સરનામું વહેંચવું', hi: 'नाम को IP में बदलना', en: 'handing out addresses' } },
+  { port: '80', proto: 'TCP', name: { gu: 'HTTP', hi: 'DHCP', en: 'HTTP' }, note: { gu: 'સાદી website', hi: 'पते बांटना', en: 'a plain website' } },
+  { port: '443', proto: 'TCP', name: { gu: 'HTTPS', hi: 'HTTP', en: 'HTTPS' }, note: { gu: 'તાળાવાળી website', hi: 'सादी website', en: 'a website with the padlock' } },
+  { port: '25', proto: 'TCP', name: { gu: 'SMTP', hi: 'HTTPS', en: 'SMTP' }, note: { gu: 'email મોકલવો', hi: 'ताले वाली website', en: 'sending email' } },
+  { port: '161', proto: 'UDP', name: { gu: 'SNMP', hi: 'SMTP', en: 'SNMP' }, note: { gu: 'ઉપકરણની તબિયત જોવી', hi: 'email भेजना', en: 'watching a device’s health' } },
+  { port: '23', proto: 'TCP', name: { gu: 'Telnet', hi: 'SNMP', en: 'Telnet' }, note: { gu: 'જૂનું અને અસુરક્ષિત — SSH વાપરો', hi: 'डिवाइस की सेहत देखना', en: 'old and unencrypted — use SSH instead' } },
 ]
 
 const L = {
-  title: { gu: 'કયો દરવાજો કોનો', en: 'Which door belongs to whom' },
+  title: { gu: 'કયો દરવાજો કોનો', hi: 'Telnet', en: 'Which door belongs to whom' },
   lead: {
     gu: 'સેવા પસંદ કરો, પછી એનો દરવાજો. ખોટું હોય તો કારણ કહીશ.',
+    hi: 'पुराना और असुरक्षित — SSH इस्तेमाल करें',
     en: 'Pick a service, then its door. A wrong pairing will tell you why.',
   },
-  services: { gu: 'સેવા', en: 'Service' },
-  ports: { gu: 'દરવાજા', en: 'Doors' },
-  done: { gu: 'બધાં મળી ગયાં.', en: 'All matched.' },
-  again: { gu: 'ફરી ભેળવો', en: 'Shuffle again' },
-  score: { gu: 'મળ્યાં', en: 'matched' },
-  wrongIs: { gu: 'એ દરવાજો છે', en: 'that door belongs to' },
+  services: { gu: 'સેવા', hi: 'कौन सा दरवाजा किसका', en: 'Service' },
+  ports: { gu: 'દરવાજા', hi: 'सेवा चुनो, फिर उसका दरवाजा। गलत होगा तो कारण बताऊंगा।', en: 'Doors' },
+  done: { gu: 'બધાં મળી ગયાં.', hi: 'सेवा', en: 'All matched.' },
+  again: { gu: 'ફરી ભેળવો', hi: 'दरवाजे', en: 'Shuffle again' },
+  score: { gu: 'મળ્યાં', hi: 'सब मिल गए।', en: 'matched' },
+  wrongIs: { gu: 'એ દરવાજો છે', hi: 'फिर से मिलाओ', en: 'that door belongs to' },
 }
 
 const shuffle = <T,>(a: T[]) => {

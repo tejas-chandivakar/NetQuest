@@ -5,7 +5,7 @@ import type { Bi } from '../data/courses'
 import { rich } from './Prose'
 import { Choice, ToolFrame, ToolHead, Verdict } from './ToolFrame'
 
-const H = (gu: string, en: string): Bi => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string): Bi => ({ gu, hi, en })
 
 /* ═══════════════════ b4l4 · open up the home router ═══════════════════ */
 
@@ -21,86 +21,62 @@ interface Part {
 const PARTS: Part[] = [
   {
     id: 'switch',
-    name: H('Switch', 'A switch'),
-    job: H('પાછળના ચાર LAN port', 'the four LAN sockets on the back'),
-    detail: H(
-      'ઘરનાં ઉપકરણો એકબીજા સાથે આના દ્વારા વાત કરે છે. તમારો લેપટોપ printer ને file મોકલે ત્યારે એ **ઇન્ટરનેટ સુધી જતી જ નથી** — આ ટુકડો જ એને સીધી આપી દે છે.',
-      'This is how the things in your home talk to each other. When your laptop sends a file to the printer it **never goes near the internet** — this piece hands it straight over.',
-    ),
+    name: H('Switch', 'Switch', 'A switch'),
+    job: H('પાછળના ચાર LAN port', 'पीछे के चार LAN port', 'the four LAN sockets on the back'),
+    detail: H('ઘરનાં ઉપકરણો એકબીજા સાથે આના દ્વારા વાત કરે છે. તમારો લેપટોપ printer ને file મોકલે ત્યારે એ **ઇન્ટરનેટ સુધી જતી જ નથી** — આ ટુકડો જ એને સીધી આપી દે છે.', 'घर के devices आपस में इसके ज़रिए बात करते हैं। आपका laptop printer को file भेजे तो वह **internet तक जाती ही नहीं** — यह टुकड़ा उसे सीधा दे देता है।', 'This is how the things in your home talk to each other. When your laptop sends a file to the printer it **never goes near the internet** — this piece hands it straight over.'),
     tone: 'var(--nq-dev-switch)',
     lessons: [{ id: 'b1l5', label: 'b1l5' }, { id: 'b2l2', label: 'b2l2' }],
   },
   {
     id: 'router',
-    name: H('Router', 'A router'),
-    job: H('WAN port — બહાર જવાનો દરવાજો', 'the WAN socket — the door out'),
-    detail: H(
-      'ઘરની બહારની દરેક વસ્તુ આમાંથી પસાર થાય. તમારાં ઉપકરણો માટે આ **default gateway** છે — "ખબર ન પડે તો આને આપી દો".',
-      'Everything outside your home passes through here. To your devices this is the **default gateway** — "if you do not know, hand it to this".',
-    ),
+    name: H('Router', 'Router', 'A router'),
+    job: H('WAN port — બહાર જવાનો દરવાજો', 'WAN port — बाहर जाने का दरवाज़ा', 'the WAN socket — the door out'),
+    detail: H('ઘરની બહારની દરેક વસ્તુ આમાંથી પસાર થાય. તમારાં ઉપકરણો માટે આ **default gateway** છે — "ખબર ન પડે તો આને આપી દો".', 'घर के बाहर की हर चीज़ इसमें से गुज़रती है। आपके devices के लिए यह **default gateway** है — "पता न हो तो इसे दे दो"।', 'Everything outside your home passes through here. To your devices this is the **default gateway** — "if you do not know, hand it to this".'),
     tone: 'var(--nq-dev-router)',
     lessons: [{ id: 'b1l3', label: 'b1l3' }, { id: 'b1l5', label: 'b1l5' }],
   },
   {
     id: 'ap',
-    name: H('Access point', 'An access point'),
-    job: H('અંદરનું રેડિયો — Wi-Fi', 'the radio inside — the Wi-Fi'),
-    detail: H(
-      'તાર વગરનાં ઉપકરણોને એ જ નેટવર્કમાં લાવે. એટલે Wi-Fi વાળો મોબાઇલ અને તારવાળો લેપટોપ **એક જ LAN** માં છે — એકબીજાને જોઈ શકે.',
-      'It brings wireless devices onto the same network. Which is why a phone on Wi-Fi and a laptop on a cable are **on one LAN** and can see each other.',
-    ),
+    name: H('Access point', 'Access point', 'An access point'),
+    job: H('અંદરનું રેડિયો — Wi-Fi', 'अंदर का radio — Wi-Fi', 'the radio inside — the Wi-Fi'),
+    detail: H('તાર વગરનાં ઉપકરણોને એ જ નેટવર્કમાં લાવે. એટલે Wi-Fi વાળો મોબાઇલ અને તારવાળો લેપટોપ **એક જ LAN** માં છે — એકબીજાને જોઈ શકે.', 'बिना तार के devices को उसी network में लाता है। इसलिए Wi-Fi वाला mobile और तार वाला laptop **एक ही LAN** में हैं — एक-दूसरे को देख सकते हैं।', 'It brings wireless devices onto the same network. Which is why a phone on Wi-Fi and a laptop on a cable are **on one LAN** and can see each other.'),
     tone: 'var(--nq-dev-ap)',
     lessons: [{ id: 'b1l2', label: 'b1l2' }],
   },
   {
     id: 'dhcp',
-    name: H('DHCP server', 'A DHCP server'),
-    job: H('સરનામાં વહેંચે', 'it hands out addresses'),
-    detail: H(
-      'નવું ઉપકરણ જોડાય એટલે એ બૂમ પાડે "કોઈ મને સરનામું આપશે?" — અને આ ટુકડો જવાબ આપે. એટલે તમારે કદી હાથે IP લખવું પડતું નથી.',
-      'A new device joins and shouts "will anyone give me an address?" — and this piece answers. Which is why you have never had to type an IP address at home.',
-    ),
+    name: H('DHCP server', 'DHCP server', 'A DHCP server'),
+    job: H('સરનામાં વહેંચે', 'addresses बाँटता है', 'it hands out addresses'),
+    detail: H('નવું ઉપકરણ જોડાય એટલે એ બૂમ પાડે "કોઈ મને સરનામું આપશે?" — અને આ ટુકડો જવાબ આપે. એટલે તમારે કદી હાથે IP લખવું પડતું નથી.', 'नया device जुड़ता है तो चिल्लाता है "कोई मुझे address देगा?" — और यह टुकड़ा जवाब देता है। इसलिए आपको कभी हाथ से IP लिखना नहीं पड़ता।', 'A new device joins and shouts "will anyone give me an address?" — and this piece answers. Which is why you have never had to type an IP address at home.'),
     tone: 'var(--nq-pkt-dns)',
     lessons: [{ id: 'b4l3', label: 'b4l3' }],
   },
   {
     id: 'nat',
-    name: H('NAT', 'NAT'),
-    job: H('એક public IP ને બધામાં વહેંચે', 'shares one public IP among everything'),
-    detail: H(
-      'ISP તમને **એક જ** public સરનામું આપે છે, પણ ઘરમાં બાર ઉપકરણ છે. NAT દરેકનું ખાનગી સરનામું બહાર જતાં બદલી નાખે અને જવાબ પાછો સાચાને આપે.',
-      'Your ISP gives you **one** public address, and there are a dozen devices in the house. NAT swaps each private address on the way out and hands the reply back to the right one.',
-    ),
+    name: H('NAT', 'NAT', 'NAT'),
+    job: H('એક public IP ને બધામાં વહેંચે', 'एक public IP सबमें बाँटता है', 'shares one public IP among everything'),
+    detail: H('ISP તમને **એક જ** public સરનામું આપે છે, પણ ઘરમાં બાર ઉપકરણ છે. NAT દરેકનું ખાનગી સરનામું બહાર જતાં બદલી નાખે અને જવાબ પાછો સાચાને આપે.', 'ISP आपको **एक ही** public address देता है, पर घर में बारह devices हैं। NAT हर एक का private address बाहर जाते वक़्त बदल देता है और जवाब सही को लौटा देता है।', 'Your ISP gives you **one** public address, and there are a dozen devices in the house. NAT swaps each private address on the way out and hands the reply back to the right one.'),
     tone: 'var(--nq-dev-server)',
     lessons: [{ id: 'b2l4', label: 'b2l4' }],
   },
   {
     id: 'fw',
-    name: H('Firewall', 'A firewall'),
-    job: H('બહારથી આવતું રોકે', 'it blocks what comes from outside'),
-    detail: H(
-      'અંદરથી બહાર જતું ચાલે, બહારથી અંદર આવતું **ન** ચાલે — જ્યાં સુધી તમે ખાસ પરવાનગી ન આપો. એટલે જ ઇન્ટરનેટ પરથી કોઈ તમારા printer સુધી પહોંચી શકતું નથી.',
-      'Outbound is fine, inbound is **not** — unless you specifically allow it. It is why nobody on the internet can reach your printer.',
-    ),
+    name: H('Firewall', 'Firewall', 'A firewall'),
+    job: H('બહારથી આવતું રોકે', 'बाहर से आने वाला रोकता है', 'it blocks what comes from outside'),
+    detail: H('અંદરથી બહાર જતું ચાલે, બહારથી અંદર આવતું **ન** ચાલે — જ્યાં સુધી તમે ખાસ પરવાનગી ન આપો. એટલે જ ઇન્ટરનેટ પરથી કોઈ તમારા printer સુધી પહોંચી શકતું નથી.', 'अंदर से बाहर जाना चलता है, बाहर से अंदर आना **नहीं** चलता — जब तक आप ख़ास इजाज़त न दो। इसीलिए internet से कोई आपके printer तक नहीं पहुँच सकता।', 'Outbound is fine, inbound is **not** — unless you specifically allow it. It is why nobody on the internet can reach your printer.'),
     tone: 'var(--nq-dev-fw)',
     lessons: [{ id: 'b4l5', label: 'b4l5' }],
   },
 ]
 
 const R = {
-  title: H('તમારા ઘરનું router ખોલો', 'Open up the box at home'),
-  lead: H(
-    'એ એક દેખાતું બોક્સ **છ અલગ ઉપકરણો** છે, એક ડબ્બામાં. ખોલો અને કોઈ પણ ટુકડા પર ટેપ કરો.',
-    'That one box you can see is **six separate devices** in one case. Open it and tap any piece.',
-  ),
-  open: H('ખોલો', 'Open it'),
-  close: H('બંધ કરો', 'Close it'),
-  closed: H('બહારથી: એક બોક્સ, થોડી લાઇટ, બે antenna.', 'From outside: one box, a few lights, two aerials.'),
-  seeIn: H('આ ક્યાં શીખવ્યું', 'Where this was taught'),
-  all: H(
-    'આખા Foundation course માં જે શીખ્યા એ **બધું** આ એક ડબ્બામાં છે. મોટી ઓફિસમાં આ છ ટુકડા છ અલગ ઉપકરણ હોય — ઘરમાં એ બધા ભેગા કરી દીધા, કારણ કે સસ્તું પડે.',
-    'Everything you learned across the whole Foundation course is in this one case. In a large office these six are six separate devices — at home they were merged, because it is cheaper.',
-  ),
+  title: H('તમારા ઘરનું router ખોલો', 'अपने घर का router खोलो', 'Open up the box at home'),
+  lead: H('એ એક દેખાતું બોક્સ **છ અલગ ઉપકરણો** છે, એક ડબ્બામાં. ખોલો અને કોઈ પણ ટુકડા પર ટેપ કરો.', 'वह एक दिखने वाला box **छह अलग devices** है, एक डिब्बे में। खोलो और किसी भी टुकड़े पर tap करो।', 'That one box you can see is **six separate devices** in one case. Open it and tap any piece.'),
+  open: H('ખોલો', 'खोलो', 'Open it'),
+  close: H('બંધ કરો', 'बंद करो', 'Close it'),
+  closed: H('બહારથી: એક બોક્સ, થોડી લાઇટ, બે antenna.', 'बाहर से: एक box, कुछ lights, दो antenna।', 'From outside: one box, a few lights, two aerials.'),
+  seeIn: H('આ ક્યાં શીખવ્યું', 'यह कहाँ सिखाया', 'Where this was taught'),
+  all: H('આખા Foundation course માં જે શીખ્યા એ **બધું** આ એક ડબ્બામાં છે. મોટી ઓફિસમાં આ છ ટુકડા છ અલગ ઉપકરણ હોય — ઘરમાં એ બધા ભેગા કરી દીધા, કારણ કે સસ્તું પડે.', 'पूरे Foundation course में जो सीखा वह **सब** इस एक डिब्बे में है। बड़े office में ये छह टुकड़े छह अलग device होते — घर में सब एक में डाल दिए, क्योंकि सस्ता पड़ता है।', 'Everything you learned across the whole Foundation course is in this one case. In a large office these six are six separate devices — at home they were merged, because it is cheaper.'),
 }
 
 export function InsideRouter() {
@@ -203,12 +179,12 @@ interface Rule {
 }
 
 const AVAILABLE: Omit<Rule, 'id'>[] = [
-  { action: 'allow', dir: 'out', port: '80', label: H('બહાર જતું — સાદી website', 'outbound — plain websites') },
-  { action: 'allow', dir: 'out', port: '443', label: H('બહાર જતું — તાળાવાળી website', 'outbound — websites with the padlock') },
-  { action: 'allow', dir: 'out', port: '53', label: H('બહાર જતું — DNS', 'outbound — DNS') },
-  { action: 'allow', dir: 'in', port: '22', label: H('અંદર આવતું — SSH', 'inbound — SSH') },
-  { action: 'deny', dir: 'in', port: 'all', label: H('અંદર આવતું — બધું બંધ', 'inbound — block everything') },
-  { action: 'allow', dir: 'in', port: 'all', label: H('અંદર આવતું — બધું ખોલો', 'inbound — allow everything') },
+  { action: 'allow', dir: 'out', port: '80', label: H('બહાર જતું — સાદી website', 'बाहर जाता — साधारण website', 'outbound — plain websites') },
+  { action: 'allow', dir: 'out', port: '443', label: H('બહાર જતું — તાળાવાળી website', 'बाहर जाता — HTTPS website', 'outbound — websites with the padlock') },
+  { action: 'allow', dir: 'out', port: '53', label: H('બહાર જતું — DNS', 'बाहर जाता — DNS', 'outbound — DNS') },
+  { action: 'allow', dir: 'in', port: '22', label: H('અંદર આવતું — SSH', 'अंदर आता — SSH', 'inbound — SSH') },
+  { action: 'deny', dir: 'in', port: 'all', label: H('અંદર આવતું — બધું બંધ', 'अंदर आता — सब बंद', 'inbound — block everything') },
+  { action: 'allow', dir: 'in', port: 'all', label: H('અંદર આવતું — બધું ખોલો', 'अंदर आता — सब खोलो', 'inbound — allow everything') },
 ]
 
 interface Probe {
@@ -220,38 +196,29 @@ interface Probe {
 }
 
 const PROBES: Probe[] = [
-  { id: 'web', name: H('તમે website ખોલો છો', 'You open a website'), dir: 'out', port: '443', friendly: true },
-  { id: 'dns', name: H('તમારો લેપટોપ DNS પૂછે છે', 'Your laptop asks DNS'), dir: 'out', port: '53', friendly: true },
-  { id: 'scan', name: H('બહારથી કોઈ દરવાજા ખખડાવે છે', 'Somebody outside rattles your doors'), dir: 'in', port: '445', friendly: false },
-  { id: 'ssh', name: H('બહારથી કોઈ SSH કરવા માગે છે', 'Somebody outside tries to SSH in'), dir: 'in', port: '22', friendly: false },
+  { id: 'web', name: H('તમે website ખોલો છો', 'आप website खोलते हो', 'You open a website'), dir: 'out', port: '443', friendly: true },
+  { id: 'dns', name: H('તમારો લેપટોપ DNS પૂછે છે', 'आपका laptop DNS पूछता है', 'Your laptop asks DNS'), dir: 'out', port: '53', friendly: true },
+  { id: 'scan', name: H('બહારથી કોઈ દરવાજા ખખડાવે છે', 'बाहर से कोई दरवाज़ा खटखटाता है', 'Somebody outside rattles your doors'), dir: 'in', port: '445', friendly: false },
+  { id: 'ssh', name: H('બહારથી કોઈ SSH કરવા માગે છે', 'बाहर से कोई SSH करना चाहता है', 'Somebody outside tries to SSH in'), dir: 'in', port: '22', friendly: false },
 ]
 
 const F = {
-  title: H('Firewall ના નિયમ જાતે લખો', 'Build the firewall rules yourself'),
-  lead: H(
-    'નિયમ ઉમેરો, પછી traffic ચલાવો. નિયમ **ઉપરથી નીચે** વંચાય છે અને **પહેલો મેળ જીતે** — એટલે ક્રમ બધું બદલી નાખે છે.',
-    'Add rules, then run the traffic. Rules are read **top to bottom** and the **first match wins** — so the order changes everything.',
-  ),
-  yours: H('તમારા નિયમ', 'Your rules'),
-  add: H('ઉમેરવા માટે', 'Rules you can add'),
-  run: H('Traffic ચલાવો', 'Run the traffic'),
-  empty: H('એકેય નિયમ નથી. નીચેથી ઉમેરો.', 'No rules yet. Add some from below.'),
-  implicit: H('છેડે: જે કશામાં મેળ ન ખાય', 'at the end: anything that matched nothing'),
-  implicitDeny: H('બંધ (મૂળભૂત)', 'blocked (the default)'),
-  matched: H('મેળ ખાધો', 'matched'),
-  nothing: H('કશામાં મેળ ન ખાધો', 'matched nothing'),
-  allowed: H('પસાર', 'through'),
-  blocked: H('રોકાયું', 'stopped'),
-  leak: H(
-    'બહારથી આવતું અંદર પહોંચી ગયું. કાં તો તમે `allow in` ઉપર રાખ્યું છે, કાં છેડે `deny in all` નથી — અને મૂળભૂત રીતે જે કશામાં મેળ ન ખાય એ **પસાર થઈ જાય** છે.',
-    'Something from outside got in. Either an `allow in` is sitting above, or there is no `deny in all` at the end — and by default anything matching nothing **goes through**.',
-  ),
-  tight: H(
-    'બરાબર. બહાર જતું ચાલે છે, બહારથી આવતું રોકાય છે. ઘરના router માં આ જ મૂળભૂત ગોઠવણ છે — એટલે તમારે કશું કરવું પડતું નથી.',
-    'That is right. Outbound passes, inbound is stopped. This is exactly how the box at home ships — which is why you never had to do anything.',
-  ),
-  up: H('ઉપર', 'up'),
-  del: H('કાઢો', 'remove'),
+  title: H('Firewall ના નિયમ જાતે લખો', 'Firewall के नियम ख़ुद लिखो', 'Build the firewall rules yourself'),
+  lead: H('નિયમ ઉમેરો, પછી traffic ચલાવો. નિયમ **ઉપરથી નીચે** વંચાય છે અને **પહેલો મેળ જીતે** — એટલે ક્રમ બધું બદલી નાખે છે.', 'नियम जोड़ो, फिर traffic चलाओ। नियम **ऊपर से नीचे** पढ़े जाते हैं और **पहला match जीतता है** — इसलिए क्रम सब बदल देता है।', 'Add rules, then run the traffic. Rules are read **top to bottom** and the **first match wins** — so the order changes everything.'),
+  yours: H('તમારા નિયમ', 'आपके नियम', 'Your rules'),
+  add: H('ઉમેરવા માટે', 'जोड़ने के लिए', 'Rules you can add'),
+  run: H('Traffic ચલાવો', 'Traffic चलाओ', 'Run the traffic'),
+  empty: H('એકેય નિયમ નથી. નીચેથી ઉમેરો.', 'कोई नियम नहीं। नीचे से जोड़ो।', 'No rules yet. Add some from below.'),
+  implicit: H('છેડે: જે કશામાં મેળ ન ખાય', 'आखिर में: जो किसी में match न हो', 'at the end: anything that matched nothing'),
+  implicitDeny: H('બંધ (મૂળભૂત)', 'बंद (default)', 'blocked (the default)'),
+  matched: H('મેળ ખાધો', 'match हुआ', 'matched'),
+  nothing: H('કશામાં મેળ ન ખાધો', 'किसी में match नहीं हुआ', 'matched nothing'),
+  allowed: H('પસાર', 'गुज़रा', 'through'),
+  blocked: H('રોકાયું', 'रुका', 'stopped'),
+  leak: H('બહારથી આવતું અંદર પહોંચી ગયું. કાં તો તમે `allow in` ઉપર રાખ્યું છે, કાં છેડે `deny in all` નથી — અને મૂળભૂત રીતે જે કશામાં મેળ ન ખાય એ **પસાર થઈ જાય** છે.', 'बाहर से आने वाला अंदर पहुँच गया। या तो आपने `allow in` ऊपर रखा है, या आख़िर में `deny in all` नहीं है — और default में जो किसी में match न हो वह **गुज़र जाता है**।', 'Something from outside got in. Either an `allow in` is sitting above, or there is no `deny in all` at the end — and by default anything matching nothing **goes through**.'),
+  tight: H('બરાબર. બહાર જતું ચાલે છે, બહારથી આવતું રોકાય છે. ઘરના router માં આ જ મૂળભૂત ગોઠવણ છે — એટલે તમારે કશું કરવું પડતું નથી.', 'सही। बाहर जाना चलता है, बाहर से आना रुकता है। घर के router में यही default setting है — इसलिए आपको कुछ करना नहीं पड़ता।', 'That is right. Outbound passes, inbound is stopped. This is exactly how the box at home ships — which is why you never had to do anything.'),
+  up: H('ઉપર', 'ऊपर', 'up'),
+  del: H('કાઢો', 'हटाओ', 'remove'),
 }
 
 const judge = (rules: Rule[], p: Probe) => {

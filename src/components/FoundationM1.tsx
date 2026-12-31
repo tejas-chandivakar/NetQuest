@@ -3,7 +3,7 @@ import { useT } from '../lib/i18n'
 import type { Bi } from '../data/courses'
 import { Choice, ToolFrame, ToolHead, Verdict } from './ToolFrame'
 
-const H = (gu: string, en: string): Bi => ({ gu, en })
+const H = (gu: string, hi: string | undefined, en: string): Bi => ({ gu, hi, en })
 const shuffle = <T,>(a: T[]) => {
   const c = [...a]
   for (let i = c.length - 1; i > 0; i--) {
@@ -22,22 +22,19 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { id: 'cable', text: H('બે કમ્પ્યુટરને વાયરથી જોડો', 'Connect the two computers with a cable'), why: H('વાત કરવા પહેલાં રસ્તો જોઈએ — ભલે તાર, ભલે Wi-Fi.', 'Before any talking, there must be a road — cable or Wi-Fi.') },
-  { id: 'addr', text: H('દરેકને સરનામું આપો', 'Give each one an address'), why: H('સરનામા વગર ખબર ન પડે કે કોણ મોકલે છે ને કોણ લે છે.', 'Without addresses, nobody knows who is sending and who is receiving.') },
-  { id: 'pack', text: H('સંદેશાને પરબીડિયામાં મૂકો', 'Put the message in an envelope'), why: H('"કોના તરફથી" અને "કોને" — એ બંને ઉપર લખવા પડે.', '"From" and "to" must be written on the outside.') },
-  { id: 'send', text: H('પરબીડિયું વાયર પર મોકલો', 'Send the envelope down the wire'), why: H('વાયરમાં ડેટા 0 અને 1 ના signal તરીકે ચાલે.', 'Data travels as 0 and 1 signals on the wire.') },
-  { id: 'recv', text: H('સામેનું કમ્પ્યુટર ખોલીને વાંચે', 'The other computer opens and reads it'), why: H('પરબીડિયું ઉતારે, સંદેશો મળે. વાત પૂરી.', 'It peels off the envelope, reads the message. Conversation done.') },
+  { id: 'cable', text: H('બે કમ્પ્યુટરને વાયરથી જોડો', 'दो कंप्यूटर को तार से जोड़ो', 'Connect the two computers with a cable'), why: H('વાત કરવા પહેલાં રસ્તો જોઈએ — ભલે તાર, ભલે Wi-Fi.', 'बात करने से पहले रास्ता चाहिए — चाहे तार, चाहे Wi-Fi।', 'Before any talking, there must be a road — cable or Wi-Fi.') },
+  { id: 'addr', text: H('દરેકને સરનામું આપો', 'हर एक को पता दो', 'Give each one an address'), why: H('સરનામા વગર ખબર ન પડે કે કોણ મોકલે છે ને કોણ લે છે.', 'पतों के बिना पता ही नहीं चलेगा कि कौन भेज रहा है और कौन ले रहा है।', 'Without addresses, nobody knows who is sending and who is receiving.') },
+  { id: 'pack', text: H('સંદેશાને પરબીડિયામાં મૂકો', 'संदेश को लिफाफे में डालो', 'Put the message in an envelope'), why: H('"કોના તરફથી" અને "કોને" — એ બંને ઉપર લખવા પડે.', '"किसकी तरफ से" और "किसको" — दोनों ऊपर लिखने पड़ते हैं।', '"From" and "to" must be written on the outside.') },
+  { id: 'send', text: H('પરબીડિયું વાયર પર મોકલો', 'लिफाफा तार पर भेजो', 'Send the envelope down the wire'), why: H('વાયરમાં ડેટા 0 અને 1 ના signal તરીકે ચાલે.', 'तार में डेटा 0 और 1 के signal की तरह चलता है।', 'Data travels as 0 and 1 signals on the wire.') },
+  { id: 'recv', text: H('સામેનું કમ્પ્યુટર ખોલીને વાંચે', 'सामने वाला कंप्यूटर खोलकर पढ़े', 'The other computer opens and reads it'), why: H('પરબીડિયું ઉતારે, સંદેશો મળે. વાત પૂરી.', 'लिफाफा उतारता है, संदेश मिल जाता है। बात खत्म।', 'It peels off the envelope, reads the message. Conversation done.') },
 ]
 
 const C0 = {
-  title: H('વાતચીતના પગલાં ગોઠવો', 'Put the conversation in order'),
-  lead: H(
-    'બે કમ્પ્યુટર વાત કરવા માગે છે. **પગલાં ગોઠવો** — પહેલું શું, પછી શું. ખોટા ક્રમે મૂકો તો કહીશ કે પહેલાં શું થવું જોઈએ.',
-    'Two computers want to talk. **Put the steps in order** — what comes first, what comes next. Place one out of order and it will tell you what needs to happen before it.',
-  ),
-  placed: H('ગોઠવાયેલાં', 'placed'),
-  done: H('બધાં પગલાં સાચા ક્રમમાં.', 'All steps are in the right order.'),
-  notYet: H('પહેલાં આ થવું જોઈએ', 'this needs to happen first'),
+  title: H('વાતચીતના પગલાં ગોઠવો', 'बातचीत के कदम सही क्रम में रखो', 'Put the conversation in order'),
+  lead: H('બે કમ્પ્યુટર વાત કરવા માગે છે. **પગલાં ગોઠવો** — પહેલું શું, પછી શું. ખોટા ક્રમે મૂકો તો કહીશ કે પહેલાં શું થવું જોઈએ.', 'दो computer बात करना चाहते हैं। **कदम सही क्रम में रखो** — पहले क्या, फिर क्या। गलत क्रम में रखोगे तो बताऊँगा कि पहले क्या होना चाहिए।', 'Two computers want to talk. **Put the steps in order** — what comes first, what comes next. Place one out of order and it will tell you what needs to happen before it.'),
+  placed: H('ગોઠવાયેલાં', 'रखे गए', 'placed'),
+  done: H('બધાં પગલાં સાચા ક્રમમાં.', 'सारे कदम सही क्रम में हैं।', 'All steps are in the right order.'),
+  notYet: H('પહેલાં આ થવું જોઈએ', 'पहले यह होना चाहिए', 'this needs to happen first'),
 }
 
 export function ConversationOrder() {
@@ -128,31 +125,28 @@ interface Cable {
 }
 
 const CABLES: Cable[] = [
-  { id: 'cat5e', name: H('Cat5e તાંબુ', 'Cat5e copper'), reachM: 100, carriesPower: true, noiseProof: false, cost: H('સસ્તું', 'cheapest'), colour: 'var(--nq-beginner)' },
-  { id: 'cat6a', name: H('Cat6a તાંબુ', 'Cat6a copper'), reachM: 100, carriesPower: true, noiseProof: false, cost: H('સસ્તું', 'cheap'), colour: 'var(--nq-ccna)' },
-  { id: 'mmf', name: H('Multimode fibre', 'Multimode fibre'), reachM: 400, carriesPower: false, noiseProof: true, cost: H('મોંઘું', 'pricier'), colour: 'var(--nq-warn)' },
-  { id: 'smf', name: H('Singlemode fibre', 'Singlemode fibre'), reachM: 10000, carriesPower: false, noiseProof: true, cost: H('સૌથી મોંઘું', 'priciest'), colour: 'var(--nq-ccnp)' },
+  { id: 'cat5e', name: H('Cat5e તાંબુ', 'Cat5e तांबा', 'Cat5e copper'), reachM: 100, carriesPower: true, noiseProof: false, cost: H('સસ્તું', 'सबसे सस्ता', 'cheapest'), colour: 'var(--nq-beginner)' },
+  { id: 'cat6a', name: H('Cat6a તાંબુ', 'Cat6a तांबा', 'Cat6a copper'), reachM: 100, carriesPower: true, noiseProof: false, cost: H('સસ્તું', 'सबसे सस्ता', 'cheap'), colour: 'var(--nq-ccna)' },
+  { id: 'mmf', name: H('Multimode fibre', 'Multimode fibre', 'Multimode fibre'), reachM: 400, carriesPower: false, noiseProof: true, cost: H('મોંઘું', 'महंगा', 'pricier'), colour: 'var(--nq-warn)' },
+  { id: 'smf', name: H('Singlemode fibre', 'Singlemode fibre', 'Singlemode fibre'), reachM: 10000, carriesPower: false, noiseProof: true, cost: H('સૌથી મોંઘું', 'सबसे महंगा', 'priciest'), colour: 'var(--nq-ccnp)' },
 ]
 
 const STOPS = [5, 30, 90, 100, 150, 400, 2000, 10000]
 const metres = (m: number) => (m >= 1000 ? `${m / 1000} km` : `${m} m`)
 
 const C1 = {
-  title: H('કયો કેબલ ચાલશે?', 'Which cable will do?'),
-  lead: H(
-    'અંતર ખસેડો અને જરૂરિયાત ટિક કરો. જે કેબલ **ન** ચાલે એ કારણ સાથે બહાર થઈ જશે.',
-    'Move the distance and tick what you need. Any cable that **will not** do drops out, with the reason.',
-  ),
-  dist: H('અંતર', 'Distance'),
-  needs: H('જરૂરિયાત', 'What you need'),
-  power: H('કેબલમાં વીજળી પણ (PoE)', 'Power down the cable too (PoE)'),
-  noise: H('મશીનોનો વીજ-ઘોંઘાટ છે', 'There is electrical noise around'),
-  tooFar: H('આટલે દૂર પહોંચે નહીં', 'does not reach that far'),
-  noPower: H('કાચમાં વીજળી ન જાય', 'glass carries no power'),
-  noisy: H('તાંબુ ઘોંઘાટ પકડે', 'copper picks up noise'),
-  works: H('ચાલશે', 'will work'),
-  none: H('આ બધી શરતો સાથે એકેય કેબલ નથી. કોઈ એક શરત છોડવી પડશે — સામાન્ય રીતે PoE, કારણ કે દૂરના ઉપકરણ માટે ત્યાં જ અલગ વીજળી આપવી પડે.', 'No cable meets all of those at once. One condition has to go — usually PoE, because a device that far away needs its own power anyway.'),
-  cheapest: H('સૌથી સસ્તો જે ચાલે', 'the cheapest one that works'),
+  title: H('કયો કેબલ ચાલશે?', 'कौन सा cable चलेगा?', 'Which cable will do?'),
+  lead: H('અંતર ખસેડો અને જરૂરિયાત ટિક કરો. જે કેબલ **ન** ચાલે એ કારણ સાથે બહાર થઈ જશે.', 'दूरी बदलो और ज़रूरत tick करो। जो cable **नहीं** चलेगा वह कारण के साथ बाहर हो जाएगा।', 'Move the distance and tick what you need. Any cable that **will not** do drops out, with the reason.'),
+  dist: H('અંતર', 'दूरी', 'Distance'),
+  needs: H('જરૂરિયાત', 'जरूरत', 'What you need'),
+  power: H('કેબલમાં વીજળી પણ (PoE)', 'Cable में बिजली भी (PoE)', 'Power down the cable too (PoE)'),
+  noise: H('મશીનોનો વીજ-ઘોંઘાટ છે', 'मशीनों का विद्युत शोर है', 'There is electrical noise around'),
+  tooFar: H('આટલે દૂર પહોંચે નહીં', 'इतनी दूर नहीं पहुंचता', 'does not reach that far'),
+  noPower: H('કાચમાં વીજળી ન જાય', 'कांच में बिजली नहीं जाती', 'glass carries no power'),
+  noisy: H('તાંબુ ઘોંઘાટ પકડે', 'तांबा शोर पकड़ लेता है', 'copper picks up noise'),
+  works: H('ચાલશે', 'चलेगा', 'will work'),
+  none: H('આ બધી શરતો સાથે એકેય કેબલ નથી. કોઈ એક શરત છોડવી પડશે — સામાન્ય રીતે PoE, કારણ કે દૂરના ઉપકરણ માટે ત્યાં જ અલગ વીજળી આપવી પડે.', 'इन सब शर्तों के साथ कोई cable नहीं है। किसी एक शर्त को छोड़ना पड़ेगा — आमतौर पर PoE, क्योंकि दूर के डिवाइस के लिए वहीं अलग बिजली देनी ही पड़ती है।', 'No cable meets all of those at once. One condition has to go — usually PoE, because a device that far away needs its own power anyway.'),
+  cheapest: H('સૌથી સસ્તો જે ચાલે', 'सबसे सस्ता जो चलेगा', 'the cheapest one that works'),
 }
 
 export function CableChooser() {
@@ -267,28 +261,25 @@ interface Thing {
 }
 
 const THINGS: Thing[] = [
-  { id: 'laptop', name: H('તમારો લેપટોપ', 'Your laptop'), zone: 'lan', why: H('ઘરના એ જ નેટવર્કમાં', 'on the one network in your home') },
-  { id: 'printer', name: H('ઘરનું printer', 'The printer at home'), zone: 'lan', why: H('એ જ ઓરડાનું — બહાર કોઈ એને જોતું નથી', 'in the same room; nobody outside can see it') },
-  { id: 'router', name: H('ઘરનું Wi-Fi router', 'Your home Wi-Fi router'), zone: 'both', why: H('એક પગ LAN માં, એક WAN માં — એટલે જ એને gateway કહે છે', 'one foot in the LAN, one in the WAN — which is why it is the gateway') },
-  { id: 'isp', name: H('ISP ની લાઇન', 'The line from your ISP'), zone: 'wan', why: H('તમારા ઘરની બહાર, શહેર પાર', 'outside your house, across the city') },
-  { id: 'google', name: H('Google નો server', 'A Google server'), zone: 'wan', why: H('બીજા દેશમાં — તમારા LAN સાથે કોઈ સંબંધ નથી', 'in another country, nothing to do with your LAN') },
-  { id: 'phone', name: H('ઘરના Wi-Fi પરનો મોબાઇલ', 'Your phone on the home Wi-Fi'), zone: 'lan', why: H('Wi-Fi એ પણ LAN જ છે — તાર નથી, એટલું જ', 'Wi-Fi is still a LAN; it just has no cable') },
+  { id: 'laptop', name: H('તમારો લેપટોપ', 'तुम्हारा laptop', 'Your laptop'), zone: 'lan', why: H('ઘરના એ જ નેટવર્કમાં', 'घर के उसी network में', 'on the one network in your home') },
+  { id: 'printer', name: H('ઘરનું printer', 'घर का printer', 'The printer at home'), zone: 'lan', why: H('એ જ ઓરડાનું — બહાર કોઈ એને જોતું નથી', 'उसी कमरे में — बाहर कोई उसे नहीं देखता', 'in the same room; nobody outside can see it') },
+  { id: 'router', name: H('ઘરનું Wi-Fi router', 'घर का Wi-Fi router', 'Your home Wi-Fi router'), zone: 'both', why: H('એક પગ LAN માં, એક WAN માં — એટલે જ એને gateway કહે છે', 'एक पैर LAN में, एक WAN में — इसीलिए उसे gateway कहते हैं', 'one foot in the LAN, one in the WAN — which is why it is the gateway') },
+  { id: 'isp', name: H('ISP ની લાઇન', 'ISP की लाइन', 'The line from your ISP'), zone: 'wan', why: H('તમારા ઘરની બહાર, શહેર પાર', 'तुम्हारे घर के बाहर, शहर पार', 'outside your house, across the city') },
+  { id: 'google', name: H('Google નો server', 'Google का server', 'A Google server'), zone: 'wan', why: H('બીજા દેશમાં — તમારા LAN સાથે કોઈ સંબંધ નથી', 'दूसरे देश में — तुम्हारे LAN से कोई सरोकार नहीं', 'in another country, nothing to do with your LAN') },
+  { id: 'phone', name: H('ઘરના Wi-Fi પરનો મોબાઇલ', 'घर के Wi-Fi पर मोबाइल', 'Your phone on the home Wi-Fi'), zone: 'lan', why: H('Wi-Fi એ પણ LAN જ છે — તાર નથી, એટલું જ', 'Wi-Fi भी LAN ही है — बस तार नहीं है', 'Wi-Fi is still a LAN; it just has no cable') },
 ]
 
 const ZONES: { id: Zone; label: Bi; note: Bi }[] = [
-  { id: 'lan', label: H('LAN', 'LAN'), note: H('એક જગ્યા', 'one place') },
-  { id: 'both', label: H('બંનેમાં', 'In both'), note: H('સરહદ પર', 'on the border') },
-  { id: 'wan', label: H('WAN / Internet', 'WAN / internet'), note: H('જગ્યાઓ વચ્ચે', 'between places') },
+  { id: 'lan', label: H('LAN', 'LAN', 'LAN'), note: H('એક જગ્યા', 'एक जगह', 'one place') },
+  { id: 'both', label: H('બંનેમાં', 'दोनों में', 'In both'), note: H('સરહદ પર', 'सीमा पर', 'on the border') },
+  { id: 'wan', label: H('WAN / Internet', 'WAN / Internet', 'WAN / internet'), note: H('જગ્યાઓ વચ્ચે', 'जगहों के बीच', 'between places') },
 ]
 
 const C2 = {
-  title: H('કયા વર્તુળમાં?', 'Which circle does it belong in?'),
-  lead: H(
-    'દરેક વસ્તુ એના વર્તુળમાં મૂકો. એક વસ્તુ **બંનેમાં** આવે — જોઈએ કે તમે એ પકડો છો કે નહીં.',
-    'Put each thing in its circle. One of them belongs in **both** — see whether you catch it.',
-  ),
-  left: H('મૂકવાનું બાકી', 'Still to place'),
-  done: H('બધું ગોઠવાઈ ગયું.', 'Everything placed.'),
+  title: H('કયા વર્તુળમાં?', 'किस गोले में?', 'Which circle does it belong in?'),
+  lead: H('દરેક વસ્તુ એના વર્તુળમાં મૂકો. એક વસ્તુ **બંનેમાં** આવે — જોઈએ કે તમે એ પકડો છો કે નહીં.', 'हर चीज़ उसके circle में रखो। एक चीज़ **दोनों में** आती है — देखें कि पकड़ते हो या नहीं।', 'Put each thing in its circle. One of them belongs in **both** — see whether you catch it.'),
+  left: H('મૂકવાનું બાકી', 'रखना बाकी है', 'Still to place'),
+  done: H('બધું ગોઠવાઈ ગયું.', 'सब लग गए।', 'Everything placed.'),
 }
 
 export function ZoneSorter() {
@@ -390,28 +381,25 @@ interface Scene {
 }
 
 const SCENES: Scene[] = [
-  { id: 'yt', text: H('તમે YouTube પર વિડિયો જુઓ છો.', 'You are watching a video on YouTube.'), about: H('તમારો લેપટોપ', 'your laptop'), role: 'client', why: H('એ માગે છે, આપતું નથી.', 'it is asking, not giving.') },
-  { id: 'print', text: H('તમે printer પર file મોકલો છો.', 'You send a file to the printer.'), about: H('Printer', 'the printer'), role: 'server', why: H('એ વિનંતી સાંભળીને સેવા આપે છે — ભલે એ નાનું હોય.', 'it listens for requests and provides a service, however small it is.') },
-  { id: 'drop', text: H('બે મોબાઇલ વચ્ચે સીધી file મોકલાય છે.', 'Two phones send a file directly to each other.'), about: H('દરેક મોબાઇલ', 'each phone'), role: 'both', why: H('એક માગે, બીજો આપે — અને પછી ઊલટું. ભૂમિકા છે, મશીન નહીં.', 'one asks, the other gives — and then the other way round. It is a role, not a machine.') },
-  { id: 'site', text: H('કોઈ તમારી બનાવેલી website ખોલે છે.', 'Somebody opens the website you built.'), about: H('તમારો computer', 'your computer'), role: 'server', why: H('આ વખતે તમે આપનાર છો. એ જ મશીન, જુદી ભૂમિકા.', 'this time you are the one giving. Same machine, different role.') },
-  { id: 'dns', text: H('તમારો લેપટોપ DNS ને પૂછે છે "google.com ક્યાં છે?"', 'Your laptop asks DNS "where is google.com?"'), about: H('તમારો લેપટોપ', 'your laptop'), role: 'client', why: H('DNS server સામે પણ તમે client જ છો.', 'even towards the DNS server you are the client.') },
+  { id: 'yt', text: H('તમે YouTube પર વિડિયો જુઓ છો.', 'तुम YouTube पर वीडियो देख रहे हो।', 'You are watching a video on YouTube.'), about: H('તમારો લેપટોપ', 'तुम्हारा laptop', 'your laptop'), role: 'client', why: H('એ માગે છે, આપતું નથી.', 'वह मांग रहा है, दे नहीं रहा।', 'it is asking, not giving.') },
+  { id: 'print', text: H('તમે printer પર file મોકલો છો.', 'तुम printer पर file भेजते हो।', 'You send a file to the printer.'), about: H('Printer', 'Printer', 'the printer'), role: 'server', why: H('એ વિનંતી સાંભળીને સેવા આપે છે — ભલે એ નાનું હોય.', 'वह अनुरोध सुनकर सेवा देता है — भले छोटा हो।', 'it listens for requests and provides a service, however small it is.') },
+  { id: 'drop', text: H('બે મોબાઇલ વચ્ચે સીધી file મોકલાય છે.', 'दो मोबाइल के बीच सीधे file भेजी जाती है।', 'Two phones send a file directly to each other.'), about: H('દરેક મોબાઇલ', 'हर मोबाइल', 'each phone'), role: 'both', why: H('એક માગે, બીજો આપે — અને પછી ઊલટું. ભૂમિકા છે, મશીન નહીં.', 'एक मांगता है, दूसरा देता है — और फिर उल्टा। यह भूमिका है, मशीन नहीं।', 'one asks, the other gives — and then the other way round. It is a role, not a machine.') },
+  { id: 'site', text: H('કોઈ તમારી બનાવેલી website ખોલે છે.', 'कोई तुम्हारी बनाई website खोलता है।', 'Somebody opens the website you built.'), about: H('તમારો computer', 'तुम्हारा computer', 'your computer'), role: 'server', why: H('આ વખતે તમે આપનાર છો. એ જ મશીન, જુદી ભૂમિકા.', 'इस बार तुम देने वाले हो। वही मशीन, अलग भूमिका।', 'this time you are the one giving. Same machine, different role.') },
+  { id: 'dns', text: H('તમારો લેપટોપ DNS ને પૂછે છે "google.com ક્યાં છે?"', 'तुम्हारा laptop DNS से पूछता है "google.com कहां है?"', 'Your laptop asks DNS "where is google.com?"'), about: H('તમારો લેપટોપ', 'तुम्हारा laptop', 'your laptop'), role: 'client', why: H('DNS server સામે પણ તમે client જ છો.', 'DNS server के सामने भी तुम client ही हो।', 'even towards the DNS server you are the client.') },
 ]
 
 const ROLES: { id: Role; label: Bi }[] = [
-  { id: 'client', label: H('Client — માગે છે', 'Client — it asks') },
-  { id: 'server', label: H('Server — આપે છે', 'Server — it gives') },
-  { id: 'both', label: H('બંને', 'Both') },
+  { id: 'client', label: H('Client — માગે છે', 'Client — मांगता है', 'Client — it asks') },
+  { id: 'server', label: H('Server — આપે છે', 'Server — देता है', 'Server — it gives') },
+  { id: 'both', label: H('બંને', 'दोनों', 'Both') },
 ]
 
 const C3 = {
-  title: H('કોણ માગે છે, કોણ આપે છે?', 'Who is asking, who is giving?'),
-  lead: H(
-    'દરેક દૃશ્યમાં કહો કે **જેની વાત છે** એ client છે કે server. એક દૃશ્ય બંને છે.',
-    'In each scene, say whether **the thing named** is a client or a server. One of them is both.',
-  ),
-  of: H('જેની વાત છે', 'the one in question'),
-  score: H('સાચાં', 'right'),
-  done: H('બધાં પૂરાં.', 'All done.'),
+  title: H('કોણ માગે છે, કોણ આપે છે?', 'कौन मांग रहा है, कौन दे रहा है?', 'Who is asking, who is giving?'),
+  lead: H('દરેક દૃશ્યમાં કહો કે **જેની વાત છે** એ client છે કે server. એક દૃશ્ય બંને છે.', 'हर scene में बताओ कि **जिसकी बात है** वह client है या server। एक scene दोनों है।', 'In each scene, say whether **the thing named** is a client or a server. One of them is both.'),
+  of: H('જેની વાત છે', 'जिसकी बात है', 'the one in question'),
+  score: H('સાચાં', 'सही', 'right'),
+  done: H('બધાં પૂરાં.', 'सब पूरे।', 'All done.'),
 }
 
 export function ClientServer() {
@@ -502,25 +490,22 @@ interface Cast {
 }
 
 const CAST: Cast[] = [
-  { id: 'switch', device: H('Switch', 'Switch'), job: H('એક જ જગ્યાનાં ઉપકરણોને જોડે', 'joins up the devices in one place') },
-  { id: 'router', device: H('Router', 'Router'), job: H('બીજા નેટવર્ક સુધીનો રસ્તો શોધે', 'finds the way to another network') },
-  { id: 'firewall', device: H('Firewall', 'Firewall'), job: H('નક્કી કરે કે શું પસાર થવા દેવું', 'decides what is allowed through') },
-  { id: 'ap', device: H('Access point', 'Access point'), job: H('રેડિયો તરંગને તારમાં બદલે', 'turns radio waves into cable') },
-  { id: 'server', device: H('Server', 'Server'), job: H('વિનંતી સાંભળીને સેવા આપે', 'listens for requests and serves them') },
-  { id: 'modem', device: H('Modem', 'Modem'), job: H('ISP ની લાઇનને નેટવર્કમાં બદલે', 'turns the ISP’s line into a network') },
+  { id: 'switch', device: H('Switch', 'Switch', 'Switch'), job: H('એક જ જગ્યાનાં ઉપકરણોને જોડે', 'एक ही जगह के डिवाइसों को जोड़ता है', 'joins up the devices in one place') },
+  { id: 'router', device: H('Router', 'Router', 'Router'), job: H('બીજા નેટવર્ક સુધીનો રસ્તો શોધે', 'दूसरे network तक का रास्ता ढूंढता है', 'finds the way to another network') },
+  { id: 'firewall', device: H('Firewall', 'Firewall', 'Firewall'), job: H('નક્કી કરે કે શું પસાર થવા દેવું', 'तय करता है कि क्या पार होने देना है', 'decides what is allowed through') },
+  { id: 'ap', device: H('Access point', 'Access point', 'Access point'), job: H('રેડિયો તરંગને તારમાં બદલે', 'रेडियो तरंगों को तार में बदलता है', 'turns radio waves into cable') },
+  { id: 'server', device: H('Server', 'Server', 'Server'), job: H('વિનંતી સાંભળીને સેવા આપે', 'अनुरोध सुनकर सेवा देता है', 'listens for requests and serves them') },
+  { id: 'modem', device: H('Modem', 'Modem', 'Modem'), job: H('ISP ની લાઇનને નેટવર્કમાં બદલે', 'ISP की लाइन को network में बदलता है', 'turns the ISP’s line into a network') },
 ]
 
 const C4 = {
-  title: H('કોનું કયું કામ?', 'Whose job is which?'),
-  lead: H(
-    'ઉપકરણ પસંદ કરો, પછી એનું કામ. ખોટું જોડો તો કહીશ કે એ કામ **ખરેખર કોનું** છે.',
-    'Pick a device, then its job. Join the wrong pair and it will tell you **whose job that really is**.',
-  ),
-  devices: H('ઉપકરણ', 'Devices'),
-  jobs: H('કામ', 'Jobs'),
-  score: H('મળ્યાં', 'matched'),
-  done: H('બધાં મળી ગયાં.', 'All matched.'),
-  actually: H('એ કામ ખરેખર આનું છે', 'that job really belongs to'),
+  title: H('કોનું કયું કામ?', 'किसका कौन सा काम?', 'Whose job is which?'),
+  lead: H('ઉપકરણ પસંદ કરો, પછી એનું કામ. ખોટું જોડો તો કહીશ કે એ કામ **ખરેખર કોનું** છે.', 'Device चुनो, फिर उसका काम। गलत जोड़ोगे तो बताऊँगा कि वह काम **असल में किसका** है।', 'Pick a device, then its job. Join the wrong pair and it will tell you **whose job that really is**.'),
+  devices: H('ઉપકરણ', 'डिवाइस', 'Devices'),
+  jobs: H('કામ', 'काम', 'Jobs'),
+  score: H('મળ્યાં', 'सब मिल गए।', 'matched'),
+  done: H('બધાં મળી ગયાં.', 'सेवा', 'All matched.'),
+  actually: H('એ કામ ખરેખર આનું છે', 'यह काम असल में इसका है', 'that job really belongs to'),
 }
 
 export function DeviceCast() {

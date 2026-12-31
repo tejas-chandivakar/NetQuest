@@ -43,9 +43,9 @@ export interface StageLayoutProps {
 }
 
 const L = {
-  focus: { gu: 'ફોકસ', en: 'Focus' },
-  exit: { gu: 'બંધ કરો', en: 'Exit focus' },
-  hint: { gu: 'Esc દબાવો', en: 'press Esc' },
+  focus: { gu: 'ફોકસ', hi: 'Focus', en: 'Focus' },
+  exit: { gu: 'બંધ કરો', hi: 'बंद करो', en: 'Exit focus' },
+  hint: { gu: 'Esc દબાવો', hi: 'Esc दबाओ', en: 'press Esc' },
 }
 
 /**

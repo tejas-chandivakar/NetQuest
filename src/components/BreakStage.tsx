@@ -57,126 +57,146 @@ export interface BreakSpec {
 }
 
 const L = {
-  intro: { gu: 'તોડો અને જુઓ', en: 'Break it and watch' },
-  faults: { gu: 'શું બગાડવું છે?', en: 'What do you want to break?' },
-  probes: { gu: 'ચકાસો', en: 'Test it' },
-  healthy: { gu: 'બધું બરાબર ચાલે છે', en: 'Everything is healthy' },
-  broken: { gu: 'કંઈક તૂટેલું છે', en: 'Something is broken' },
-  repairAll: { gu: 'બધું ઠીક કરો', en: 'Repair everything' },
-  expect: { gu: 'શું થયું', en: 'What happened' },
-  path: { gu: 'Packet નો રસ્તો', en: "The packet's path" },
-  reached: { gu: 'પહોંચ્યું', en: 'delivered' },
-  stopped: { gu: 'અહીં અટક્યું', en: 'stopped here' },
-  replyBlocked: { gu: 'પહોંચ્યું, પણ જવાબ અટક્યો', en: 'arrived, reply blocked' },
-  tables: { gu: 'ઉપકરણનાં ટેબલ', en: 'Device tables' },
+  intro: { gu: 'તોડો અને જુઓ', hi: 'तोड़ो और देखो', en: 'Break it and watch' },
+  faults: { gu: 'શું બગાડવું છે?', hi: 'क्या बिगाड़ना है?', en: 'What do you want to break?' },
+  probes: { gu: 'ચકાસો', hi: 'जांचो', en: 'Test it' },
+  healthy: { gu: 'બધું બરાબર ચાલે છે', hi: 'सब ठीक चल रहा है', en: 'Everything is healthy' },
+  broken: { gu: 'કંઈક તૂટેલું છે', hi: 'कुछ टूटा हुआ है', en: 'Something is broken' },
+  repairAll: { gu: 'બધું ઠીક કરો', hi: 'सब ठीक कर दो', en: 'Repair everything' },
+  expect: { gu: 'શું થયું', hi: 'क्या हुआ', en: 'What happened' },
+  path: { gu: 'Packet નો રસ્તો', hi: 'Packet का रास्ता', en: "The packet's path" },
+  reached: { gu: 'પહોંચ્યું', hi: 'पहुंचा', en: 'delivered' },
+  stopped: { gu: 'અહીં અટક્યું', hi: 'यहां रुका', en: 'stopped here' },
+  replyBlocked: { gu: 'પહોંચ્યું, પણ જવાબ અટક્યો', hi: 'पहुंचा, पर जवाब रुक गया', en: 'arrived, reply blocked' },
+  tables: { gu: 'ઉપકરણનાં ટેબલ', hi: 'डिवाइस की टेबल', en: 'Device tables' },
   tablesHint: {
     gu: 'દરેક ઉપકરણ પોતાની યાદી રાખે છે. ચકાસણી ચલાવો અને જુઓ કે એમાં શું લખાય છે.',
+    hi: 'हर डिवाइस अपनी सूची रखता है। जांच चलाओ और देखो कि उसमें क्या लिखा जाता है।',
     en: 'Every device keeps its own lists. Run a test and watch what gets written in.',
   },
-  on: { gu: 'ચાલુ', en: 'ON' },
-  faultOn: { gu: 'ભૂલ ચાલુ', en: 'fault on' },
-  faultsOn: { gu: 'ભૂલો ચાલુ', en: 'faults on' },
+  on: { gu: 'ચાલુ', hi: 'चालू', en: 'ON' },
+  faultOn: { gu: 'ભૂલ ચાલુ', hi: 'गलती चालू', en: 'fault on' },
+  faultsOn: { gu: 'ભૂલો ચાલુ', hi: 'गलतियां चालू', en: 'faults on' },
   yetHealthy: {
     gu: 'અને તોય બધું પસાર થાય છે. એ ભૂલ છુપાયેલી છે.',
+    hi: 'और फिर भी सब पास हो रहा है। वह गलती छुपी हुई है।',
     en: 'and everything still passes. That fault is hiding.',
   },
-  off: { gu: 'બંધ', en: 'OFF' },
+  off: { gu: 'બંધ', hi: 'बंद', en: 'OFF' },
 }
 
 const FAILURE: Record<PingFailure, { beginner: Bi; exam: Bi }> = {
   'no-source-ip': {
     beginner: {
       gu: 'મોકલનાર પાસે જ પોતાનું સરનામું નથી — પરબીડિયા પર "કોના તરફથી" લખાય જ નહીં.',
+      hi: 'भेजने वाले के पास अपना ही पता नहीं है — लिफाफे पर "किसकी तरफ से" लिखा ही नहीं जा सकता।',
       en: 'The sender has no address of its own — there is nothing to write in the "from" box.',
     },
     exam: {
       gu: 'કોઈ active interface પાસે IP નથી, એટલે source address પસંદ થઈ શકતું નથી.',
+      hi: 'किसी active interface के पास IP नहीं है, इसलिए source address चुना ही नहीं जा सकता।',
       en: 'No active interface holds an IP, so no source address can be selected.',
     },
   },
   'no-route': {
     beginner: {
       gu: 'આ ડિવાઇસને ખબર જ નથી કે એ સરનામું કઈ દિશામાં છે. નકશામાં એ રસ્તો લખેલો જ નથી.',
+      hi: 'इस डिवाइस को पता ही नहीं कि वह पता किस दिशा में है। नक्शे में वह रास्ता लिखा ही नहीं है।',
       en: 'This device has no idea which way that address lies. The road is simply not on its map.',
     },
     exam: {
       gu: 'Routing table માં destination માટે કોઈ matching entry નથી અને default route પણ નથી — packet drop થાય અને ICMP unreachable જાય.',
+      hi: 'Routing table में destination के लिए कोई matching entry नहीं है और default route भी नहीं — packet drop होता है और ICMP unreachable जाता है।',
       en: 'No matching entry for the destination and no default route — the packet is dropped and an ICMP unreachable is returned.',
     },
   },
   'arp-fail': {
     beginner: {
       gu: 'રસ્તો તો ખબર છે, પણ એ બાજુ જેને સોંપવાનું હતું એ ત્યાં છે જ નહીં — કોઈએ જવાબ ન આપ્યો.',
+      hi: 'रास्ता तो पता है, पर उस तरफ जिसे सौंपना था वह वहां है ही नहीं — किसी ने जवाब नहीं दिया।',
       en: 'The way is known, but whoever was supposed to take it on is not there — nobody answered.',
     },
     exam: {
       gu: 'Next-hop IP માટે ARP resolve થતું નથી — એ સરનામું આ segment પર કોઈ ધરાવતું નથી.',
+      hi: 'Next-hop IP के लिए ARP resolve नहीं होता — वह पता इस segment पर किसी के पास नहीं है।',
       en: 'ARP cannot resolve the next-hop IP — nothing on that segment owns the address.',
     },
   },
   'iface-down': {
     beginner: {
       gu: 'જે દરવાજેથી બહાર નીકળવાનું હતું એ દરવાજો જ બંધ કરી દેવાયો છે.',
+      hi: 'जिस दरवाजे से बाहर निकलना था वही दरवाजा बंद कर दिया गया है।',
       en: 'The door it was supposed to leave through has been shut.',
     },
     exam: {
       gu: 'Egress interface administratively down છે (shutdown), એટલે forwarding શક્ય નથી.',
+      hi: 'Egress interface administratively down है (shutdown), इसलिए forwarding संभव नहीं।',
       en: 'The egress interface is administratively down (shutdown), so forwarding is impossible.',
     },
   },
   'link-down': {
     beginner: {
       gu: 'વાયર તૂટેલો છે — અથવા સામેના છેડે દરવાજો બંધ છે. રસ્તો છે, પણ ચાલી શકાય એમ નથી.',
+      hi: 'तार टूटा है — या सामने वाले छोर पर दरवाजा बंद है। रास्ता है, पर उस पर चला नहीं जा सकता।',
       en: 'The cable is cut — or the far end is shut. The road exists but it cannot be walked.',
     },
     exam: {
       gu: 'Line protocol down છે: physical link કપાયેલો છે કે remote interface shutdown છે.',
+      hi: 'Line protocol down है: physical link कटा है या remote interface shutdown है।',
       en: 'Line protocol is down: the physical link is cut or the remote interface is shut.',
     },
   },
   'ttl-exceeded': {
     beginner: {
       gu: 'Packet ગોળ ગોળ ફર્યા કરે છે — એક router બીજાને મોકલે, બીજો પાછો પહેલાને. આ routing loop છે.',
+      hi: 'Packet गोल-गोल घूमता रहता है — एक router दूसरे को भेजता है, दूसरा वापस पहले को। यह routing loop है।',
       en: 'The packet is going round in circles — one router sends it to the next, which sends it back. This is a routing loop.',
     },
     exam: {
       gu: 'TTL શૂન્ય થઈ ગયું. Routing loop છે — સામાન્ય રીતે ખોટી static route કે redistribution ને કારણે.',
+      hi: 'TTL शून्य हो गया। Routing loop है — आमतौर पर गलत static route या redistribution की वजह से।',
       en: 'TTL hit zero. There is a routing loop, usually from a bad static route or redistribution.',
     },
   },
   'acl-denied': {
     beginner: {
       gu: 'દરવાજા પર ચોકીદાર બેઠો છે અને એણે આ packet ને અંદર જવા ન દીધું. નેટવર્ક બરાબર છે — એક નિયમ એને રોકી રહ્યો છે.',
+      hi: 'दरवाजे पर चौकीदार बैठा है और उसने इस packet को अंदर नहीं जाने दिया। Network ठीक है — एक नियम उसे रोक रहा है।',
       en: 'A guard is sitting at the door and turned this packet away. The network is fine — a rule is stopping it.',
     },
     exam: {
       gu: 'Access list એ packet drop કર્યું. યાદ રાખો કે દરેક ACL ના છેડે અદૃશ્ય "deny ip any any" હોય છે.',
+      hi: 'Access list ने packet drop कर दिया। याद रखें कि हर ACL के अंत में अदृश्य "deny ip any any" होता है।',
       en: 'An access list dropped the packet. Remember the invisible "deny ip any any" at the end of every ACL.',
     },
   },
   'no-ip-routing': {
     beginner: {
       gu: 'આ switch બે VLAN ને જોડી શકે એમ નથી. એ ફક્ત એક જ VLAN ની અંદર frame આમતેમ કરે છે — જુદાં VLAN જોડવા માટે routing ચાલુ કરવું પડે.',
+      hi: 'यह switch दो VLAN को जोड़ नहीं सकता। वह सिर्फ एक ही VLAN के अंदर frame इधर-उधर करता है — अलग VLAN जोड़ने के लिए routing चालू करनी पड़ती है।',
       en: 'This switch cannot join two VLANs. It only moves frames within one VLAN — joining different VLANs needs routing turned on.',
     },
     exam: {
       gu: 'Switch પર ip routing enable નથી, એટલે SVIs વચ્ચે inter-VLAN routing થતું નથી.',
+      hi: 'Switch पर ip routing enable नहीं है, इसलिए SVIs के बीच inter-VLAN routing नहीं होता।',
       en: 'ip routing is not enabled on the switch, so no inter-VLAN routing happens between the SVIs.',
     },
   },
   'no-return-path': {
     beginner: {
       gu: 'Packet સામે છેડે પહોંચી તો ગયું — પણ જવાબ પાછો આવવાનો રસ્તો નથી. એક દિશામાં જ રસ્તો બનાવવો એ સૌથી સામાન્ય ભૂલ છે.',
+      hi: 'Packet सामने वाले छोर तक पहुंच तो गया — पर जवाब के लौटने का रास्ता नहीं है। एक ही दिशा में रास्ता बनाना सबसे आम गलती है।',
       en: 'The packet did get there — but the reply has no way home. A route built in one direction only is the most common mistake there is.',
     },
     exam: {
       gu: 'Echo request પહોંચે છે, પણ destination પાસે source network માટે return route નથી, એટલે echo reply drop થાય છે. Routing હંમેશાં બંને દિશામાં તપાસો.',
+      hi: 'Echo request पहुंचता है, पर destination के पास source network के लिए return route नहीं है, इसलिए echo reply drop हो जाता है। Routing हमेशा दोनों दिशाओं में जांचें।',
       en: 'The echo request arrives, but the destination has no return route to the source network, so the echo reply is dropped. Always verify routing in both directions.',
     },
   },
   unreachable: {
-    beginner: { gu: 'એ સરનામા સુધી પહોંચવાનો કોઈ રસ્તો નથી.', en: 'There is no way to reach that address.' },
-    exam: { gu: 'Destination unreachable.', en: 'Destination unreachable.' },
+    beginner: { gu: 'એ સરનામા સુધી પહોંચવાનો કોઈ રસ્તો નથી.', hi: 'उस पते तक पहुंचने का कोई रास्ता नहीं है।', en: 'There is no way to reach that address.' },
+    exam: { gu: 'Destination unreachable.', hi: 'Destination unreachable.', en: 'Destination unreachable.' },
   },
 }
 
@@ -282,7 +302,7 @@ export default function BreakStage({ spec }: { spec: BreakSpec }) {
       from: l.a.device,
       to: l.b.device,
       state: up ? 'up' : shut ? 'down' : 'idle',
-      label: up ? undefined : t({ gu: 'down', en: 'down' }),
+      label: up ? undefined : t({ gu: 'down', hi: 'down', en: 'down' }),
     }
   })
 

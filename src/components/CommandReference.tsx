@@ -8,13 +8,13 @@ import { useT } from '../lib/i18n'
  * your place in the lab.
  */
 const L = {
-  title: { gu: 'કમાન્ડ યાદી', en: 'Command reference' },
-  search: { gu: 'કમાન્ડ કે કામ શોધો…', en: 'search a command or what it does…' },
-  none: { gu: 'કશું મળ્યું નહીં.', en: 'Nothing matched.' },
-  where: { gu: 'ક્યાં ચાલે', en: 'works in' },
-  count: { gu: 'કમાન્ડ', en: 'commands' },
-  open: { gu: 'કમાન્ડ યાદી', en: 'Commands' },
-  close: { gu: 'બંધ કરો', en: 'Close' },
+  title: { gu: 'કમાન્ડ યાદી', hi: 'Command सूची', en: 'Command reference' },
+  search: { gu: 'કમાન્ડ કે કામ શોધો…', hi: 'Command या काम खोजो…', en: 'search a command or what it does…' },
+  none: { gu: 'કશું મળ્યું નહીં.', hi: 'कुछ नहीं मिला।', en: 'Nothing matched.' },
+  where: { gu: 'ક્યાં ચાલે', hi: 'कहाँ चलता है', en: 'works in' },
+  count: { gu: 'કમાન્ડ', hi: 'commands', en: 'commands' },
+  open: { gu: 'કમાન્ડ યાદી', hi: 'Command सूची', en: 'Commands' },
+  close: { gu: 'બંધ કરો', hi: 'बंद करो', en: 'Close' },
 }
 
 export function CommandReferenceButton() {

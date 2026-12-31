@@ -12,25 +12,27 @@ import { useApp } from '../store/useApp'
 const BITS = [128, 64, 32, 16, 8, 4, 2, 1]
 
 const L = {
-  title: { gu: 'આઠ બલ્બ', en: 'Eight bulbs' },
+  title: { gu: 'આઠ બલ્બ', hi: 'कोई भी बल्ब दबाओ। जो चालू हों उनकी कीमत जुड़ती जाए — बस इतना ही binary है।', en: 'Eight bulbs' },
   lead: {
     gu: 'કોઈ પણ બલ્બ દબાવો. જે ચાલુ હોય એની કિંમત ઉમેરાય — બસ આટલું જ binary છે.',
+    hi: 'Mask में चालू बल्ब बाएं से लगातार होने चाहिए — बीच में खाली जगह नहीं चलेगी।',
     en: 'Press any bulb. The ones that are on get added up — that is all binary is.',
   },
-  value: { gu: 'કિંમત', en: 'Value' },
-  sum: { gu: 'સરવાળો', en: 'Adding up' },
-  nothing: { gu: 'બધા બંધ છે, એટલે શૂન્ય.', en: 'All off, so zero.' },
-  asMask: { gu: 'આ mask તરીકે', en: 'As a subnet mask' },
+  value: { gu: 'કિંમત', hi: 'मान', en: 'Value' },
+  sum: { gu: 'સરવાળો', hi: 'जोड़', en: 'Adding up' },
+  nothing: { gu: 'બધા બંધ છે, એટલે શૂન્ય.', hi: 'सब बंद हैं, इसलिए शून्य।', en: 'All off, so zero.' },
+  asMask: { gu: 'આ mask તરીકે', hi: 'Subnet mask के रूप में', en: 'As a subnet mask' },
   notMask: {
     gu: 'Mask માં ચાલુ બલ્બ ડાબેથી સળંગ હોવા જોઈએ — વચ્ચે ખાડો ન ચાલે.',
+    hi: 'Mask में चालू bulb बाएँ से लगातार होने चाहिए — बीच में gap नहीं चलता।',
     en: 'In a mask the lit bulbs must run from the left with no gap in between.',
   },
-  prefix: { gu: 'એટલે', en: 'which is' },
-  tryTitle: { gu: 'જાતે બનાવો', en: 'Build it yourself' },
-  make: { gu: 'આ આંકડો બનાવો', en: 'Make this number' },
-  got: { gu: 'બરાબર!', en: 'Got it.' },
-  next: { gu: 'બીજો આંકડો', en: 'Another number' },
-  common: { gu: 'વારંવાર કામ લાગે એવા', en: 'The ones you will keep meeting' },
+  prefix: { gu: 'એટલે', hi: 'यानी', en: 'which is' },
+  tryTitle: { gu: 'જાતે બનાવો', hi: 'खुद बनाओ', en: 'Build it yourself' },
+  make: { gu: 'આ આંકડો બનાવો', hi: 'यह number बनाओ', en: 'Make this number' },
+  got: { gu: 'બરાબર!', hi: 'सही!', en: 'Got it.' },
+  next: { gu: 'બીજો આંકડો', hi: 'अगला number', en: 'Another number' },
+  common: { gu: 'વારંવાર કામ લાગે એવા', hi: 'बार-बार काम आने वाले', en: 'The ones you will keep meeting' },
 }
 
 const TARGETS = [192, 224, 240, 248, 252, 128, 200, 172, 10, 255]
