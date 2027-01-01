@@ -52,6 +52,7 @@ export function DeviceViewer3D({
   deviceName: string
 }) {
   const [preset, setPreset] = useState<ViewPreset>('angle')
+  const [exploded, setExploded] = useState(false)
   const supported = useMemo(webglAvailable, [])
 
   const legacy = (
@@ -65,7 +66,14 @@ export function DeviceViewer3D({
       <div className="nq-panel relative h-[380px] overflow-hidden">
         <SceneBoundary fallback={legacy}>
           <Suspense fallback={<Loading />}>
-            <DeviceScene front={front} back={back} selected={selected} onSelect={onSelect} preset={preset} />
+            <DeviceScene
+              front={front}
+              back={back}
+              selected={selected}
+              onSelect={onSelect}
+              preset={preset}
+              exploded={exploded}
+            />
           </Suspense>
         </SceneBoundary>
         <span className="pointer-events-none absolute bottom-2 left-0 right-0 text-center text-[10px] uppercase tracking-widest text-[var(--nq-text-mute)]">
@@ -87,6 +95,17 @@ export function DeviceViewer3D({
             {v}
           </button>
         ))}
+
+        <button
+          onClick={() => setExploded((e) => !e)}
+          className={`nq-focus rounded-lg border px-3 py-1 text-xs font-bold transition ${
+            exploded
+              ? 'border-[var(--nq-accent)] bg-[var(--nq-accent)] text-white'
+              : 'border-[var(--nq-border)] bg-[var(--nq-surface)] text-[var(--nq-text-mute)] hover:text-[var(--nq-text-dim)]'
+          }`}
+        >
+          Explode
+        </button>
       </div>
     </div>
   )

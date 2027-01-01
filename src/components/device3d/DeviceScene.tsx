@@ -1,57 +1,121 @@
-import { useRef, useEffect } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { ACESFilmicToneMapping } from 'three'
+import { useRef, useEffect, useMemo } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { ACESFilmicToneMapping, Vector3 } from 'three'
 import { OrbitControls, Environment, ContactShadows } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import type { DeviceFace } from '../../data/devices'
 import type { Selection } from '../DevicePanel'
-import { chassisSize } from './dimensions'
+import { chassisSize, portPlacement, ledPlacement } from './dimensions'
 import { Chassis } from './Chassis'
 import { FaceParts } from './Parts'
 
 export type ViewPreset = 'front' | 'back' | 'top' | 'angle'
 
-function Device({ front, back, selected, onSelect }: {
+function Device({ front, back, selected, onSelect, exploded }: {
   front: DeviceFace
   back?: DeviceFace
   selected: Selection
   onSelect: (s: Selection) => void
+  exploded: boolean
 }) {
   return (
     <group>
       <Chassis face={front} />
-      <FaceParts face={front} back={false} selected={selected} onSelect={onSelect} />
-      {back && <FaceParts face={back} back selected={selected} onSelect={onSelect} />}
+      <FaceParts face={front} back={false} selected={selected} onSelect={onSelect} exploded={exploded} />
+      {back && <FaceParts face={back} back selected={selected} onSelect={onSelect} exploded={exploded} />}
     </group>
   )
 }
 
-/** Drives the camera to a preset without fighting user orbiting. */
-function PresetCamera({ preset, radius }: { preset: ViewPreset; radius: number }) {
-  const ref = useRef<OrbitControlsImpl>(null)
+/** World-space centre of the selected part, for the orbit centre to ease to. */
+function focusPoint(front: DeviceFace, back: DeviceFace | undefined, selected: Selection): Vector3 | null {
+  if (!selected) return null
 
+  for (const [face, isBack] of [[front, false], [back, true]] as const) {
+    if (!face) continue
+    const c = chassisSize(face.style)
+    const sign = isBack ? -1 : 1
+    const z = sign * (c.d / 2)
+
+    if (selected.kind === 'port' && face.ports.some((p) => p.id === selected.port.id)) {
+      const p = portPlacement(face, selected.port)
+      return new Vector3(sign * p.x, p.y, z)
+    }
+    if (selected.kind === 'led' && face.leds.some((l) => l.id === selected.led.id)) {
+      const l = ledPlacement(face, selected.led)
+      return new Vector3(sign * l.x, l.y, z)
+    }
+  }
+
+  return null
+}
+
+function presetPosition(preset: ViewPreset, d: number) {
+  switch (preset) {
+    case 'front': return new Vector3(0, 0, d)
+    case 'back': return new Vector3(0, 0, -d)
+    case 'top': return new Vector3(0, d, 0.001)
+    case 'angle': return new Vector3(d * 0.55, d * 0.42, d * 0.72)
+  }
+}
+
+/**
+ * Eases the camera to a preset, and recentres on whatever is selected.
+ * Selecting only moves the orbit centre — pulling the camera in as well
+ * would throw away the view the reader had just lined up.
+ */
+function CameraRig({ preset, radius, focus }: { preset: ViewPreset; radius: number; focus: Vector3 | null }) {
+  const ref = useRef<OrbitControlsImpl>(null)
+  const wantPosition = useRef<Vector3 | null>(null)
+  const wantTarget = useRef(new Vector3())
+
+  useEffect(() => {
+    wantPosition.current = presetPosition(preset, radius)
+    wantTarget.current.set(0, 0, 0)
+  }, [preset, radius])
+
+  useEffect(() => {
+    if (focus) wantTarget.current.copy(focus)
+  }, [focus])
+
+  // Any drag is the reader taking over, so drop the pending move.
   useEffect(() => {
     const controls = ref.current
     if (!controls) return
-    const cam = controls.object
-    const d = radius
+    const cancel = () => { wantPosition.current = null }
+    controls.addEventListener('start', cancel)
+    return () => controls.removeEventListener('start', cancel)
+  }, [])
 
-    switch (preset) {
-      case 'front': cam.position.set(0, 0, d); break
-      case 'back': cam.position.set(0, 0, -d); break
-      case 'top': cam.position.set(0, d, 0.001); break
-      case 'angle': cam.position.set(d * 0.55, d * 0.42, d * 0.72); break
+  useFrame(() => {
+    const controls = ref.current
+    if (!controls) return
+
+    let moved = false
+    const want = wantPosition.current
+    if (want) {
+      controls.object.position.lerp(want, 0.14)
+      moved = true
+      if (controls.object.position.distanceTo(want) < radius * 0.004) {
+        controls.object.position.copy(want)
+        wantPosition.current = null
+      }
     }
-    controls.target.set(0, 0, 0)
-    controls.update()
-  }, [preset, radius])
+
+    if (controls.target.distanceTo(wantTarget.current) > radius * 0.002) {
+      controls.target.lerp(wantTarget.current, 0.14)
+      moved = true
+    }
+
+    if (moved) controls.update()
+  })
 
   return (
     <OrbitControls
       ref={ref}
       makeDefault
       enablePan={false}
-      minDistance={radius * 0.35}
+      minDistance={radius * 0.25}
       maxDistance={radius * 2.5}
       enableDamping
       dampingFactor={0.08}
@@ -65,15 +129,18 @@ export default function DeviceScene({
   selected,
   onSelect,
   preset,
+  exploded,
 }: {
   front: DeviceFace
   back?: DeviceFace
   selected: Selection
   onSelect: (s: Selection) => void
   preset: ViewPreset
+  exploded: boolean
 }) {
   const c = chassisSize(front.style)
   const radius = Math.max(c.w, c.d) * 1.5
+  const focus = useMemo(() => focusPoint(front, back, selected), [front, back, selected])
 
   return (
     <Canvas
@@ -95,7 +162,7 @@ export default function DeviceScene({
       <directionalLight position={[radius * 1.2, radius * 0.5, radius * 0.8]} intensity={0.85} />
       <directionalLight position={[0, radius * 0.6, -radius * 1.4]} intensity={1.1} />
 
-      <Device front={front} back={back} selected={selected} onSelect={onSelect} />
+      <Device front={front} back={back} selected={selected} onSelect={onSelect} exploded={exploded} />
 
       <ContactShadows
         position={[0, -c.h / 2 - 0.004, 0]}
@@ -106,7 +173,7 @@ export default function DeviceScene({
         resolution={1024}
       />
       <Environment preset="studio" background={false} environmentIntensity={0.55} />
-      <PresetCamera preset={preset} radius={radius} />
+      <CameraRig preset={preset} radius={radius} focus={focus} />
     </Canvas>
   )
 }
