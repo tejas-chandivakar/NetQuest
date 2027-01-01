@@ -1,33 +1,25 @@
 import { useRef, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, RoundedBox, Environment, ContactShadows } from '@react-three/drei'
+import { ACESFilmicToneMapping } from 'three'
+import { OrbitControls, Environment, ContactShadows } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import type { DeviceFace } from '../../data/devices'
 import type { Selection } from '../DevicePanel'
-import { chassisFor, chassisSize } from './dimensions'
+import { chassisSize } from './dimensions'
+import { Chassis } from './Chassis'
 import { FaceParts } from './Parts'
 
 export type ViewPreset = 'front' | 'back' | 'top' | 'angle'
 
-function Chassis({ front, back, selected, onSelect }: {
+function Device({ front, back, selected, onSelect }: {
   front: DeviceFace
   back?: DeviceFace
   selected: Selection
   onSelect: (s: Selection) => void
 }) {
-  const spec = chassisFor(front.style)
-  const c = chassisSize(front.style)
-
   return (
     <group>
-      <RoundedBox args={[c.w, c.h, c.d]} radius={c.r} smoothness={4} castShadow receiveShadow>
-        <meshStandardMaterial
-          color={spec.color}
-          metalness={spec.metalness}
-          roughness={spec.roughness}
-        />
-      </RoundedBox>
-
+      <Chassis face={front} />
       <FaceParts face={front} back={false} selected={selected} onSelect={onSelect} />
       {back && <FaceParts face={back} back selected={selected} onSelect={onSelect} />}
     </group>
@@ -87,28 +79,33 @@ export default function DeviceScene({
     <Canvas
       shadows
       dpr={[1, 2]}
+      gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       camera={{ fov: 35, near: 0.01, far: 50, position: [radius * 0.55, radius * 0.42, radius * 0.72] }}
       onPointerMissed={() => onSelect(null)}
     >
-      <ambientLight intensity={0.45} />
+      {/* three-point studio rig: key above front-left, fill opposite, rim behind */}
+      <ambientLight intensity={0.3} />
       <directionalLight
-        position={[radius, radius * 1.4, radius]}
-        intensity={2.2}
+        position={[-radius * 0.8, radius * 1.5, radius * 1.1]}
+        intensity={2.4}
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
       />
-      <directionalLight position={[-radius, radius * 0.4, -radius * 0.6]} intensity={0.7} />
+      <directionalLight position={[radius * 1.2, radius * 0.5, radius * 0.8]} intensity={0.85} />
+      <directionalLight position={[0, radius * 0.6, -radius * 1.4]} intensity={1.1} />
 
-      <Chassis front={front} back={back} selected={selected} onSelect={onSelect} />
+      <Device front={front} back={back} selected={selected} onSelect={onSelect} />
 
       <ContactShadows
         position={[0, -c.h / 2 - 0.004, 0]}
-        opacity={0.45}
+        opacity={0.55}
         scale={radius * 2}
-        blur={2.4}
+        blur={2.8}
         far={radius}
+        resolution={1024}
       />
-      <Environment preset="city" />
+      <Environment preset="studio" background={false} environmentIntensity={0.55} />
       <PresetCamera preset={preset} radius={radius} />
     </Canvas>
   )

@@ -20,7 +20,8 @@ export interface ChassisSpec {
 const CHASSIS: Record<DeviceFace['style'], ChassisSpec> = {
   // Rack gear is seen edge-on, so the panel is wide and shallow. The rest are
   // boxes seen face-on: the panel is the large face and depth is the thin side.
-  'rack-1u': { width: 482.6, height: 44.45, depth: 250, radius: 2, color: '#24262b', metalness: 0.85, roughness: 0.35 },
+  // Body only; the mounting ears add the rest of the 482.6mm rack width.
+  'rack-1u': { width: 440, height: 44.45, depth: 250, radius: 2, color: '#24262b', metalness: 0.85, roughness: 0.35 },
   'rack-home': { width: 220, height: 160, depth: 42, radius: 7, color: '#202020', metalness: 0.15, roughness: 0.65 },
   desktop: { width: 210, height: 150, depth: 45, radius: 6, color: '#1a1a1a', metalness: 0.2, roughness: 0.6 },
   ont: { width: 165, height: 118, depth: 32, radius: 6, color: '#f2f2f0', metalness: 0.05, roughness: 0.75 },
