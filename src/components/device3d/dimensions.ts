@@ -18,12 +18,14 @@ export interface ChassisSpec {
 }
 
 const CHASSIS: Record<DeviceFace['style'], ChassisSpec> = {
+  // Rack gear is seen edge-on, so the panel is wide and shallow. The rest are
+  // boxes seen face-on: the panel is the large face and depth is the thin side.
   'rack-1u': { width: 482.6, height: 44.45, depth: 250, radius: 2, color: '#24262b', metalness: 0.85, roughness: 0.35 },
-  'rack-home': { width: 220, height: 40, depth: 160, radius: 6, color: '#202020', metalness: 0.15, roughness: 0.65 },
-  desktop: { width: 200, height: 45, depth: 180, radius: 5, color: '#1a1a1a', metalness: 0.2, roughness: 0.6 },
-  ont: { width: 120, height: 30, depth: 90, radius: 5, color: '#f2f2f0', metalness: 0.05, roughness: 0.75 },
-  'ap-ceiling': { width: 200, height: 45, depth: 200, radius: 20, color: '#f5f5f5', metalness: 0.05, roughness: 0.7 },
-  card: { width: 120, height: 20, depth: 100, radius: 1, color: '#0d3b22', metalness: 0.1, roughness: 0.8 },
+  'rack-home': { width: 220, height: 160, depth: 42, radius: 7, color: '#202020', metalness: 0.15, roughness: 0.65 },
+  desktop: { width: 210, height: 150, depth: 45, radius: 6, color: '#1a1a1a', metalness: 0.2, roughness: 0.6 },
+  ont: { width: 165, height: 118, depth: 32, radius: 6, color: '#f2f2f0', metalness: 0.05, roughness: 0.75 },
+  'ap-ceiling': { width: 220, height: 157, depth: 48, radius: 22, color: '#f5f5f5', metalness: 0.05, roughness: 0.7 },
+  card: { width: 168, height: 73, depth: 12, radius: 1, color: '#0d3b22', metalness: 0.1, roughness: 0.8 },
   cable: { width: 320, height: 16, depth: 16, radius: 8, color: '#2b6cb0', metalness: 0.1, roughness: 0.7 },
 }
 
@@ -40,20 +42,6 @@ const PORT_SIZE: Record<DevicePort['type'], { w: number; h: number }> = {
   power: { w: 27, h: 19 },
   antenna: { w: 8, h: 8 },
   aux: { w: 14.5, h: 13.5 },
-}
-
-export const PORT_COLOR: Record<DevicePort['type'], string> = {
-  rj45: '#c9ccd1',
-  console: '#6fd3f5',
-  rj11: '#d8d8d8',
-  sfp: '#8e9299',
-  fiber: '#f5c542',
-  gpon: '#f5c542',
-  coax: '#b0b4ba',
-  usb: '#3a3f47',
-  power: '#1c1c1c',
-  antenna: '#2a2a2a',
-  aux: '#9aa0a6',
 }
 
 export function chassisFor(style: DeviceFace['style']): ChassisSpec {
@@ -80,11 +68,15 @@ export function portPlacement(face: DeviceFace, port: DevicePort) {
   const cy = (port.y + ph / 2) / face.height
 
   const size = PORT_SIZE[port.type]
+  // A full-size inlet would overflow a shallow panel (an ONT is only 30mm
+  // tall), so shrink uniformly to keep the connector on the face.
+  const fit = Math.min(1, (c.h * 0.5) / (size.h * MM))
+
   return {
     x: (cx - 0.5) * c.w,
     y: (0.5 - cy) * c.h,
-    w: size.w * MM,
-    h: size.h * MM,
+    w: size.w * MM * fit,
+    h: size.h * MM * fit,
   }
 }
 
