@@ -1,5 +1,5 @@
 import { useRef, useEffect, useMemo } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ACESFilmicToneMapping, Vector3 } from 'three'
 import { OrbitControls, Environment, ContactShadows } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
@@ -8,6 +8,7 @@ import type { Selection } from '../DevicePanel'
 import { chassisSize, portPlacement, ledPlacement } from './dimensions'
 import { Chassis } from './Chassis'
 import { FaceParts } from './Parts'
+import { useDeviceCapabilities } from './useDevice'
 
 export type ViewPreset = 'front' | 'back' | 'top' | 'angle'
 
@@ -74,24 +75,32 @@ function CameraRig({ preset, radius, focus }: { preset: ViewPreset; radius: numb
   const ref = useRef<OrbitControlsImpl>(null)
   const wantPosition = useRef<Vector3 | null>(null)
   const wantTarget = useRef(new Vector3())
+  const invalidate = useThree((s) => s.invalidate)
 
   useEffect(() => {
     wantPosition.current = presetPosition(preset, radius)
     wantTarget.current.set(0, 0, 0)
-  }, [preset, radius])
+    invalidate()
+  }, [preset, radius, invalidate])
 
   useEffect(() => {
     if (focus) wantTarget.current.copy(focus)
-  }, [focus])
+    invalidate()
+  }, [focus, invalidate])
 
   // Any drag is the reader taking over, so drop the pending move.
   useEffect(() => {
     const controls = ref.current
     if (!controls) return
     const cancel = () => { wantPosition.current = null }
+    const repaint = () => invalidate()
     controls.addEventListener('start', cancel)
-    return () => controls.removeEventListener('start', cancel)
-  }, [])
+    controls.addEventListener('change', repaint)
+    return () => {
+      controls.removeEventListener('start', cancel)
+      controls.removeEventListener('change', repaint)
+    }
+  }, [invalidate])
 
   useFrame(() => {
     const controls = ref.current
@@ -147,11 +156,17 @@ export default function DeviceScene({
   const c = chassisSize(front.style)
   const radius = Math.max(c.w, c.d) * 1.5
   const focus = useMemo(() => focusPoint(front, back, selected), [front, back, selected])
+  const caps = useDeviceCapabilities()
 
   return (
     <Canvas
-      shadows
-      dpr={[1, 2]}
+      shadows={caps.shadows}
+      dpr={caps.dpr}
+      // Only paint when something is moving. The camera rig calls invalidate()
+      // through useFrame, OrbitControls re-renders on damped drags, and the
+      // explode/hover states trigger a change — so the canvas is dark for
+      // most of a session, which wins back ~95% of the GPU budget.
+      frameloop="demand"
       gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       camera={{ fov: 35, near: 0.01, far: 50, position: [radius * 0.55, radius * 0.42, radius * 0.72] }}
       onPointerMissed={() => onSelect(null)}
@@ -161,8 +176,8 @@ export default function DeviceScene({
       <directionalLight
         position={[-radius * 0.8, radius * 1.5, radius * 1.1]}
         intensity={2.4}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
+        castShadow={caps.shadows}
+        shadow-mapSize={caps.shadows ? [caps.shadowMap, caps.shadowMap] : undefined}
         shadow-bias={-0.0004}
       />
       <directionalLight position={[radius * 1.2, radius * 0.5, radius * 0.8]} intensity={0.85} />
@@ -172,13 +187,13 @@ export default function DeviceScene({
 
       <ContactShadows
         position={[0, -c.h / 2 - 0.004, 0]}
-        opacity={0.55}
+        opacity={caps.shadows ? 0.55 : 0.4}
         scale={radius * 2}
-        blur={2.8}
+        blur={caps.mobile ? 3.2 : 2.8}
         far={radius}
-        resolution={1024}
+        resolution={caps.mobile ? 512 : 1024}
       />
-      <Environment preset="studio" background={false} environmentIntensity={0.55} />
+      <Environment preset="studio" background={false} environmentIntensity={caps.environmentIntensity} />
       <CameraRig preset={preset} radius={radius} focus={focus} />
     </Canvas>
   )

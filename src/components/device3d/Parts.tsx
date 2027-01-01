@@ -1,7 +1,7 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { DoubleSide, AdditiveBlending } from 'three'
 import type { Group } from 'three'
-import { useFrame, type ThreeEvent } from '@react-three/fiber'
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import type { DeviceFace, DevicePort, DeviceLed } from '../../data/devices'
 import type { Selection } from '../DevicePanel'
@@ -211,6 +211,7 @@ export function FaceParts({
   const zOff = back ? -c.d / 2 - 0.0002 : c.d / 2 + 0.0002
   const lift = Math.max(c.w, c.d) * 0.16
   const group = useRef<Group>(null)
+  const invalidate = useThree((s) => s.invalidate)
 
   // Ease the whole connector layer off the panel rather than moving each
   // part, so the row stays readable as it lifts.
@@ -220,10 +221,14 @@ export function FaceParts({
     const want = exploded ? lift : 0
     if (Math.abs(g.position.z - want) > lift * 0.004) {
       g.position.z += (want - g.position.z) * 0.14
-    } else {
+      invalidate()
+    } else if (g.position.z !== want) {
       g.position.z = want
     }
   })
+
+  // Kick the renderer when the toggle flips, so the lerp actually starts.
+  useEffect(() => { invalidate() }, [exploded, invalidate])
 
   return (
     <group position={[0, 0, zOff]} rotation={back ? [0, Math.PI, 0] : [0, 0, 0]}>
