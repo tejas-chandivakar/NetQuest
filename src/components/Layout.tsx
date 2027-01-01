@@ -116,6 +116,19 @@ export default function Layout() {
             >
               Dashboard
             </NavLink>
+            <NavLink
+              to="/devices"
+              className={({ isActive }) =>
+                `nq-focus whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition lg:px-3 ${
+                  isActive
+                    ? 'bg-[var(--nq-panel-2)] text-[var(--nq-text)]'
+                    : 'text-[var(--nq-text-dim)] hover:bg-[var(--nq-panel)] hover:text-[var(--nq-text)]'
+                }`
+              }
+              style={({ isActive }) => (isActive ? { boxShadow: `inset 0 -2px 0 var(--nq-accent)` } : undefined)}
+            >
+              Devices
+            </NavLink>
           </nav>
 
           <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -200,6 +213,23 @@ export default function Layout() {
             }
           >
             Dashboard
+          </NavLink>
+          <NavLink
+            to="/devices"
+            className={({ isActive }) =>
+              `nq-focus shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                isActive
+                  ? 'bg-[var(--nq-panel-2)] text-[var(--nq-text)]'
+                  : 'border-transparent text-[var(--nq-text-mute)]'
+              }`
+            }
+            style={({ isActive }) =>
+              isActive
+                ? { borderColor: 'var(--nq-accent)', color: 'var(--nq-accent)' }
+                : { borderColor: 'var(--nq-border)' }
+            }
+          >
+            Devices
           </NavLink>
         </nav>
       </header>
