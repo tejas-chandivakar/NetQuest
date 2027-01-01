@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { DeviceInfo } from '../data/devices'
+import type { Selection } from './DevicePanel'
 import { AnatomyView } from './DevicePanel'
+import { Device3DView } from './Device3DView'
 import { DEVICE_DEMOS } from './deviceDemos'
 
 type Tab = 'identity' | 'anatomy' | 'thinks' | 'used' | 'problems' | 'checks'
@@ -45,6 +47,95 @@ function IdentityTab({ d }: { d: DeviceInfo }) {
           ))}
         </div>
       </div>
+    </div>
+  )
+}
+
+function AnatomyTab({ d }: { d: DeviceInfo }) {
+  const [mode, setMode] = useState<'2d' | '3d'>('3d')
+  const [selected, setSelected] = useState<Selection>(null)
+
+  return (
+    <div className="space-y-3">
+      <div className="flex justify-end">
+        <div className="inline-flex rounded-lg border border-[var(--nq-border)] overflow-hidden">
+          {(['3d', '2d'] as const).map(m => (
+            <button key={m} onClick={() => setMode(m)}
+              className={`nq-focus px-3 py-1 text-xs font-bold uppercase transition ${
+                mode === m
+                  ? 'bg-[var(--nq-accent)] text-white'
+                  : 'bg-[var(--nq-surface)] text-[var(--nq-text-mute)] hover:text-[var(--nq-text-dim)]'
+              }`}>
+              {m}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {mode === '3d' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-4">
+          <Device3DView
+            front={d.front}
+            back={d.back}
+            selected={selected}
+            onSelect={setSelected}
+            deviceName={d.name}
+          />
+          <div className="nq-panel p-5 h-fit lg:sticky lg:top-24">
+            <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--nq-text-mute)]">
+              {selected?.kind === 'port' ? 'Port' : selected?.kind === 'led' ? 'LED' : 'Inspect'}
+            </h4>
+            {selected?.kind === 'port' && (
+              <dl className="mt-3 space-y-3 text-sm">
+                <div>
+                  <dt className="text-[10px] uppercase tracking-wider text-[var(--nq-text-mute)]">Label</dt>
+                  <dd className="font-bold">{selected.port.label}</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] uppercase tracking-wider text-[var(--nq-text-mute)]">Type</dt>
+                  <dd className="nq-mono text-xs uppercase">{selected.port.type}</dd>
+                </div>
+                {selected.port.speed && (
+                  <div>
+                    <dt className="text-[10px] uppercase tracking-wider text-[var(--nq-text-mute)]">Speed</dt>
+                    <dd className="nq-mono text-xs">{selected.port.speed}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="text-[10px] uppercase tracking-wider text-[var(--nq-text-mute)]">Purpose</dt>
+                  <dd className="text-[var(--nq-text-dim)] leading-relaxed">{selected.port.purpose}</dd>
+                </div>
+                {selected.port.tip && (
+                  <div className="rounded-lg border border-[var(--nq-warn)] bg-[color-mix(in_srgb,var(--nq-warn)_10%,transparent)] p-3">
+                    <dt className="text-[10px] uppercase tracking-wider text-[var(--nq-warn)] font-bold">Watch out</dt>
+                    <dd className="mt-1 text-[var(--nq-text-dim)] leading-relaxed">{selected.port.tip}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+            {selected?.kind === 'led' && (
+              <div className="mt-3 text-sm">
+                <p className="font-bold">{selected.led.label}</p>
+                <ul className="mt-3 space-y-1.5">
+                  {selected.led.meanings.map((m, i) => (
+                    <li key={i} className="flex gap-2 text-[var(--nq-text-dim)] leading-relaxed">
+                      <span className="text-[var(--nq-ok)]">•</span>
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!selected && (
+              <p className="mt-3 text-sm text-[var(--nq-text-mute)] leading-relaxed">
+                Rotate the device and click any port or LED to inspect it.
+              </p>
+            )}
+          </div>
+        </div>
+      ) : (
+        <AnatomyView front={d.front} back={d.back} />
+      )}
     </div>
   )
 }
@@ -204,7 +295,7 @@ export function DeviceTabs({ device }: { device: DeviceInfo }) {
       </div>
 
       {tab === 'identity' && <IdentityTab d={device} />}
-      {tab === 'anatomy' && <AnatomyView front={device.front} back={device.back} />}
+      {tab === 'anatomy' && <AnatomyTab d={device} />}
       {tab === 'thinks' && <ThinksTab d={device} />}
       {tab === 'used' && <UsedTab d={device} />}
       {tab === 'problems' && <ProblemsTab d={device} />}
