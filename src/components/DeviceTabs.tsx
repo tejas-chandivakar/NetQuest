@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { DeviceInfo } from '../data/devices'
 import { AnatomyView } from './DevicePanel'
+import { DEVICE_DEMOS } from './deviceDemos'
 
 type Tab = 'identity' | 'anatomy' | 'thinks' | 'used' | 'problems' | 'checks'
 
@@ -49,30 +50,34 @@ function IdentityTab({ d }: { d: DeviceInfo }) {
 }
 
 function ThinksTab({ d }: { d: DeviceInfo }) {
+  const Demo = DEVICE_DEMOS[d.id]
   return (
-    <div className="nq-panel p-5">
-      <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--nq-text-mute)]">
-        {d.decision.title}
-      </h4>
-      <ol className="mt-4 space-y-4">
-        {d.decision.steps.map((s, i) => (
-          <li key={i} className="flex gap-4">
-            <span
-              className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full font-bold text-sm"
-              style={{
-                background: 'color-mix(in srgb, var(--nq-accent) 15%, transparent)',
-                color: 'var(--nq-accent)',
-              }}
-            >
-              {i + 1}
-            </span>
-            <div className="flex-1">
-              <p className="font-semibold text-[var(--nq-text)]">{s.when}</p>
-              <p className="mt-1 text-sm text-[var(--nq-text-dim)] leading-relaxed">{s.does}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <div className="space-y-4">
+      {Demo && <Demo />}
+      <div className="nq-panel p-5">
+        <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--nq-text-mute)]">
+          {d.decision.title}
+        </h4>
+        <ol className="mt-4 space-y-4">
+          {d.decision.steps.map((s, i) => (
+            <li key={i} className="flex gap-4">
+              <span
+                className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full font-bold text-sm"
+                style={{
+                  background: 'color-mix(in srgb, var(--nq-accent) 15%, transparent)',
+                  color: 'var(--nq-accent)',
+                }}
+              >
+                {i + 1}
+              </span>
+              <div className="flex-1">
+                <p className="font-semibold text-[var(--nq-text)]">{s.when}</p>
+                <p className="mt-1 text-sm text-[var(--nq-text-dim)] leading-relaxed">{s.does}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   )
 }
