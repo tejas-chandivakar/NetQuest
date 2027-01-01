@@ -2,6 +2,8 @@ import { RoundedBox } from '@react-three/drei'
 import type { DeviceFace } from '../../data/devices'
 import { chassisFor, chassisSize } from './dimensions'
 import { useBrushedMetal, useVentMask, useSilkscreen } from './materials'
+import { CableChassis } from './Cable'
+import { ApDisc, RouterAntennas, NicDetails } from './Shapes'
 
 /** Slotted pan-head screw sunk into a rack ear. */
 function Screw({ x, y, z, r }: { x: number; y: number; z: number; r: number }) {
@@ -104,7 +106,7 @@ function BoxChassis({ face }: { face: DeviceFace }) {
   )
 }
 
-/** Bare PCB with a gold edge connector along the bottom. */
+/** Bare PCB with a gold edge connector, a controller chip and a heat sink. */
 function CardChassis({ face }: { face: DeviceFace }) {
   const spec = chassisFor(face.style)
   const c = chassisSize(face.style)
@@ -119,6 +121,18 @@ function CardChassis({ face }: { face: DeviceFace }) {
         <boxGeometry args={[c.w * 0.54, 0.008, c.d * 0.92]} />
         <meshStandardMaterial color="#c9a227" metalness={1} roughness={0.28} />
       </mesh>
+
+      <NicDetails face={face} />
+    </group>
+  )
+}
+
+/** Home router plastic box plus two antennas sprouting from the rear lid. */
+function HomeRouterChassis({ face }: { face: DeviceFace }) {
+  return (
+    <group>
+      <BoxChassis face={face} />
+      <RouterAntennas face={face} />
     </group>
   )
 }
@@ -126,5 +140,8 @@ function CardChassis({ face }: { face: DeviceFace }) {
 export function Chassis({ face }: { face: DeviceFace }) {
   if (face.style === 'rack-1u') return <RackChassis face={face} />
   if (face.style === 'card') return <CardChassis face={face} />
+  if (face.style === 'cable') return <CableChassis face={face} />
+  if (face.style === 'ap-ceiling') return <ApDisc face={face} />
+  if (face.style === 'rack-home') return <HomeRouterChassis face={face} />
   return <BoxChassis face={face} />
 }

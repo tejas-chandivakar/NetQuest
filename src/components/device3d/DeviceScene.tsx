@@ -18,10 +18,16 @@ function Device({ front, back, selected, onSelect, exploded }: {
   onSelect: (s: Selection) => void
   exploded: boolean
 }) {
+  // Cable connectors live on the cable's own boots, so the flat-panel
+  // placement FaceParts does would stack them at the wrong positions.
+  const skipParts = front.style === 'cable'
+
   return (
     <group>
       <Chassis face={front} />
-      <FaceParts face={front} back={false} selected={selected} onSelect={onSelect} exploded={exploded} />
+      {!skipParts && (
+        <FaceParts face={front} back={false} selected={selected} onSelect={onSelect} exploded={exploded} />
+      )}
       {back && <FaceParts face={back} back selected={selected} onSelect={onSelect} exploded={exploded} />}
     </group>
   )
