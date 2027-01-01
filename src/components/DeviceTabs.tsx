@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { DeviceInfo } from '../data/devices'
 import type { Selection } from './DevicePanel'
 import { AnatomyView } from './DevicePanel'
-import { Device3DView } from './Device3DView'
+import { DeviceViewer3D } from './device3d'
 import { DEVICE_DEMOS } from './deviceDemos'
 
 type Tab = 'identity' | 'anatomy' | 'thinks' | 'used' | 'problems' | 'checks'
@@ -74,7 +74,7 @@ function AnatomyTab({ d }: { d: DeviceInfo }) {
 
       {mode === '3d' ? (
         <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-4">
-          <Device3DView
+          <DeviceViewer3D
             front={d.front}
             back={d.back}
             selected={selected}

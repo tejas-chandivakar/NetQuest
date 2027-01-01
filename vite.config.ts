@@ -29,8 +29,19 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // The 3D scene pulls in Three.js; keep it out of the install payload
+        // and let it cache on first use instead.
+        globIgnores: ['**/DeviceScene-*.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [
+          {
+            urlPattern: /\/assets\/DeviceScene-.*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'device-3d-scene',
+              expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'StaleWhileRevalidate',
