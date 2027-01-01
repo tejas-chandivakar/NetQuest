@@ -15,16 +15,10 @@ const PORTS: Port[] = [
 
 type Phase = 'idle' | 'arrive' | 'flood' | 'collision' | 'done'
 
-interface Frame {
-  from: string
-  to: string
-}
-
 export function HubSim() {
   const [sender, setSender] = useState<string | null>(null)
   const [dest, setDest] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
-  const [frame, setFrame] = useState<Frame | null>(null)
   const [collision, setCollision] = useState(false)
   const [secondSender, setSecondSender] = useState<string | null>(null)
   const [log, setLog] = useState<string[]>([])
@@ -33,7 +27,6 @@ export function HubSim() {
     setSender(null)
     setDest(null)
     setPhase('idle')
-    setFrame(null)
     setCollision(false)
     setSecondSender(null)
     setLog([])
@@ -44,8 +37,6 @@ export function HubSim() {
     reset()
     const others = PORTS.filter(p => p.id !== fromId)
     const target = others[Math.floor(Math.random() * others.length)]
-    const f: Frame = { from: fromId, to: target.id }
-    setFrame(f)
     setSender(fromId)
     setDest(target.id)
     setPhase('arrive')
@@ -64,8 +55,6 @@ export function HubSim() {
   const triggerCollision = useCallback(() => {
     if (phase !== 'idle' && phase !== 'done') return
     reset()
-    const f: Frame = { from: 'p1', to: 'p3' }
-    setFrame(f)
     setSender('p1')
     setDest('p3')
     setSecondSender('p4')

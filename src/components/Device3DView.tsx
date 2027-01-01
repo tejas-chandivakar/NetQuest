@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
-import type { DeviceFace, DevicePort, DeviceLed } from '../data/devices'
+import type { DeviceFace, DevicePort } from '../data/devices'
 import type { Selection } from './DevicePanel'
 
 const PORT_FILL: Record<DevicePort['type'], string> = {
